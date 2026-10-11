@@ -1,0 +1,28 @@
+{
+    "AREA_ID": "MY",
+    "SUBDIVISIONS": [
+        {
+            "ID": "MY-01",
+            "PHOTO_COUNT": 0
+        },
+        {
+            "ID": "MY-07",
+            "PHOTO_COUNT": 1,
+            "INDEX": "/public/data/pages/travel/areas/MY/MY-07/index.json"
+        },
+        {
+            "ID": "MY-10",
+            "PHOTO_COUNT": 0
+        },
+        {
+            "ID": "MY-14",
+            "PHOTO_COUNT": 4,
+            "INDEX": "/public/data/pages/travel/areas/MY/MY-14/index.json"
+        },
+        {
+            "ID": "MY-16",
+            "PHOTO_COUNT": 1,
+            "INDEX": "/public/data/pages/travel/areas/MY/MY-16/index.json"
+        }
+    ]
+}

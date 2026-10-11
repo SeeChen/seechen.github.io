@@ -49,6 +49,11 @@ export const SEECHEN_WEBPAGE_CONFIG = freezeSeeChenObject({
                 PATH: '/public/layouts/components/loading-dot.json',
                 STYLE: '/src/style/components/loading-dot.css',
             },
+            MEDIA_PLAYER: {
+                PATH: '/public/layouts/components/media-player.json',
+                STYLE: '/src/style/components/media-player.css',
+                I18N: ['MEDIA_PLAYER'],
+            },
             NAVIGATION: {
                 PATH: '/public/layouts/components/navigation.json',
                 STYLE: '/src/style/components/navigation.css',
@@ -64,6 +69,10 @@ export const SEECHEN_WEBPAGE_CONFIG = freezeSeeChenObject({
             LOADING: 'general/loading',
             SHELL: 'general/shell',
             FOOTER: 'general/footer',
+            MEDIA_PLAYER: 'general/media-player',
+            HOME: 'pages/home',
+            HOME_TRAVEL: 'pages/home/travel',
+            TRAVEL: 'pages/travel',
         },
 
         STYLE_PATH: {
@@ -101,9 +110,10 @@ export const SEECHEN_WEBPAGE_CONFIG = freezeSeeChenObject({
         HOME: {
             REGION: 'BODY',
             LAYOUT: 'HOME',
-            STYLE: '',
-            SCRIPT: '',
-            I18N: [],
+            STYLE: '/src/style/pages/home.css',
+            SCRIPT: '/src/js/pages/home.js',
+            COMPONENTS: ['MEDIA_PLAYER'],
+            I18N: ['HOME', 'HOME_TRAVEL'],
             EVENT_SCOPE: 'PAGE:HOME',
         },
 
@@ -119,9 +129,10 @@ export const SEECHEN_WEBPAGE_CONFIG = freezeSeeChenObject({
         TRAVEL: {
             REGION: 'BODY',
             LAYOUT: 'TRAVEL',
-            STYLE: '',
-            SCRIPT: '',
-            I18N: [],
+            STYLE: '/src/style/pages/travel.css',
+            SCRIPT: '/src/js/pages/travel.js',
+            COMPONENTS: ['LOADING_DOT'],
+            I18N: ['TRAVEL'],
             EVENT_SCOPE: 'PAGE:TRAVEL',
         },
 

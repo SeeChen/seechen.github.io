@@ -1,0 +1,20 @@
+{
+    "ID": "kuala-lumpur-night-skyline",
+    "TITLE_KEY": "PHOTO_KLCC_NIGHT_001_TITLE",
+    "DESCRIPTION_KEY": "PHOTO_KLCC_NIGHT_001_DESCRIPTION",
+    "IMAGE": "/assets/images/travel/highlights/kuala-lumpur-night-skyline.avif",
+    "CAPTURED_AT": "",
+    "LOCATION": {
+        "LATITUDE": 3.1579,
+        "LONGITUDE": 101.7116
+    },
+    "CAMERA": {
+        "MODEL": "",
+        "LENS": "",
+        "FOCAL_LENGTH": "",
+        "APERTURE": "",
+        "SHUTTER_SPEED": "",
+        "ISO": null
+    },
+    "TAGS": ["architecture", "night", "city", "klcc"]
+}

@@ -1,0 +1,19 @@
+{
+    "SUBDIVISION_ID": "CN-NM",
+    "ITEMS": [
+        {
+            "ID": "figure-on-sand-dune",
+            "ORDER": 1,
+            "PAGE": 1,
+            "AREA": "ordos",
+            "TAGS": ["desert", "portrait", "landscape"]
+        },
+        {
+            "ID": "green-mountain-ridges",
+            "ORDER": 2,
+            "PAGE": 1,
+            "AREA": "hohhot",
+            "TAGS": ["grassland", "mountain", "landscape"]
+        }
+    ]
+}

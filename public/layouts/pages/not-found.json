@@ -1,0 +1,36 @@
+{
+    "tag": "div",
+    "props": {
+        "class": "seechen-page seechen-not-found",
+        "data-seechen-page": "not-found"
+    },
+    "children": [
+        {
+            "tag": "div",
+            "props": {
+                "class": "seechen-content"
+            },
+            "children": [
+                {
+                    "tag": "p",
+                    "props": {
+                        "class": "seechen-not-found__code"
+                    },
+                    "children": [
+                        "404"
+                    ]
+                },
+                {
+                    "tag": "p",
+                    "props": {
+                        "class": "seechen-not-found__message"
+                    },
+                    "lang": "SHELL",
+                    "children": [
+                        "NOT_FOUND"
+                    ]
+                }
+            ]
+        }
+    ]
+}

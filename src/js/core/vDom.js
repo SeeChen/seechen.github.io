@@ -99,11 +99,12 @@ function getParentDomNamespace(parent) {
 /**
  * Normalizes children into vNode-compatible values.
  * @param {!Array<LayoutConfig|string>} children
+ * @param {string=} textNamespace
  * @return {!Array<VNode|string>}
  */
-function createChildren(children) {
+function createChildren(children, textNamespace = '') {
     return children.map((child) => {
-        return typeof child === 'string' ? child : vDom.create(child);
+        return vDom.create(child, textNamespace);
     });
 }
 
@@ -216,11 +217,12 @@ export const vDom = {
     /**
      * Creates a virtual DOM tree from layout config.
      * @param {!LayoutConfig|string} layoutConfig
+     * @param {string=} textNamespace
      * @return {VNode|string}
      */
-    create(layoutConfig) {
+    create(layoutConfig, textNamespace = '') {
         if (typeof layoutConfig === 'string') {
-            return layoutConfig;
+            return resolveText(textNamespace, layoutConfig);
         }
 
         const {
@@ -238,6 +240,8 @@ export const vDom = {
         if (component && COMPONENTS[component]) {
             const componentLayout = COMPONENTS[component];
             const mergedProps = mergeProps(componentLayout.props || {}, props);
+            const componentTextNamespace =
+                lang || componentLayout.lang || textNamespace;
             const mergedChildren = [
                 ...(componentLayout.children || []),
                 ...children,
@@ -247,15 +251,16 @@ export const vDom = {
                 tag,
                 mergedProps,
                 lang || componentLayout.lang || '',
-                createChildren(mergedChildren),
+                createChildren(mergedChildren, componentTextNamespace),
             );
         }
 
+        const childTextNamespace = lang || textNamespace;
         return vDom.createElement(
             tag,
             props,
             lang,
-            createChildren(children),
+            createChildren(children, childTextNamespace),
         );
     },
 
@@ -279,24 +284,22 @@ export const vDom = {
     /**
      * Renders a virtual DOM node into a real DOM node.
      * @param {VNode|string} vNode
-     * @param {string=} textNamespace
      * @param {string=} domNamespace
      * @return {!Node}
      */
-    render(vNode, textNamespace = '', domNamespace = '') {
+    render(vNode, domNamespace = '') {
         if (typeof vNode === 'string') {
-            return document.createTextNode(resolveText(textNamespace, vNode));
+            return document.createTextNode(vNode);
         }
 
         const nodeNamespace = resolveDomNamespace(vNode.tag, domNamespace);
-        const childTextNamespace = vNode.lang || textNamespace;
         const element = createDomElement(vNode.tag, nodeNamespace);
 
         renderProps(element, vNode.props);
 
         vNode.children.forEach((child) => {
             element.appendChild(
-                vDom.render(child, childTextNamespace, nodeNamespace),
+                vDom.render(child, nodeNamespace),
             );
         });
 
@@ -307,10 +310,9 @@ export const vDom = {
      * Diffs two virtual DOM nodes.
      * @param {VNode|string|undefined} oldNode
      * @param {VNode|string|undefined} newNode
-     * @param {string=} namespace
      * @return {!Array<!Object>}
      */
-    diff(oldNode, newNode, namespace = '') {
+    diff(oldNode, newNode) {
         const patches = [];
 
         if (oldNode === undefined || newNode === undefined) {
@@ -327,7 +329,7 @@ export const vDom = {
             if (oldNode !== newNode) {
                 patches.push({
                     type: 'TEXT',
-                    text: resolveText(namespace, String(newNode)),
+                    text: String(newNode),
                 });
             }
 
@@ -355,7 +357,6 @@ export const vDom = {
                 vDom.diff(
                     oldNode.children[i],
                     newNode.children[i],
-                    newNode.lang || namespace,
                 ),
             );
         }
@@ -377,7 +378,7 @@ export const vDom = {
         patches.forEach((patch) => {
             switch (patch.type) {
                 case 'ADD':
-                    parent.appendChild(vDom.render(patch.newNode, '', domNamespace));
+                    parent.appendChild(vDom.render(patch.newNode, domNamespace));
                     break;
 
                 case 'REMOVE':
@@ -395,7 +396,7 @@ export const vDom = {
                 case 'REPLACE':
                     if (target) {
                         parent.replaceChild(
-                            vDom.render(patch.newNode, '', domNamespace),
+                            vDom.render(patch.newNode, domNamespace),
                             target,
                         );
                     }

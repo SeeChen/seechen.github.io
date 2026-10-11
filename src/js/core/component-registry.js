@@ -18,6 +18,7 @@
 import { SEECHEN_WEBPAGE_CONFIG } from '../config/app-config.js';
 import { SEECHEN_WEBPAGE_CONTEXT } from './app-context.js';
 import { SEECHEN_LAYOUT } from '../repositories/layout-repository.js';
+import { SEECHEN_I18N } from '../services/i18n-service.js';
 import { SEECHEN_RESOURCE } from '../services/resource.js';
 import { logger } from '../util/logger.js';
 import { isNonEmptyString } from '../util/type.js';
@@ -47,11 +48,26 @@ function getComponentStore() {
 }
 
 /**
- * Gets all configured component names.
+ * Gets and validates translation dependencies owned by a component.
+ * @param {string} name
  * @return {!Array<string>}
  */
-function getConfiguredComponentNames() {
-    return Object.keys(SEECHEN_WEBPAGE_CONFIG.REGISTRY.COMPONENTS_LAYOUT);
+function getComponentI18nNamespaces(name) {
+    const config =
+        SEECHEN_WEBPAGE_CONFIG.REGISTRY.COMPONENTS_LAYOUT[name] || {};
+    const namespaces = config.I18N || [];
+
+    if (
+        !Array.isArray(namespaces) ||
+        namespaces.some((namespace) => !isNonEmptyString(namespace)) ||
+        new Set(namespaces).size !== namespaces.length
+    ) {
+        throw new TypeError(
+            `Component I18N must contain unique namespace names: ${name}`,
+        );
+    }
+
+    return namespaces;
 }
 
 export const SEECHEN_COMPONENTS = {
@@ -76,12 +92,15 @@ export const SEECHEN_COMPONENTS = {
 
         logger.debug(`Registering component: ${componentName}`);
         const loader = (async () => {
-            const layout = await SEECHEN_LAYOUT.getComponentLayout(componentName);
+            const namespaces = getComponentI18nNamespaces(componentName);
             const stylePath = SEECHEN_LAYOUT.getComponentStylePath(componentName);
-
-            if (stylePath) {
-                await SEECHEN_RESOURCE.loadStyle(stylePath);
-            }
+            const [layout] = await Promise.all([
+                SEECHEN_LAYOUT.getComponentLayout(componentName),
+                ...(stylePath ? [SEECHEN_RESOURCE.loadStyle(stylePath)] : []),
+                ...namespaces.map((namespace) => {
+                    return SEECHEN_I18N.loadNamespace(namespace);
+                }),
+            ]);
 
             vDom.registerComponent(componentName, layout);
             componentStore[componentName] = layout;
@@ -95,16 +114,6 @@ export const SEECHEN_COMPONENTS = {
 
         COMPONENT_LOADERS.set(componentName, loader);
         return loader;
-    },
-
-    /**
-     * Registers all configured components.
-     * @return {!Promise<!Array<!Object>>}
-     */
-    async registerConfiguredComponents() {
-        return Promise.all(
-            getConfiguredComponentNames().map((name) => this.register(name)),
-        );
     },
 
     /**

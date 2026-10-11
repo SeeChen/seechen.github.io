@@ -1,0 +1,9 @@
+{
+    "SUBDIVISION_ID": "CN-SD",
+    "TOTAL": 2,
+    "PAGE_SIZE": 24,
+    "FILTERS": "/public/data/pages/travel/areas/CN/CN-SD/filters.json",
+    "PAGES": [
+        "/public/data/pages/travel/areas/CN/CN-SD/pages/0001.json"
+    ]
+}

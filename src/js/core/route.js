@@ -18,9 +18,22 @@
 import { SEECHEN_WEBPAGE_CONFIG } from '../config/app-config.js';
 import { logger } from '../util/logger.js';
 
-const ROUTER_CONFIG = SEECHEN_WEBPAGE_CONFIG.ROUTER;
 const OPTIONAL_TRAILING_SLASH = '/?$';
+const SEECHEN_HISTORY_STATE_KEY = 'seechenRouteHistory';
+let routerConfig = null;
 let routeHandler = null;
+
+/**
+ * Gets the initialized Router configuration.
+ * @return {!Object}
+ */
+function getRouterConfig() {
+    if (!routerConfig) {
+        throw new Error('Router must be initialized before use.');
+    }
+
+    return routerConfig;
+}
 
 /**
  * Decodes a URL path safely.
@@ -60,8 +73,71 @@ function normalizeAliasKey(segment) {
  * @param {string} routeName
  * @return {?Object}
  */
-function getRouteByName(routeName) {
-    return ROUTER_CONFIG.ROUTES.find((route) => route.NAME === routeName) || null;
+function findRouteByName(routeName) {
+    return getRouterConfig().ROUTES.find((route) => route.NAME === routeName) || null;
+}
+
+/**
+ * Gets SeeChen-owned metadata without disturbing other history state.
+ * @return {?Object}
+ */
+function getHistoryMetadata() {
+    const metadata = window.history.state?.[SEECHEN_HISTORY_STATE_KEY];
+    return metadata && typeof metadata === 'object' ? metadata : null;
+}
+
+/**
+ * Creates one browser-history state for a route transition.
+ * @param {string} path
+ * @param {string} routePath
+ * @param {boolean} replace
+ * @return {!Object}
+ */
+function createHistoryState(path, routePath, replace) {
+    const currentMetadata = getHistoryMetadata();
+    const currentPath = cleanPath(window.location.pathname);
+    const currentRoutePath = router.matchRoute(currentPath).normalizedPath;
+    const previousPath = replace ?
+        currentMetadata?.previousPath || '' :
+        currentPath;
+    const previousRoutePath = replace ?
+        currentMetadata?.previousRoutePath || '' :
+        currentRoutePath;
+
+    return {
+        ...(replace ? window.history.state || {} : {}),
+        [SEECHEN_HISTORY_STATE_KEY]: {
+            path,
+            routePath,
+            previousPath,
+            previousRoutePath,
+        },
+    };
+}
+
+/**
+ * Marks an initial or externally loaded route as a history root.
+ */
+function initializeHistoryState() {
+    if (getHistoryMetadata()) {
+        return;
+    }
+
+    const path = cleanPath(window.location.pathname);
+    const routePath = router.matchRoute(path).normalizedPath;
+
+    window.history.replaceState(
+        {
+            ...(window.history.state || {}),
+            [SEECHEN_HISTORY_STATE_KEY]: {
+                path,
+                routePath,
+                previousPath: '',
+                previousRoutePath: '',
+            },
+        },
+        '',
+    );
 }
 
 /**
@@ -89,7 +165,7 @@ function resolvePathAlias(aliases, path) {
  * @return {string}
  */
 function applyPathAliases(path) {
-    const aliases = ROUTER_CONFIG.PATH_ALIASES || {};
+    const aliases = getRouterConfig().PATH_ALIASES || {};
     const decodedPath = decodePath(path);
     const fullPathAlias = resolvePathAlias(aliases, decodedPath);
 
@@ -138,23 +214,7 @@ function getParamNames(routePath) {
 }
 
 /**
- * Applies configured aliases to a dynamic parameter value.
- * @param {string} value
- * @param {string=} aliasGroup
- * @return {string}
- */
-function applyParamAlias(value, aliasGroup = '') {
-    if (!aliasGroup) {
-        return decodePath(value);
-    }
-
-    const aliases = ROUTER_CONFIG.PARAM_ALIASES?.[aliasGroup] || {};
-    const decodedValue = decodePath(value);
-    return aliases[decodedValue] || aliases[normalizeAliasKey(decodedValue)] || decodedValue;
-}
-
-/**
- * Extracts normalized params from a route match.
+ * Extracts decoded params from a route match.
  * @param {!Object} route
  * @param {!Array<string>} match
  * @return {!Object}
@@ -164,8 +224,7 @@ function extractParams(route, match) {
     const paramNames = getParamNames(route.PATH);
 
     paramNames.forEach((paramName, index) => {
-        const aliasGroup = route.PARAMS?.[paramName] || '';
-        params[paramName] = applyParamAlias(match[index + 1], aliasGroup);
+        params[paramName] = decodePath(match[index + 1]);
     });
 
     return params;
@@ -185,7 +244,12 @@ function createRouteResult(route, params, originalPath, normalizedPath, isFallba
         name: route.NAME,
         page: route.PAGE,
         layout: route.LAYOUT,
+        region: route.REGION || '',
         title: route.TITLE || null,
+        activeMenu: route.ACTIVE_MENU || route.NAME,
+        navigation: route.NAVIGATION || null,
+        shell: route.SHELL || {},
+        data: route.DATA || {},
         params,
         originalPath,
         normalizedPath,
@@ -200,7 +264,7 @@ function createRouteResult(route, params, originalPath, normalizedPath, isFallba
  * @return {!Object}
  */
 function getNotFoundRoute(originalPath, normalizedPath) {
-    const notFoundRoute = getRouteByName(ROUTER_CONFIG.NOT_FOUND_ROUTE);
+    const notFoundRoute = findRouteByName(getRouterConfig().NOT_FOUND_ROUTE);
 
     if (!notFoundRoute) {
         return createRouteResult(
@@ -221,6 +285,40 @@ function getNotFoundRoute(originalPath, normalizedPath) {
 
 export const router = {
     /**
+     * Initializes the Router with manifest-provided route data.
+     * @param {!Object} manifestRouterConfig
+     */
+    initialize(manifestRouterConfig) {
+        if (!manifestRouterConfig || !Array.isArray(manifestRouterConfig.ROUTES)) {
+            throw new TypeError('Router configuration must include ROUTES.');
+        }
+
+        routerConfig = {
+            ...SEECHEN_WEBPAGE_CONFIG.ROUTER,
+            ...manifestRouterConfig,
+        };
+        initializeHistoryState();
+        logger.info(`Router initialized with ${routerConfig.ROUTES.length} routes.`);
+    },
+
+    /**
+     * Checks whether manifest route data has been initialized.
+     * @return {boolean}
+     */
+    isInitialized() {
+        return Boolean(routerConfig);
+    },
+
+    /**
+     * Gets a configured route by name.
+     * @param {string} routeName
+     * @return {?Object}
+     */
+    getRouteByName(routeName) {
+        return findRouteByName(routeName);
+    },
+
+    /**
      * Registers a route result handler.
      * @param {Function} handler
      */
@@ -235,22 +333,57 @@ export const router = {
      * @return {!Promise<!Object>}
      */
     async navigate(path, options = {}) {
+        const config = getRouterConfig();
         const replace = options.replace || false;
         const executed = options.executed !== false;
         const originalPath = cleanPath(path);
         const routeResult = router.matchRoute(originalPath);
-        const targetPath = ROUTER_CONFIG.PRESERVE_ORIGINAL_URL ?
+        const targetPath = config.PRESERVE_ORIGINAL_URL ?
             originalPath :
             routeResult.normalizedPath;
         const historyMethod = replace ? 'replaceState' : 'pushState';
 
-        window.history[historyMethod]({}, '', targetPath);
+        window.history[historyMethod](
+            createHistoryState(
+                targetPath,
+                routeResult.normalizedPath,
+                replace,
+            ),
+            '',
+            targetPath,
+        );
 
         if (executed && routeHandler) {
             await routeHandler(routeResult);
         }
 
         return routeResult;
+    },
+
+    /**
+     * Returns to an expected parent route or replaces a direct deep link.
+     * @param {string} fallbackPath
+     * @return {!Promise<boolean>}
+     */
+    async back(fallbackPath) {
+        const metadata = getHistoryMetadata();
+        const fallbackRoute = router.matchRoute(fallbackPath);
+
+        if (
+            metadata?.previousRoutePath === fallbackRoute.normalizedPath
+        ) {
+            logger.debug(
+                `Router returned through browser history: ${fallbackPath}`,
+            );
+            window.history.back();
+            return true;
+        }
+
+        logger.debug(
+            `Router replaced a deep-link parent fallback: ${fallbackPath}`,
+        );
+        await router.navigate(fallbackPath, {replace: true});
+        return false;
     },
 
     /**
@@ -276,9 +409,12 @@ export const router = {
      * @return {!Object}
      */
     matchRoute(path) {
+        const config = getRouterConfig();
         const originalPath = cleanPath(path);
         const normalizedPath = applyPathAliases(originalPath);
-        const routes = ROUTER_CONFIG.ROUTES.filter((route) => route.PATH !== '*');
+        const routes = config.ROUTES.filter((route) => {
+            return route.PATH !== '*' && route.ENABLED !== false;
+        });
 
         for (const route of routes) {
             const match = normalizedPath.match(pathToRegex(route.PATH));
@@ -299,5 +435,11 @@ export const router = {
 };
 
 window.addEventListener('popstate', () => {
-    router.route(window.location.pathname);
+    if (!router.isInitialized()) {
+        return;
+    }
+
+    router.route(window.location.pathname).catch((error) => {
+        logger.error('Failed to route browser history change.', error);
+    });
 });

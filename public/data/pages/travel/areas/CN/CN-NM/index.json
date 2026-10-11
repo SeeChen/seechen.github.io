@@ -1,0 +1,9 @@
+{
+    "SUBDIVISION_ID": "CN-NM",
+    "TOTAL": 2,
+    "PAGE_SIZE": 24,
+    "FILTERS": "/public/data/pages/travel/areas/CN/CN-NM/filters.json",
+    "PAGES": [
+        "/public/data/pages/travel/areas/CN/CN-NM/pages/0001.json"
+    ]
+}

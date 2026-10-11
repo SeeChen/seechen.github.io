@@ -1,0 +1,15 @@
+{
+    "PAGE": 1,
+    "ITEMS": [
+        {
+            "ID": "cyclists-by-the-sea",
+            "PREVIEW": "/assets/images/travel/highlights/cyclists-by-the-sea.avif",
+            "TAGS": ["coast", "cycling", "street"]
+        },
+        {
+            "ID": "wake-across-open-water",
+            "PREVIEW": "/assets/images/travel/highlights/wake-across-open-water.avif",
+            "TAGS": ["sea", "boat", "landscape"]
+        }
+    ]
+}

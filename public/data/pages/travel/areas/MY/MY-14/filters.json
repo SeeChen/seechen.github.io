@@ -1,0 +1,33 @@
+{
+    "SUBDIVISION_ID": "MY-14",
+    "ITEMS": [
+        {
+            "ID": "kuala-lumpur-nightfall",
+            "ORDER": 1,
+            "PAGE": 1,
+            "AREA": "kuala-lumpur",
+            "TAGS": ["night", "city", "street"]
+        },
+        {
+            "ID": "kuala-lumpur-night-skyline",
+            "ORDER": 2,
+            "PAGE": 1,
+            "AREA": "kuala-lumpur",
+            "TAGS": ["night", "skyline", "architecture"]
+        },
+        {
+            "ID": "kuala-lumpur-city-fragments",
+            "ORDER": 3,
+            "PAGE": 1,
+            "AREA": "kuala-lumpur",
+            "TAGS": ["city", "street", "transit"]
+        },
+        {
+            "ID": "kuala-lumpur-after-rain",
+            "ORDER": 4,
+            "PAGE": 1,
+            "AREA": "kuala-lumpur",
+            "TAGS": ["rain", "city", "landscape"]
+        }
+    ]
+}

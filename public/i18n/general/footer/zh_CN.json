@@ -1,0 +1,35 @@
+{
+    "CLOSING_NOTE": "99 / 尾声",
+    "TAGLINE": "一份关于旅行、影像、项目与时间的个人档案。",
+    "RELEASE_LOCALIZED_NAME": "琥珀",
+    "RELEASE_DESCRIPTION": "过去的想法和代码，经过重新打磨，成为第一颗数字琥珀。",
+
+    "SUBSCRIBE_TITLE": "订阅吧",
+    "SUBSCRIBE_DESCRIPTION": "别问，问就是开发中。看上市公司都有，就跟风做了一个，这样或许我以后的公司就能上市了。暂时不知道有什么用，也不知道什么时候上线。缘分到了，它自然就能用了。",
+    "SUBSCRIBE_ACTION": "订阅",
+    "COMING_SOON": "开发中",
+
+    "MENU_TITLE": "网站导航",
+    "MENU_HOME_DESCRIPTION": "回到故事开始的地方",
+    "MENU_TRAVEL_DESCRIPTION": "地点、路线与被记住的瞬间",
+    "MENU_NOTES_DESCRIPTION": "文章、学习笔记与开发记录",
+    "MENU_PROJECTS_DESCRIPTION": "我正在构建和维护的内容",
+    "MENU_ABOUT_DESCRIPTION": "关于本站、我与背后的想法",
+
+    "ABOUT_TITLE": "关于此站",
+    "ABOUT_INTRO": "SeeChen 是一个由我独立设计与开发的个人网站，用于收藏旅行、影像、项目，以及持续变化的想法。",
+    "ABOUT_PLATFORM_PREFIX": "网站托管于 ",
+    "ABOUT_PLATFORM_SUFFIX": "，并使用 HTML、CSS 与原生 JavaScript 构建。部分代码由 AI 工具协助审阅与优化。",
+    "ABOUT_ISSUES_PREFIX": "如果发现问题或有建议，欢迎前往 ",
+    "ABOUT_ISSUES_SUFFIX": ". ",
+    "ABOUT_EASTER_EGG": "欢迎提出建议（建议我换框架除外 🌚）。谢谢你来到这里，爱你哟~ 😘",
+
+    "LICENSE_TITLE": "许可证",
+    "LICENSE_CODE_DESCRIPTION": "HTML、CSS、JavaScript 与界面配置采用 GNU GPL v3.0 许可证发布。",
+    "LICENSE_MEDIA_DESCRIPTION": "原创照片、视频、文字与个人数据由 LEE SEE CHEN 保留版权；第三方素材遵循各自许可证。",
+    "LICENSE_ACTION": "阅读完整许可证",
+
+    "SOCIAL_TITLE": "05 / 我的其他社交平台",
+    "COPYRIGHT_EN": "Copyright © 2024–2026 LEE SEE CHEN. All rights reserved.",
+    "COPYRIGHT_ZH": "版权所有 © 2024–2026 LEE SEE CHEN."
+}

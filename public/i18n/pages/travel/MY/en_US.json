@@ -1,0 +1,14 @@
+{
+    "SUBDIVISION_JOHOR"       : "JOHOR",
+    "SUBDIVISION_KUALA_LUMPUR": "KUALA LUMPUR",
+    "SUBDIVISION_PENANG"      : "PENANG",
+    "SUBDIVISION_PUTRAJAYA"   : "PUTRAJAYA",
+    "SUBDIVISION_SELANGOR"    : "SELANGOR",
+
+    "GALLERY_AREA_KUALA_LUMPUR": "KUALA LUMPUR",
+    "GALLERY_AREA_PENANG"      : "PENANG",
+    "GALLERY_AREA_PUTRAJAYA"   : "PUTRAJAYA",
+
+    "PHOTO_KLCC_NIGHT_001_TITLE"      : "Kuala Lumpur after Nightfall",
+    "PHOTO_KLCC_NIGHT_001_DESCRIPTION": "City light redraws the skyline after the last daylight leaves Kuala Lumpur."
+}

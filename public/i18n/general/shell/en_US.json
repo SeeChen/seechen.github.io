@@ -1,0 +1,11 @@
+{
+    "MENU_HOME": "Home",
+    "MENU_TRAVEL": "Travel",
+    "MENU_NOTES": "Notes",
+    "MENU_PROJECTS": "Projects",
+    "MENU_ABOUT": "About",
+    "MENU_COMING_SOON": "Coming soon",
+    "NAVIGATION_OPEN_MENU": "Open menu",
+    "NAVIGATION_CLOSE_MENU": "Close menu",
+    "NOT_FOUND": "Not Found"
+}

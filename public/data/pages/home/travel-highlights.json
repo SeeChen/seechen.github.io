@@ -22,7 +22,7 @@
             "TITLE_KEY": "HIGHLIGHT_XIAMEN_TEMPLE_TITLE",
             "DESCRIPTION_KEY": "HIGHLIGHT_XIAMEN_TEMPLE_DESCRIPTION",
             "ALT_KEY": "HIGHLIGHT_XIAMEN_TEMPLE_ALT",
-            "HREF": "/travel/CN/FuJian",
+            "HREF": "/travel/CN/fujian",
             "LINK_TEXT_KEY": "VIEW_JOURNEY",
             "ORDER": 1,
             "ENABLED": {
@@ -47,7 +47,7 @@
             "TITLE_KEY": "HIGHLIGHT_BEIJING_WINTER_TITLE",
             "DESCRIPTION_KEY": "HIGHLIGHT_BEIJING_WINTER_DESCRIPTION",
             "ALT_KEY": "HIGHLIGHT_BEIJING_WINTER_ALT",
-            "HREF": "/travel/CN/BeiJing",
+            "HREF": "/travel/CN/beijing",
             "LINK_TEXT_KEY": "VIEW_JOURNEY",
             "ORDER": 2,
             "ENABLED": {
@@ -72,7 +72,7 @@
             "TITLE_KEY": "HIGHLIGHT_KUBUQI_TITLE",
             "DESCRIPTION_KEY": "HIGHLIGHT_KUBUQI_DESCRIPTION",
             "ALT_KEY": "HIGHLIGHT_KUBUQI_ALT",
-            "HREF": "/travel/CN/InnerMongolia",
+            "HREF": "/travel/CN/inner-mongolia",
             "LINK_TEXT_KEY": "VIEW_JOURNEY",
             "ORDER": 3,
             "ENABLED": {
@@ -97,7 +97,7 @@
             "TITLE_KEY": "HIGHLIGHT_WEIHAI_TITLE",
             "DESCRIPTION_KEY": "HIGHLIGHT_WEIHAI_DESCRIPTION",
             "ALT_KEY": "HIGHLIGHT_WEIHAI_ALT",
-            "HREF": "/travel/CN/ShanDong",
+            "HREF": "/travel/CN/shandong",
             "LINK_TEXT_KEY": "VIEW_JOURNEY",
             "ORDER": 6,
             "ENABLED": {
@@ -122,7 +122,7 @@
             "TITLE_KEY": "HIGHLIGHT_BEIJING_MOON_TITLE",
             "DESCRIPTION_KEY": "HIGHLIGHT_BEIJING_MOON_DESCRIPTION",
             "ALT_KEY": "HIGHLIGHT_BEIJING_MOON_ALT",
-            "HREF": "/travel/CN/BeiJing",
+            "HREF": "/travel/CN/beijing",
             "LINK_TEXT_KEY": "VIEW_JOURNEY",
             "ORDER": 5,
             "ENABLED": {
@@ -147,7 +147,7 @@
             "TITLE_KEY": "HIGHLIGHT_KL_NIGHT_TITLE",
             "DESCRIPTION_KEY": "HIGHLIGHT_KL_NIGHT_DESCRIPTION",
             "ALT_KEY": "HIGHLIGHT_KL_NIGHT_ALT",
-            "HREF": "/travel/MY/KL",
+            "HREF": "/travel/MY/kuala-lumpur",
             "LINK_TEXT_KEY": "VIEW_JOURNEY",
             "ORDER": 10,
             "ENABLED": {
@@ -172,7 +172,7 @@
             "TITLE_KEY": "HIGHLIGHT_QIGUANDING_TITLE",
             "DESCRIPTION_KEY": "HIGHLIGHT_QIGUANDING_DESCRIPTION",
             "ALT_KEY": "HIGHLIGHT_QIGUANDING_ALT",
-            "HREF": "/travel/CN/FuJian",
+            "HREF": "/travel/CN/fujian",
             "LINK_TEXT_KEY": "VIEW_JOURNEY",
             "ORDER": 15,
             "ENABLED": {
@@ -197,7 +197,7 @@
             "TITLE_KEY": "HIGHLIGHT_CHILECHUAN_TITLE",
             "DESCRIPTION_KEY": "HIGHLIGHT_CHILECHUAN_DESCRIPTION",
             "ALT_KEY": "HIGHLIGHT_CHILECHUAN_ALT",
-            "HREF": "/travel/CN/InnerMongolia",
+            "HREF": "/travel/CN/inner-mongolia",
             "LINK_TEXT_KEY": "VIEW_JOURNEY",
             "ORDER": 20,
             "ENABLED": {
@@ -222,7 +222,7 @@
             "TITLE_KEY": "HIGHLIGHT_KL_SKYLINE_TITLE",
             "DESCRIPTION_KEY": "HIGHLIGHT_KL_SKYLINE_DESCRIPTION",
             "ALT_KEY": "HIGHLIGHT_KL_SKYLINE_ALT",
-            "HREF": "/travel/MY/KL",
+            "HREF": "/travel/MY/kuala-lumpur",
             "LINK_TEXT_KEY": "VIEW_JOURNEY",
             "ORDER": 23,
             "ENABLED": {
@@ -247,7 +247,7 @@
             "TITLE_KEY": "HIGHLIGHT_HONG_KONG_TRAM_TITLE",
             "DESCRIPTION_KEY": "HIGHLIGHT_HONG_KONG_TRAM_DESCRIPTION",
             "ALT_KEY": "HIGHLIGHT_HONG_KONG_TRAM_ALT",
-            "HREF": "/travel/CN/HongKong",
+            "HREF": "/travel/CN/hong-kong",
             "LINK_TEXT_KEY": "VIEW_JOURNEY",
             "ORDER": 25,
             "ENABLED": {
@@ -273,7 +273,7 @@
             "TITLE_KEY": "HIGHLIGHT_YUNNAN_TITLE",
             "DESCRIPTION_KEY": "HIGHLIGHT_YUNNAN_DESCRIPTION",
             "ALT_KEY": "HIGHLIGHT_YUNNAN_ALT",
-            "HREF": "/travel/CN/YunNan",
+            "HREF": "/travel/CN/yunnan",
             "LINK_TEXT_KEY": "VIEW_JOURNEY",
             "ORDER": 100,
             "ENABLED": {
@@ -298,7 +298,7 @@
             "TITLE_KEY": "HIGHLIGHT_KL_CITY_TITLE",
             "DESCRIPTION_KEY": "HIGHLIGHT_KL_CITY_DESCRIPTION",
             "ALT_KEY": "HIGHLIGHT_KL_CITY_ALT",
-            "HREF": "/travel/MY/KL",
+            "HREF": "/travel/MY/kuala-lumpur",
             "LINK_TEXT_KEY": "VIEW_JOURNEY",
             "ORDER": 40,
             "ENABLED": {
@@ -323,7 +323,7 @@
             "TITLE_KEY": "HIGHLIGHT_PENANG_BRIDGE_TITLE",
             "DESCRIPTION_KEY": "HIGHLIGHT_PENANG_BRIDGE_DESCRIPTION",
             "ALT_KEY": "HIGHLIGHT_PENANG_BRIDGE_ALT",
-            "HREF": "/travel/MY/Pinang",
+            "HREF": "/travel/MY/penang",
             "LINK_TEXT_KEY": "VIEW_JOURNEY",
             "ORDER": 70,
             "ENABLED": {
@@ -348,7 +348,7 @@
             "TITLE_KEY": "HIGHLIGHT_YANTAI_TITLE",
             "DESCRIPTION_KEY": "HIGHLIGHT_YANTAI_DESCRIPTION",
             "ALT_KEY": "HIGHLIGHT_YANTAI_ALT",
-            "HREF": "/travel/CN/ShanDong",
+            "HREF": "/travel/CN/shandong",
             "LINK_TEXT_KEY": "VIEW_JOURNEY",
             "ORDER": 90,
             "ENABLED": {
@@ -373,7 +373,7 @@
             "TITLE_KEY": "HIGHLIGHT_PUTRAJAYA_TITLE",
             "DESCRIPTION_KEY": "HIGHLIGHT_PUTRAJAYA_DESCRIPTION",
             "ALT_KEY": "HIGHLIGHT_PUTRAJAYA_ALT",
-            "HREF": "/travel/MY/Putrajaya",
+            "HREF": "/travel/MY/putrajaya",
             "LINK_TEXT_KEY": "VIEW_JOURNEY",
             "ORDER": 140,
             "ENABLED": {
@@ -398,7 +398,7 @@
             "TITLE_KEY": "HIGHLIGHT_HONG_KONG_TRAM_TITLE",
             "DESCRIPTION_KEY": "HIGHLIGHT_HONG_KONG_TRAM_DESCRIPTION",
             "ALT_KEY": "HIGHLIGHT_HONG_KONG_TRAM_ALT",
-            "HREF": "/travel/CN/HongKong",
+            "HREF": "/travel/CN/hong-kong",
             "LINK_TEXT_KEY": "VIEW_JOURNEY",
             "ORDER": 150,
             "ENABLED": {

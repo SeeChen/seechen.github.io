@@ -1,0 +1,35 @@
+{
+    "CLOSING_NOTE": "99 / Closing note",
+    "TAGLINE": "A personal archive of journeys, images, projects, and time.",
+    "RELEASE_LOCALIZED_NAME": "琥珀",
+    "RELEASE_DESCRIPTION": "Early ideas and code, reshaped into the first digital amber.",
+
+    "SUBSCRIBE_TITLE": "Subscribe",
+    "SUBSCRIBE_DESCRIPTION": "No questions asked, please. Still building. All the public companies have one, so I jumped on the bandwagon. Figuratively speaking, this is step one toward my future IPO. Right now, I have no clue what it’s for or when it’ll be ready. It will work when it’s meant to be. Destiny awaits.",
+    "SUBSCRIBE_ACTION": "Subscribe",
+    "COMING_SOON": "Coming soon",
+
+    "MENU_TITLE": "Menu",
+    "MENU_HOME_DESCRIPTION": "Return to the beginning",
+    "MENU_TRAVEL_DESCRIPTION": "Places, routes, and remembered moments",
+    "MENU_NOTES_DESCRIPTION": "Articles, learning notes, and build logs",
+    "MENU_PROJECTS_DESCRIPTION": "Things I build and maintain",
+    "MENU_ABOUT_DESCRIPTION": "The person and thinking behind this site",
+
+    "ABOUT_TITLE": "About This Site",
+    "ABOUT_INTRO": "SeeChen is an independently designed and developed personal website for collecting travel, photography, projects, and evolving ideas.",
+    "ABOUT_PLATFORM_PREFIX": "Hosted on ",
+    "ABOUT_PLATFORM_SUFFIX": ", and built with HTML, CSS, and native JavaScript. Some code is reviewed and refined with AI-assisted tools.",
+    "ABOUT_ISSUES_PREFIX": "Found a problem or have a suggestion? Visit ",
+    "ABOUT_ISSUES_SUFFIX": ".",
+    "ABOUT_EASTER_EGG": "Suggestions are welcome (except “use a framework” 🌚). Thank you for stopping by. LOVE you 😘",
+
+    "LICENSE_TITLE": "License",
+    "LICENSE_CODE_DESCRIPTION": "HTML, CSS, JavaScript, and interface configuration are released under GNU GPL v3.0.",
+    "LICENSE_MEDIA_DESCRIPTION": "Original photographs, video, writing, and personal data remain © LEE SEE CHEN. Third-party assets retain their own licenses.",
+    "LICENSE_ACTION": "Read the full license",
+
+    "SOCIAL_TITLE": "05 / Elsewhere",
+    "COPYRIGHT_EN": "Copyright © 2024–2026 LEE SEE CHEN. All rights reserved.",
+    "COPYRIGHT_ZH": "版权所有 © 2024–2026 LEE SEE CHEN."
+}

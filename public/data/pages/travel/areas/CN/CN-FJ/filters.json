@@ -1,0 +1,19 @@
+{
+    "SUBDIVISION_ID": "CN-FJ",
+    "ITEMS": [
+        {
+            "ID": "coastal-aquaculture-from-above",
+            "ORDER": 1,
+            "PAGE": 1,
+            "AREA": "lianjiang",
+            "TAGS": ["coast", "mountain", "aerial"]
+        },
+        {
+            "ID": "flight-over-temple",
+            "ORDER": 2,
+            "PAGE": 1,
+            "AREA": "xiamen",
+            "TAGS": ["temple", "aircraft", "city"]
+        }
+    ]
+}

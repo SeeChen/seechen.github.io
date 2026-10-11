@@ -12,7 +12,9 @@
  */
 
 /**
- * @fileoverview Generic paginated repository for SeeChen Website.
+ * @fileoverview Static JSON and API pagination boundary for SeeChen Website.
+ *
+ * This repository is retained for incremental page data sources.
  */
 
 import { SEECHEN_WEBPAGE_CONFIG } from '../config/app-config.js';

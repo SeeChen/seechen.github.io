@@ -61,7 +61,7 @@ class ClassEventAgent {
             return match[1] || match[2];
         }
 
-        return 'SeeChen'; // SeeChen is the BEST!!!!
+        return 'SeeChen'; // See Chen is the BEST!!!!
     }
 
     /**

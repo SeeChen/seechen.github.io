@@ -17,12 +17,13 @@
 
 import { SEECHEN_WEBPAGE_CONFIG } from '../config/app-config.js';
 import { SEECHEN_WEBPAGE_CONTEXT } from '../core/app-context.js';
+import { SEECHEN_DEFAULT_LOCALE } from '../util/language.js';
 import { logger } from '../util/logger.js';
 import { isNonEmptyString, hasOwn } from '../util/type.js';
 import { SEECHEN_RESOURCE } from './resource.js';
 
-const DEFAULT_LOCALE = 'en_US';
 const NAMESPACE_LOADERS = new Map();
+const NAMESPACE_PATHS   = new Map();
 
 /**
  * Gets the active locale.
@@ -35,7 +36,7 @@ function getLocale(locale = '') {
     }
 
     // Use the runtime language when the caller does not provide one.
-    return SEECHEN_WEBPAGE_CONTEXT.LANGUAGE.CURRENT || DEFAULT_LOCALE;
+    return SEECHEN_WEBPAGE_CONTEXT.LANGUAGE.CURRENT || SEECHEN_DEFAULT_LOCALE;
 }
 
 /**
@@ -47,7 +48,7 @@ function getNamespacePath(namespace) {
     const languagePath = SEECHEN_WEBPAGE_CONFIG.REGISTRY.LANGUAGE_PATH;
     const configuredPath = languagePath[namespace.toUpperCase()];
 
-    return configuredPath || namespace;
+    return NAMESPACE_PATHS.get(namespace) || configuredPath || namespace;
 }
 
 /**
@@ -83,11 +84,30 @@ export const SEECHEN_I18N = {
      * Loads a translation namespace for a locale.
      * @param {string} namespace
      * @param {string=} locale
+     * @param {string=} namespacePath
      * @return {!Promise<!Object>}
      */
-    async loadNamespace(namespace, locale = '') {
+    async loadNamespace(namespace, locale = '', namespacePath = '') {
         if (!isNonEmptyString(namespace)) {
             throw new TypeError('I18n namespace must be a non-empty string.');
+        }
+
+        if (namespacePath) {
+            if (!isNonEmptyString(namespacePath)) {
+                throw new TypeError(
+                    'I18n namespace path must be a non-empty string.',
+                );
+            }
+
+            const registeredPath = NAMESPACE_PATHS.get(namespace);
+
+            if (registeredPath && registeredPath !== namespacePath) {
+                throw new Error(
+                    `I18n namespace path cannot change: ${namespace}`,
+                );
+            }
+
+            NAMESPACE_PATHS.set(namespace, namespacePath);
         }
 
         const targetLocale = getLocale(locale);

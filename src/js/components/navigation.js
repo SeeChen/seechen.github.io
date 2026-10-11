@@ -40,6 +40,7 @@ const COMPONENT_NAME = 'NAVIGATION';
 const REGION_NAME = 'NAVIGATION';
 const MENU_TOGGLE_ACTION = 'toggle-menu';
 const EDITORIAL_VARIANT = 'EDITORIAL';
+const GLOBE_VARIANT = 'GLOBE';
 const DEFAULT_VARIANT = 'DEFAULT';
 const EXPANDED_MODE = 'EXPANDED';
 const COMPACT_MODE = 'COMPACT';
@@ -254,10 +255,15 @@ function configureRoutePresentation(routeResult) {
 
     const config = routeResult.navigation;
     const isEditorial = config?.VARIANT === EDITORIAL_VARIANT;
+    const isGlobe = config?.VARIANT === GLOBE_VARIANT;
 
-    navigationState.variant = isEditorial ?
-        EDITORIAL_VARIANT :
-        DEFAULT_VARIANT;
+    if (isEditorial) {
+        navigationState.variant = EDITORIAL_VARIANT;
+    } else if (isGlobe) {
+        navigationState.variant = GLOBE_VARIANT;
+    } else {
+        navigationState.variant = DEFAULT_VARIANT;
+    }
     navigationState.mode = COMPACT_MODE;
 
     if (!isEditorial) {
@@ -306,6 +312,13 @@ function createNavigationVDom() {
         (Math.max(0, activeIndex) + 0.5) * 100 / menuCount
     );
     const indicatorClassNames = ['seechen-navigation__desktop-indicator'];
+    const isExpandedEditorial =
+        navigationState.variant === EDITORIAL_VARIANT &&
+        navigationState.mode === EXPANDED_MODE;
+    const brandName = isExpandedEditorial ?
+        navigationState.manifest.SITE.EDITORIAL_NAME ||
+            navigationState.manifest.SITE.NAME :
+        navigationState.manifest.SITE.NAME;
 
     if (activeIndex < 0) {
         indicatorClassNames.push(
@@ -319,7 +332,7 @@ function createNavigationVDom() {
     setSeeChenLayoutSlotChildren(
         layout,
         'brand',
-        [navigationState.manifest.SITE.NAME],
+        [brandName],
     );
     setSeeChenLayoutSlotChildren(
         layout,
@@ -557,6 +570,15 @@ export const SEECHEN_NAVIGATION = {
         navigationState.activeMenu = routeResult.activeMenu;
         navigationState.isMenuOpen = false;
         configureRoutePresentation(routeResult);
+        updateNavigationRegion();
+    },
+
+    /** Refreshes localized Navigation content without changing route state. */
+    refresh() {
+        if (!navigationState) {
+            return;
+        }
+
         updateNavigationRegion();
     },
 

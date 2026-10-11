@@ -41,7 +41,7 @@ const WORK_PROJECT_SLOT      = 'work-projects';
 
 const TRAVEL_HIGHLIGHT_SLOT     = 'travel-highlights';
 const TRAVEL_CONTROLS_SLOT      = 'travel-controls';
-const TRAVEL_NAMESPACE          = 'TRAVEL';
+const TRAVEL_NAMESPACE          = 'HOME_TRAVEL';
 const TRAVEL_CAROUSEL_SELECTOR  = '[data-seechen-travel-carousel]';
 const TRAVEL_TRACK_SELECTOR     = '[data-seechen-travel-track]';
 const TRAVEL_CARD_SELECTOR      = '[data-seechen-travel-highlight]';

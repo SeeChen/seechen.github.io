@@ -1,8 +1,6 @@
 /**
  * seechen.github.io
  * https://github.com/SeeChen/seechen.github.io
- * 
- * @file language.js
  *
  * Copyright (C) 2024-2026 LEE SEE CHEN.
  *
@@ -14,32 +12,35 @@
  */
 
 /**
- * @fileoverview Core Language Utility.
+ * @fileoverview Language preference detection and persistence utility.
  */
 
 import { logger } from './logger.js';
 
-const DEFAULT_LOCALE = 'en_US';
-const SUPPORTED_LOCALES = Object.freeze(['zh_CN', 'en_US']);
+export const SEECHEN_DEFAULT_LOCALE = 'en_US';
+export const SEECHEN_SUPPORTED_LOCALES = Object.freeze(['zh_CN', 'en_US']);
+
 const LANGUAGE_COOKIE_NAME = 'userLanguage';
 const COOKIE_MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
 
 export class UserLanguage {
     /**
-     * Formats the browser language to a supported locale.
-     * @param {string} browserLanguage
+     * Formats a language identifier as a supported locale.
+     * @param {string} language
      * @return {string}
      */
-    #formatLocale(browserLanguage) {
-        let locale = browserLanguage.replaceAll('-', '_');
-        logger.debug(`Browser language: ${browserLanguage} | Locale: ${locale}`);
+    #formatLocale(language) {
+        let locale = language.replaceAll('-', '_');
+        logger.debug(`Language input: ${language} | Locale: ${locale}`);
 
         const parts = locale.split('_');
         if (parts.length === 2) {
             locale = `${parts[0]}_${parts[1].toUpperCase()}`;
         }
 
-        const supported = this.#isSupportedLocale(locale) ? locale : DEFAULT_LOCALE;
+        const supported = this.#isSupportedLocale(locale) ?
+            locale :
+            SEECHEN_DEFAULT_LOCALE;
         logger.debug(`Formatted locale: ${supported}`);
         return supported;
     }
@@ -50,7 +51,20 @@ export class UserLanguage {
      * @return {boolean}
      */
     #isSupportedLocale(locale) {
-        return SUPPORTED_LOCALES.includes(locale);
+        return SEECHEN_SUPPORTED_LOCALES.includes(locale);
+    }
+
+    /**
+     * Normalizes a language value to a supported locale.
+     * @param {*} language
+     * @return {string}
+     */
+    normalizeLocale(language) {
+        if (typeof language !== 'string' || !language.trim()) {
+            return SEECHEN_DEFAULT_LOCALE;
+        }
+
+        return this.#formatLocale(language.trim());
     }
 
     /**
@@ -70,7 +84,7 @@ export class UserLanguage {
                 return cookieMatch[1];
             }
             logger.warn(`User language is not supported: ${cookieMatch[1]}`);
-            detected = DEFAULT_LOCALE;
+            detected = SEECHEN_DEFAULT_LOCALE;
         } else {
             detected = this.#formatLocale(navigator.language);
             logger.info(`User language from browser: ${detected}`);
@@ -81,13 +95,15 @@ export class UserLanguage {
     }
 
     /**
-     * Sets the user language.
+     * Persists the user language.
      * @param {string} language
+     * @return {string}
      */
     setLanguage(language) {
-        const locale = this.#isSupportedLocale(language) ? language : DEFAULT_LOCALE;
+        const locale = this.normalizeLocale(language);
         logger.debug(`Setting user language: ${locale}`);
         document.cookie =
             `${LANGUAGE_COOKIE_NAME}=${locale};max-age=${COOKIE_MAX_AGE_SECONDS};path=/`;
+        return locale;
     }
 }

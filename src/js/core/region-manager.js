@@ -99,6 +99,16 @@ export const SEECHEN_REGION_MANAGER = {
     },
 
     /**
+     * Explicitly controls whether a rendered region participates in layout.
+     * @param {string} regionName
+     * @param {boolean} isVisible
+     */
+    setVisible(regionName, isVisible) {
+        const root = getRegionElement(regionName);
+        root.classList.toggle('notInDisplay', !isVisible);
+    },
+
+    /**
      * Renders a virtual DOM tree into a region.
      * @param {string} regionName
      * @param {import('./vDom.js').VNode|string} regionVDom

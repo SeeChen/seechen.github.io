@@ -1,0 +1,11 @@
+{
+    "MENU_HOME": "主页",
+    "MENU_TRAVEL": "旅行",
+    "MENU_NOTES": "笔记",
+    "MENU_PROJECTS": "项目",
+    "MENU_ABOUT": "关于",
+    "MENU_COMING_SOON": "开发中",
+    "NAVIGATION_OPEN_MENU": "打开菜单",
+    "NAVIGATION_CLOSE_MENU": "关闭菜单",
+    "NOT_FOUND": "未找到页面"
+}

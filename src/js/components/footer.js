@@ -35,6 +35,23 @@ let responsiveCleanup = null;
 let footerState = null;
 
 /**
+ * Gets route-configured Footer visibility.
+ * @param {!Object} routeResult
+ * @return {boolean}
+ */
+function isFooterVisible(routeResult) {
+    return routeResult.shell?.FOOTER !== false;
+}
+
+/** Applies current Footer visibility without discarding persistent state. */
+function applyFooterVisibility() {
+    SEECHEN_REGION_MANAGER.setVisible(
+        REGION_NAME,
+        footerState?.isVisible !== false,
+    );
+}
+
+/**
  * Creates the configured release layout.
  * @param {!Object} release
  * @return {!Array<!Object>}
@@ -309,6 +326,7 @@ function handleViewportChange() {
         REGION_NAME,
         createFooterVDom(footerState.activeMenu),
     );
+    applyFooterVisibility();
 }
 
 /**
@@ -347,12 +365,14 @@ export const SEECHEN_FOOTER = {
             menuRoutes,
             socialItems,
             activeMenu: initialRoute.activeMenu,
+            isVisible: isFooterVisible(initialRoute),
         };
 
         SEECHEN_REGION_MANAGER.render(
             REGION_NAME,
             createFooterVDom(initialRoute.activeMenu),
         );
+        applyFooterVisibility();
         registerEvents();
         registerResponsiveEvents();
         logger.info('Footer rendered.');
@@ -368,10 +388,25 @@ export const SEECHEN_FOOTER = {
         }
 
         footerState.activeMenu = routeResult.activeMenu;
+        footerState.isVisible = isFooterVisible(routeResult);
         SEECHEN_REGION_MANAGER.update(
             REGION_NAME,
             createFooterVDom(footerState.activeMenu),
         );
+        applyFooterVisibility();
+    },
+
+    /** Refreshes localized Footer content without changing route state. */
+    refresh() {
+        if (!footerState) {
+            return;
+        }
+
+        SEECHEN_REGION_MANAGER.update(
+            REGION_NAME,
+            createFooterVDom(footerState.activeMenu),
+        );
+        applyFooterVisibility();
     },
 
     /**

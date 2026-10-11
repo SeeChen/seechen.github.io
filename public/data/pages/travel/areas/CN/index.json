@@ -1,0 +1,43 @@
+{
+    "AREA_ID": "CN",
+    "SUBDIVISIONS": [
+        {
+            "ID": "CN-BJ",
+            "PHOTO_COUNT": 2,
+            "INDEX": "/public/data/pages/travel/areas/CN/CN-BJ/index.json"
+        },
+        {
+            "ID": "CN-FJ",
+            "PHOTO_COUNT": 2,
+            "INDEX": "/public/data/pages/travel/areas/CN/CN-FJ/index.json"
+        },
+        {
+            "ID": "CN-HK",
+            "PHOTO_COUNT": 2,
+            "INDEX": "/public/data/pages/travel/areas/CN/CN-HK/index.json"
+        },
+        {
+            "ID": "CN-MO",
+            "PHOTO_COUNT": 0
+        },
+        {
+            "ID": "CN-NM",
+            "PHOTO_COUNT": 2,
+            "INDEX": "/public/data/pages/travel/areas/CN/CN-NM/index.json"
+        },
+        {
+            "ID": "CN-SD",
+            "PHOTO_COUNT": 2,
+            "INDEX": "/public/data/pages/travel/areas/CN/CN-SD/index.json"
+        },
+        {
+            "ID": "CN-SH",
+            "PHOTO_COUNT": 0
+        },
+        {
+            "ID": "CN-YN",
+            "PHOTO_COUNT": 1,
+            "INDEX": "/public/data/pages/travel/areas/CN/CN-YN/index.json"
+        }
+    ]
+}

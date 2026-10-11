@@ -17,12 +17,14 @@
 
 import { SEECHEN_WEBPAGE_CONFIG } from '../config/app-config.js';
 import { SEECHEN_WEBPAGE_CONTEXT } from './app-context.js';
+import { SEECHEN_COMPONENTS } from './component-registry.js';
 import { EventAgent } from '../middleware/eventAgent.js';
 import { logger } from '../util/logger.js';
 import { cloneSeeChenObject, isNonEmptyString } from '../util/type.js';
 import { SEECHEN_LAYOUT } from '../repositories/layout-repository.js';
-import { SEECHEN_RESOURCE } from '../services/resource.js';
 import { SEECHEN_I18N } from '../services/i18n-service.js';
+import { SEECHEN_LANGUAGE } from '../services/language-service.js';
+import { SEECHEN_RESOURCE } from '../services/resource.js';
 import { vDom } from './vDom.js';
 import { SEECHEN_REGION_MANAGER } from './region-manager.js';
 
@@ -36,6 +38,7 @@ let activePage = null;
 let pendingPage = null;
 let retainedRegion = '';
 let navigationSequence = 0;
+let languageCleanup = null;
 
 /**
  * Gets page config by page name.
@@ -61,6 +64,27 @@ function getPageConfig(pageName) {
 async function loadNamespaces(namespaces = []) {
     await Promise.all(namespaces.map((namespace) => {
         return SEECHEN_I18N.loadNamespace(namespace);
+    }));
+}
+
+/**
+ * Registers only the components required by one page shell.
+ * @param {!Array<string>=} components
+ * @return {!Promise<void>}
+ */
+async function loadComponents(components = []) {
+    if (
+        !Array.isArray(components) ||
+        components.some((component) => !isNonEmptyString(component)) ||
+        new Set(components).size !== components.length
+    ) {
+        throw new TypeError(
+            'Page COMPONENTS must contain unique configured component names.',
+        );
+    }
+
+    await Promise.all(components.map((component) => {
+        return SEECHEN_COMPONENTS.register(component);
     }));
 }
 
@@ -156,6 +180,7 @@ function createPageRecord(options) {
         region: options.region || '',
         routeResult: options.routeResult || null,
         state: options.state || null,
+        ready: false,
         lifecycleContext: options.lifecycleContext || null,
     };
 }
@@ -293,12 +318,13 @@ async function preparePage(page) {
     const [pageModule, layout] = await Promise.all([
         loadPageModule(pageConfig),
         SEECHEN_LAYOUT.getPageLayout(layoutName),
+        loadComponents(pageConfig.COMPONENTS || []),
         loadNamespaces(pageConfig.I18N || []),
         styleLoader,
     ]);
 
     page.module = pageModule;
-    page.layout = cloneSeeChenObject(layout);
+    page.layout = layout;
     return page;
 }
 
@@ -339,6 +365,58 @@ function updatePageState(page, pageState) {
 }
 
 /**
+ * Updates an already mounted page when its module owns both routes.
+ * @param {!Object} routeResult
+ * @param {!Object} pageConfig
+ * @param {string} regionName
+ * @param {number} navigationId
+ * @return {!Promise<boolean>}
+ */
+async function updateActivePageRoute(
+    routeResult,
+    pageConfig,
+    regionName,
+    navigationId,
+) {
+    const page = activePage;
+
+    if (
+        !page?.ready ||
+        page.config !== pageConfig ||
+        page.region !== regionName ||
+        typeof page.module?.canUpdateRoute !== 'function' ||
+        !page.module.canUpdateRoute(page.routeResult, routeResult)
+    ) {
+        return false;
+    }
+
+    cancelPendingPage();
+    const previousRoute = page.routeResult;
+    const nextState = await page.module.updateRoute(
+        previousRoute,
+        routeResult,
+        page.state,
+        page.lifecycleContext,
+    );
+
+    if (
+        activePage !== page ||
+        page.lifecycleContext.signal.aborted ||
+        navigationId !== navigationSequence
+    ) {
+        return true;
+    }
+
+    page.routeResult = routeResult;
+    page.lifecycleContext.routeResult = routeResult;
+    updatePageState(page, nextState);
+    SEECHEN_WEBPAGE_CONTEXT.PAGE.CURRENT_ROUTE = routeResult;
+    updateDocumentTitle(routeResult);
+    logger.info(`Page route updated in place: ${routeResult.name}`);
+    return true;
+}
+
+/**
  * Updates the document title when route title config is available.
  * @param {!Object} routeResult
  */
@@ -357,7 +435,82 @@ function updateDocumentTitle(routeResult) {
     document.title = `${SEECHEN_I18N.t(namespace, key)} | SEECHEN`;
 }
 
+/**
+ * Rebuilds the active page from its original layout and current state.
+ * @param {!Object} change
+ * @return {!Promise<void>}
+ */
+async function refreshActivePageLanguage(change) {
+    const page = activePage;
+
+    if (!page?.ready || !page.lifecycleContext?.isActive()) {
+        return;
+    }
+
+    let nextLayout = cloneSeeChenObject(page.layout);
+
+    if (page.module?.transformLayout) {
+        nextLayout = await page.module.transformLayout(
+            nextLayout,
+            page.routeResult,
+            page.state,
+            page.lifecycleContext,
+        );
+    }
+
+    if (
+        activePage !== page ||
+        !page.lifecycleContext.isActive() ||
+        SEECHEN_LANGUAGE.getLocale() !== change.locale
+    ) {
+        return;
+    }
+
+    page.lifecycleContext.updateRegion(vDom.create(nextLayout));
+
+    if (page.module?.refreshLanguage) {
+        await page.module.refreshLanguage(
+            change,
+            page.state,
+            page.lifecycleContext,
+        );
+    }
+
+    if (
+        activePage !== page ||
+        !page.lifecycleContext.isActive() ||
+        SEECHEN_LANGUAGE.getLocale() !== change.locale
+    ) {
+        return;
+    }
+
+    updateDocumentTitle(page.routeResult);
+    logger.info(`Page language refreshed: ${page.routeResult.page}`);
+}
+
+/** Starts an isolated active-page refresh after a language event. */
+function handleLanguageChange(change) {
+    refreshActivePageLanguage(change).catch((error) => {
+        logger.error('Failed to refresh the active page language.', error);
+    });
+}
+
 export const SEECHEN_PAGE_MANAGER = {
+    /** Registers the application-level language subscription once. */
+    initialize() {
+        if (languageCleanup) {
+            return;
+        }
+
+        languageCleanup = SEECHEN_LANGUAGE.subscribe(
+            handleLanguageChange,
+            {
+                sender: 'PageManager',
+                scope: 'APP:PAGE_MANAGER',
+            },
+        );
+    },
+
     /**
      * Navigates to a route result and runs the page lifecycle.
      * @param {!Object} routeResult
@@ -368,6 +521,18 @@ export const SEECHEN_PAGE_MANAGER = {
         const pageConfig = getPageConfig(routeResult.page);
         const regionName = resolveRegionName(routeResult, pageConfig);
         const eventScope = pageConfig.EVENT_SCOPE || `PAGE:${routeResult.page}`;
+
+        if (
+            await updateActivePageRoute(
+                routeResult,
+                pageConfig,
+                regionName,
+                navigationId,
+            )
+        ) {
+            return;
+        }
+
         const lifecycleContext = createLifecycleContext(
             routeResult,
             eventScope,
@@ -458,6 +623,8 @@ export const SEECHEN_PAGE_MANAGER = {
                 return;
             }
 
+            page.ready = true;
+            updateDocumentTitle(routeResult);
             setPageStatus(regionName, PAGE_STATUS.READY);
             logger.info(`Page rendered: ${routeResult.page}`);
         } catch (error) {
@@ -491,6 +658,8 @@ export const SEECHEN_PAGE_MANAGER = {
         navigationSequence++;
         cancelPendingPage();
         await destroyCurrentPage();
+        languageCleanup?.();
+        languageCleanup = null;
 
         if (retainedRegion) {
             SEECHEN_REGION_MANAGER.clear(retainedRegion);

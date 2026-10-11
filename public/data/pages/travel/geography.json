@@ -1,0 +1,284 @@
+{
+    "STANDARD": {
+        "AREA": "ISO 3166-1",
+        "SUBDIVISION": "ISO 3166-2",
+        "UPDATED_AT": "2026-07-25"
+    },
+    "BOUNDARIES": {
+        "WORLD": "/public/data/maps/travel/world.geojson"
+    },
+    "AREA_INDEX": "/public/data/pages/travel/areas/index.json",
+    "MAP_GROUPS": [
+        {
+            "ID": "CN",
+            "MEMBERS": [
+                {
+                    "FEATURE_ID": "CN",
+                    "TARGET": {
+                        "AREA_ID": "CN"
+                    }
+                },
+                {
+                    "FEATURE_ID": "HK",
+                    "TARGET": {
+                        "AREA_ID": "CN",
+                        "SUBDIVISION_ID": "CN-HK"
+                    }
+                },
+                {
+                    "FEATURE_ID": "MO",
+                    "TARGET": {
+                        "AREA_ID": "CN",
+                        "SUBDIVISION_ID": "CN-MO"
+                    }
+                }
+            ]
+        }
+    ],
+    "AREAS": [
+        {
+            "ID": "CN",
+            "NUMERIC_CODE": "156",
+            "SLUG": "china",
+            "ALIASES": [
+                "cn",
+                "china",
+                "中国",
+                "中國"
+            ],
+            "NAME_KEY": "AREA_CHINA",
+            "BOUNDARY": "/public/data/maps/travel/cn-subdivisions.geojson",
+            "INDEX": "/public/data/pages/travel/areas/CN/index.json",
+            "I18N_PATH": "pages/travel/CN",
+            "SUBDIVISIONS": [
+                {
+                    "ID": "CN-BJ",
+                    "SLUG": "beijing",
+                    "ALIASES": [
+                        "bj",
+                        "北京",
+                        "北京市"
+                    ],
+                    "NAME_KEY": "SUBDIVISION_BEIJING"
+                },
+                {
+                    "ID": "CN-FJ",
+                    "SLUG": "fujian",
+                    "ALIASES": [
+                        "福建",
+                        "福建省"
+                    ],
+                    "NAME_KEY": "SUBDIVISION_FUJIAN"
+                },
+                {
+                    "ID": "CN-HK",
+                    "SLUG": "hong-kong",
+                    "ALIASES": [
+                        "hk",
+                        "hongkong",
+                        "香港",
+                        "香港特别行政区",
+                        "香港特別行政區"
+                    ],
+                    "NAME_KEY": "SUBDIVISION_HONG_KONG"
+                },
+                {
+                    "ID": "CN-MO",
+                    "SLUG": "macao",
+                    "ALIASES": [
+                        "mo",
+                        "macau",
+                        "澳门",
+                        "澳門",
+                        "澳门特别行政区",
+                        "澳門特別行政區"
+                    ],
+                    "NAME_KEY": "SUBDIVISION_MACAO"
+                },
+                {
+                    "ID": "CN-NM",
+                    "SLUG": "inner-mongolia",
+                    "ALIASES": [
+                        "innermongolia",
+                        "nei-mongol",
+                        "内蒙古",
+                        "內蒙古",
+                        "内蒙古自治区",
+                        "內蒙古自治區"
+                    ],
+                    "NAME_KEY": "SUBDIVISION_INNER_MONGOLIA"
+                },
+                {
+                    "ID": "CN-SD",
+                    "SLUG": "shandong",
+                    "ALIASES": [
+                        "山东",
+                        "山東",
+                        "山东省",
+                        "山東省"
+                    ],
+                    "NAME_KEY": "SUBDIVISION_SHANDONG"
+                },
+                {
+                    "ID": "CN-SH",
+                    "SLUG": "shanghai",
+                    "ALIASES": [
+                        "sh",
+                        "上海",
+                        "上海市"
+                    ],
+                    "NAME_KEY": "SUBDIVISION_SHANGHAI"
+                },
+                {
+                    "ID": "CN-YN",
+                    "SLUG": "yunnan",
+                    "ALIASES": [
+                        "云南",
+                        "雲南",
+                        "云南省",
+                        "雲南省"
+                    ],
+                    "NAME_KEY": "SUBDIVISION_YUNNAN"
+                }
+            ]
+        },
+        {
+            "ID": "MY",
+            "NUMERIC_CODE": "458",
+            "SLUG": "malaysia",
+            "ALIASES": [
+                "my",
+                "malaysia",
+                "马来西亚",
+                "馬來西亞"
+            ],
+            "NAME_KEY": "AREA_MALAYSIA",
+            "BOUNDARY": "/public/data/maps/travel/my-subdivisions.geojson",
+            "INDEX": "/public/data/pages/travel/areas/MY/index.json",
+            "I18N_PATH": "pages/travel/MY",
+            "SUBDIVISIONS": [
+                {
+                    "ID": "MY-01",
+                    "SLUG": "johor",
+                    "ALIASES": [
+                        "柔佛",
+                        "柔佛州"
+                    ],
+                    "NAME_KEY": "SUBDIVISION_JOHOR"
+                },
+                {
+                    "ID": "MY-07",
+                    "SLUG": "penang",
+                    "ALIASES": [
+                        "pinang",
+                        "pulau-pinang",
+                        "槟城",
+                        "檳城",
+                        "槟城州",
+                        "檳城州"
+                    ],
+                    "NAME_KEY": "SUBDIVISION_PENANG"
+                },
+                {
+                    "ID": "MY-10",
+                    "SLUG": "selangor",
+                    "ALIASES": [
+                        "雪兰莪",
+                        "雪蘭莪",
+                        "雪兰莪州",
+                        "雪蘭莪州"
+                    ],
+                    "NAME_KEY": "SUBDIVISION_SELANGOR"
+                },
+                {
+                    "ID": "MY-14",
+                    "SLUG": "kuala-lumpur",
+                    "ALIASES": [
+                        "kl",
+                        "kualalumpur",
+                        "kuala_lumpur",
+                        "吉隆坡"
+                    ],
+                    "NAME_KEY": "SUBDIVISION_KUALA_LUMPUR"
+                },
+                {
+                    "ID": "MY-16",
+                    "SLUG": "putrajaya",
+                    "ALIASES": [
+                        "布城",
+                        "布特拉再也"
+                    ],
+                    "NAME_KEY": "SUBDIVISION_PUTRAJAYA"
+                }
+            ]
+        },
+        {
+            "ID": "SG",
+            "NUMERIC_CODE": "702",
+            "SLUG": "singapore",
+            "ALIASES": [
+                "sg",
+                "singapore",
+                "新加坡"
+            ],
+            "NAME_KEY": "AREA_SINGAPORE",
+            "BOUNDARY": "/public/data/maps/travel/sg-subdivisions.geojson",
+            "INDEX": "/public/data/pages/travel/areas/SG/index.json",
+            "I18N_PATH": "pages/travel/SG",
+            "SUBDIVISIONS": [
+                {
+                    "ID": "SG-01",
+                    "SLUG": "central-singapore",
+                    "ALIASES": [
+                        "central",
+                        "central-singapore",
+                        "新加坡中区"
+                    ],
+                    "NAME_KEY": "SUBDIVISION_CENTRAL_SINGAPORE"
+                },
+                {
+                    "ID": "SG-02",
+                    "SLUG": "north-east",
+                    "ALIASES": [
+                        "northeast",
+                        "north-east",
+                        "东北",
+                        "東北"
+                    ],
+                    "NAME_KEY": "SUBDIVISION_NORTH_EAST"
+                },
+                {
+                    "ID": "SG-03",
+                    "SLUG": "north-west",
+                    "ALIASES": [
+                        "northwest",
+                        "north-west",
+                        "西北"
+                    ],
+                    "NAME_KEY": "SUBDIVISION_NORTH_WEST"
+                },
+                {
+                    "ID": "SG-04",
+                    "SLUG": "south-east",
+                    "ALIASES": [
+                        "southeast",
+                        "south-east",
+                        "东南",
+                        "東南"
+                    ],
+                    "NAME_KEY": "SUBDIVISION_SOUTH_EAST"
+                },
+                {
+                    "ID": "SG-05",
+                    "SLUG": "south-west",
+                    "ALIASES": [
+                        "southwest",
+                        "south-west",
+                        "西南"
+                    ],
+                    "NAME_KEY": "SUBDIVISION_SOUTH_WEST"
+                }
+            ]
+        }
+    ]
+}

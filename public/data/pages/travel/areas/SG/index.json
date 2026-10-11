@@ -1,0 +1,25 @@
+{
+    "AREA_ID": "SG",
+    "SUBDIVISIONS": [
+        {
+            "ID": "SG-01",
+            "PHOTO_COUNT": 0
+        },
+        {
+            "ID": "SG-02",
+            "PHOTO_COUNT": 0
+        },
+        {
+            "ID": "SG-03",
+            "PHOTO_COUNT": 0
+        },
+        {
+            "ID": "SG-04",
+            "PHOTO_COUNT": 0
+        },
+        {
+            "ID": "SG-05",
+            "PHOTO_COUNT": 0
+        }
+    ]
+}

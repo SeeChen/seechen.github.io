@@ -47,6 +47,15 @@
                 "PAGE": "TRAVEL",
                 "LAYOUT": "TRAVEL",
                 "ENABLED": true,
+                "NAVIGATION": {
+                    "VARIANT": "GLOBE"
+                },
+                "SHELL": {
+                    "FOOTER": false
+                },
+                "DATA": {
+                    "GEOGRAPHY": "/public/data/pages/travel/geography.json"
+                },
                 "TITLE": {
                     "NAMESPACE": "SHELL",
                     "KEY": "MENU_TRAVEL"
@@ -59,13 +68,19 @@
                 }
             },
             {
-                "NAME": "TRAVEL_COUNTRY",
-                "PATH": "/travel/:countryId",
+                "NAME": "TRAVEL_AREA",
+                "PATH": "/travel/:areaId",
                 "PAGE": "TRAVEL",
                 "LAYOUT": "TRAVEL",
                 "ACTIVE_MENU": "TRAVEL",
-                "PARAMS": {
-                    "countryId": "COUNTRY"
+                "NAVIGATION": {
+                    "VARIANT": "GLOBE"
+                },
+                "SHELL": {
+                    "FOOTER": false
+                },
+                "DATA": {
+                    "GEOGRAPHY": "/public/data/pages/travel/geography.json"
                 },
                 "TITLE": {
                     "NAMESPACE": "SHELL",
@@ -73,14 +88,19 @@
                 }
             },
             {
-                "NAME": "TRAVEL_REGION",
-                "PATH": "/travel/:countryId/:regionId",
+                "NAME": "TRAVEL_SUBDIVISION",
+                "PATH": "/travel/:areaId/:subdivisionId",
                 "PAGE": "TRAVEL",
                 "LAYOUT": "TRAVEL",
                 "ACTIVE_MENU": "TRAVEL",
-                "PARAMS": {
-                    "countryId": "COUNTRY",
-                    "regionId": "REGION"
+                "NAVIGATION": {
+                    "VARIANT": "GLOBE"
+                },
+                "SHELL": {
+                    "FOOTER": false
+                },
+                "DATA": {
+                    "GEOGRAPHY": "/public/data/pages/travel/geography.json"
                 },
                 "TITLE": {
                     "NAMESPACE": "SHELL",
@@ -88,37 +108,40 @@
                 }
             },
             {
-                "NAME": "LENS",
-                "PATH": "/lens",
-                "PAGE": "LENS",
-                "LAYOUT": "LENS",
-                "ENABLED": false,
+                "NAME": "TRAVEL_PHOTO",
+                "PATH": "/travel/:areaId/:subdivisionId/photo/:photoId",
+                "PAGE": "TRAVEL",
+                "LAYOUT": "TRAVEL",
+                "ACTIVE_MENU": "TRAVEL",
+                "NAVIGATION": {
+                    "VARIANT": "GLOBE"
+                },
+                "SHELL": {
+                    "FOOTER": false
+                },
+                "DATA": {
+                    "GEOGRAPHY": "/public/data/pages/travel/geography.json"
+                },
                 "TITLE": {
                     "NAMESPACE": "SHELL",
-                    "KEY": "MENU_LENS"
-                },
-                "MENU": {
-                    "VISIBLE": true,
-                    "ORDER": 30,
-                    "LABEL_KEY": "MENU_LENS",
-                    "DESCRIPTION_KEY": "MENU_LENS_DESCRIPTION"
+                    "KEY": "MENU_TRAVEL"
                 }
             },
             {
-                "NAME": "SERVICES",
-                "PATH": "/services",
-                "PAGE": "SERVICES",
-                "LAYOUT": "SERVICES",
+                "NAME": "NOTES",
+                "PATH": "/notes",
+                "PAGE": "NOTES",
+                "LAYOUT": "NOTES",
                 "ENABLED": false,
                 "TITLE": {
                     "NAMESPACE": "SHELL",
-                    "KEY": "MENU_SERVICES"
+                    "KEY": "MENU_NOTES"
                 },
                 "MENU": {
                     "VISIBLE": true,
                     "ORDER": 40,
-                    "LABEL_KEY": "MENU_SERVICES",
-                    "DESCRIPTION_KEY": "MENU_SERVICES_DESCRIPTION"
+                    "LABEL_KEY": "MENU_NOTES",
+                    "DESCRIPTION_KEY": "MENU_NOTES_DESCRIPTION"
                 }
             },
             {
@@ -133,7 +156,7 @@
                 },
                 "MENU": {
                     "VISIBLE": true,
-                    "ORDER": 50,
+                    "ORDER": 30,
                     "LABEL_KEY": "MENU_PROJECTS",
                     "DESCRIPTION_KEY": "MENU_PROJECTS_DESCRIPTION"
                 }
@@ -150,7 +173,7 @@
                 },
                 "MENU": {
                     "VISIBLE": true,
-                    "ORDER": 60,
+                    "ORDER": 50,
                     "LABEL_KEY": "MENU_ABOUT",
                     "DESCRIPTION_KEY": "MENU_ABOUT_DESCRIPTION"
                 }
@@ -179,30 +202,6 @@
             "/旅行": "/travel",
             "/旅游": "/travel",
             "/我的旅行": "/travel"
-        },
-        "PARAM_ALIASES": {
-            "COUNTRY": {
-                "CN": "CN",
-                "CHINA": "CN",
-                "中国": "CN",
-                "中國": "CN",
-                "MY": "MY",
-                "MALAYSIA": "MY",
-                "马来西亚": "MY",
-                "馬來西亞": "MY",
-                "SG": "SG",
-                "SINGAPORE": "SG",
-                "新加坡": "SG"
-            },
-            "REGION": {
-                "BEIJING": "BeiJing",
-                "北京": "BeiJing",
-                "SHANGHAI": "ShangHai",
-                "上海": "ShangHai",
-                "KL": "KL",
-                "KUALA_LUMPUR": "KL",
-                "吉隆坡": "KL"
-            }
         }
     },
     "SOCIAL": {
