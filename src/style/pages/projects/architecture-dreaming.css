@@ -1,0 +1,403 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+.hermit-dreaming {
+    --dream-mint      : #a8ffdb                                                       ;
+    --dream-gold      : #ffcf82                                                       ;
+    --dream-fault     : #ff9b88                                                       ;
+    --away            : clamp(0, (1 - var(--hermit-in, 1)) * 1.85, 1)                 ;
+    --leave           : var(--hermit-out, 0)                                          ;
+    --drift           : var(--hermit-travel, 0)                                       ;
+    position          : relative                                                      ;
+    isolation         : isolate                                                       ;
+    display           : grid                                                          ;
+    grid-template-rows: auto 1fr                                                      ;
+    margin            : calc(-1 * var(--hermit-inset, 0px)) -3vw -1vh                 ;
+    overflow          : clip                                                          ;
+    padding           : clamp(1.75rem, 5vh, 3.25rem) 6vw clamp(1.5rem, 3.5vh, 2.5rem) ;
+    box-sizing        : border-box                                                    ;
+    gap               : clamp(.5rem, 1.85vh, 1.6rem)                                  ;
+    color             : #effbf3                                                       ;
+    text-align        : center                                                        ;
+    font              : 400 clamp(1rem, 1.22vw, 1.25rem)/1.45 var(--seechen-font-body);
+    text-shadow       : 0 2px 9px #001317                                             ;
+    overflow-wrap     : anywhere                                                      ;
+}
+
+.hermit-dreaming :is(p, h2, figure, ol, dl, dd) {
+    margin : 0;
+    padding: 0;
+}
+
+.hermit-dreaming__sky {
+    position      : absolute                                                                                                                     ;
+    inset         : 0                                                                                                                            ;
+    overflow      : clip                                                                                                                         ;
+    background    : radial-gradient(ellipse at 50% 77%, #327073 0%, transparent 54%), linear-gradient(#06161f, #0c323d 57%, #256365 79%, #06171e);
+    z-index       : -1                                                                                                                           ;
+    pointer-events: none                                                                                                                         ;
+}
+
+.hermit-dreaming__sky::after {
+    content   : ""                                                                                                         ;
+    position  : absolute                                                                                                   ;
+    inset     : 0                                                                                                          ;
+    background: radial-gradient(ellipse, transparent 30%, #03152170 90%), linear-gradient(0deg, #02131aaf, transparent 27%);
+}
+
+.hermit-dreaming__night {
+    position: absolute;
+    inset   : 0       ;
+    width   : 100%    ;
+    height  : 100%    ;
+}
+
+.hermit-dreaming__dust {
+    opacity  : .48                                   ;
+    transform: translateY(calc(var(--drift) * -12px));
+}
+
+.hermit-dreaming__stars {
+    opacity  : .8                                    ;
+    transform: translateY(calc(var(--drift) * -36px));
+}
+
+.hermit-dreaming__far {
+    transform: translateY(calc(var(--drift) * 29px));
+}
+
+.hermit-dreaming__shore {
+    transform: translateY(calc(var(--drift) * 45px));
+}
+
+.hermit-dreaming__lamps {
+    opacity  : calc(.12 + var(--away) * .88)        ;
+    filter   : drop-shadow(0 0 4px #ffb244)         ;
+    transform: translateY(calc(var(--drift) * 45px));
+}
+
+.hermit-dreaming__near {
+    transform: translateY(calc(var(--drift) * 110px));
+}
+
+.hermit-dreaming__moon {
+    position     : absolute                                           ;
+    top          : 15%                                                ;
+    right        : 12%                                                ;
+    width        : clamp(2rem, 4vw, 4.25rem)                          ;
+    aspect-ratio : 1                                                  ;
+    border-radius: 50%                                                ;
+    box-shadow   : inset .55rem -.32rem #ffe3a0                       ;
+    filter       : drop-shadow(0 0 1rem #ffbc6099)                    ;
+    transform    : translateY(calc(var(--drift) * -5vh)) rotate(16deg);
+}
+
+.hermit-dreaming__foreground, .hermit-dreaming__arrival, .hermit-dreaming__trace {
+    opacity: var(--hermit-caption, 1);
+}
+
+.hermit-dreaming__foreground {
+    display        : flex                                 ;
+    justify-content: center                               ;
+    align-items    : center                               ;
+    gap            : 1rem                                 ;
+    color          : #bbd9d5                              ;
+    font           : .9rem/1.4 var(--seechen-font-mono)   ;
+    transform      : translateY(calc(var(--drift) * -2vh));
+}
+
+.hermit-dreaming__thread {
+    display    : flex                         ;
+    align-items: center                       ;
+    width      : clamp(3rem, 8vw, 9rem)       ;
+    opacity    : calc(.64 + .36 * var(--away));
+    color      : var(--dream-gold)            ;
+}
+
+.hermit-dreaming__thread::before {
+    content   : ""                                                  ;
+    flex      : 1                                                   ;
+    height    : 1px                                                 ;
+    background: linear-gradient(90deg, #ffd09630, var(--dream-gold));
+}
+
+.hermit-dreaming__batch {
+    position             : relative                                   ;
+    display              : grid                                       ;
+    grid-template-columns: minmax(0, 1fr)                             ;
+    grid-template-rows   : auto minmax(20rem, 1fr) minmax(3.6em, auto);
+    align-items          : center                                     ;
+}
+
+.hermit-dreaming__arrival {
+    z-index      : 1     ;
+    display      : grid  ;
+    justify-items: center;
+    gap          : .7rem ;
+}
+
+.hermit-dreaming .hermit-dreaming__heading {
+    font          : 500 clamp(2.2rem, 4.15vw, 4rem)/1.1 var(--seechen-font-brand);
+    text-wrap     : balance                                                      ;
+    letter-spacing: -.022em                                                      ;
+}
+
+.hermit-dreaming__wake {
+    color    : #c7e2df        ;
+    max-width: min(75%, 45rem);
+    text-wrap: balance        ;
+}
+
+.hermit-dreaming__memory {
+    position      : absolute                                                                                    ;
+    inset         : 0                                                                                           ;
+    margin-inline : auto                                                                                        ;
+    grid-area     : 2 / 1 / 3 / 2                                                                               ;
+    width         : min(64%, 96vh)                                                                              ;
+    height        : 100%                                                                                        ;
+    min-height    : 0                                                                                           ;
+    justify-self  : center                                                                                      ;
+    overflow      : visible                                                                                     ;
+    pointer-events: none                                                                                        ;
+    transform     : translateY(calc(var(--drift) * 3vh)) scale(calc(1 - var(--away) * .27 + var(--leave) * .65));
+}
+
+.hermit-dreaming__glass, .hermit-dreaming__satellites, .hermit-dreaming__arc {
+    transform-origin: 50% 47%;
+}
+
+.hermit-dreaming__glass {
+    transform: rotate(calc(-18deg * var(--drift)));
+}
+
+.hermit-dreaming__north, .hermit-dreaming__west, .hermit-dreaming__south, .hermit-dreaming__east {
+    transform-box   : fill-box                                                                                                       ;
+    transform-origin: center                                                                                                         ;
+    transform       : translate(calc(var(--away) * var(--dx)), calc(var(--away) * var(--dy))) rotate(calc(var(--away) * var(--spin)));
+}
+
+.hermit-dreaming__north {
+    --dx  : -124px;
+    --dy  : -109px;
+    --spin: -49deg;
+}
+
+.hermit-dreaming__west {
+    --dx  : -93px;
+    --dy  : 146px;
+    --spin: 69deg;
+}
+
+.hermit-dreaming__south {
+    --dx  : 207px;
+    --dy  : 107px;
+    --spin: 35deg;
+}
+
+.hermit-dreaming__east {
+    --dx  : 158px ;
+    --dy  : -121px;
+    --spin: -38deg;
+}
+
+.hermit-dreaming__projection {
+    opacity: clamp(0, 1 - var(--away) * 2 - var(--leave) * 6, 1);
+}
+
+.hermit-dreaming__links {
+    opacity: clamp(0, 1 - var(--away) * 2 - var(--leave) * 2, 1);
+}
+
+.hermit-dreaming__satellites {
+    transform: scale(calc(1 + var(--away) * .6 + var(--leave))) rotate(calc(var(--drift) * -45deg));
+}
+
+.hermit-dreaming__signal {
+    transform-origin: 50% 47%                                                                                                                                         ;
+    transform       : translate(calc(var(--away) * -315px + var(--leave) * 180px), calc(var(--away) * -42px - var(--leave) * 115px)) scale(calc(1 - var(--away) * .7));
+}
+
+.hermit-dreaming__arc {
+    transform: rotate(calc(var(--drift) * -74deg));
+    opacity  : calc(1 - var(--away) * .75)        ;
+}
+
+.hermit-dreaming__trace {
+    grid-area            : 2 / 1 / 4 / 2                                 ;
+    display              : grid                                          ;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-rows   : minmax(0, 1fr) auto                           ;
+    align-self           : stretch                                       ;
+    align-items          : center                                        ;
+    position             : relative                                      ;
+    list-style           : none                                          ;
+}
+
+.hermit-dreaming__trace li {
+    display      : grid                               ;
+    justify-items: center                             ;
+    gap          : .5rem                              ;
+    text-wrap    : balance                            ;
+    text-shadow  : 0 2px 5px #01171b, 0 0 1rem #01171b;
+}
+
+.hermit-dreaming__written {
+    transform: translateX(calc(-2vw * var(--away)));
+}
+
+.hermit-dreaming__recovery {
+    grid-area: 1 / 3                              ;
+    transform: translateX(calc(2vw * var(--away)));
+}
+
+.hermit-dreaming__mark {
+    color: var(--dream-mint)                                               ;
+    font : 500 clamp(1.6rem, 2.55vw, 2.6rem)/1.17 var(--seechen-font-brand);
+}
+
+.hermit-dreaming__source {
+    white-space: nowrap;
+}
+
+.hermit-dreaming__written .hermit-dreaming__mark {
+    color: var(--dream-gold);
+}
+
+.hermit-dreaming__interruption {
+    grid-area: 2 / 2;
+}
+
+.hermit-dreaming__interruption .hermit-dreaming__mark {
+    font : 400 1em var(--seechen-font-mono);
+    color: var(--dream-fault)              ;
+}
+
+.hermit-dreaming__interruption .hermit-dreaming__mark::before {
+    content      : ""           ;
+    display      : inline-block ;
+    margin-right : .6rem        ;
+    width        : .26em        ;
+    height       : .85em        ;
+    border-inline: 2px solid    ;
+    transform    : skewX(-25deg);
+}
+
+.hermit-dreaming__fork {
+    display   : grid  ;
+    margin-top: .5rem ;
+    gap       : .25rem;
+    font-size : .92em ;
+}
+
+.hermit-dreaming__outcome {
+    display        : flex             ;
+    gap            : .45rem           ;
+    justify-content: center           ;
+    align-items    : baseline         ;
+    color          : var(--dream-mint);
+}
+
+.hermit-dreaming__outcome:last-child {
+    color: var(--dream-gold);
+}
+
+.hermit-dreaming__subject {
+    color: #f1fcf8;
+}
+
+.hermit-dreaming__subject::after {
+    content: " →"   ;
+    color  : #b4d1c9;
+}
+
+@media (max-width: 920px) {
+    .hermit-dreaming {
+        gap    : .75rem             ;
+        padding: 1.85rem 4vw 1.25rem;
+    }
+
+    .hermit-dreaming__batch {
+        grid-template-rows: auto minmax(13rem, 1fr) auto;
+    }
+
+    .hermit-dreaming__memory {
+        width: 100%;
+    }
+
+    .hermit-dreaming__moon {
+        right: 5% ;
+        top  : 28%;
+    }
+
+    .hermit-dreaming .hermit-dreaming__heading {
+        font-size: clamp(1.7rem, 6.3vw, 2.3rem);
+    }
+
+    .hermit-dreaming__wake {
+        max-width: 100%  ;
+        font-size: .94rem;
+    }
+
+    .hermit-dreaming__trace {
+        grid-area            : 3 / 1                           ;
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+        gap                  : 1rem .6rem                      ;
+        padding-bottom       : .5rem                           ;
+    }
+
+    .hermit-dreaming__interruption {
+        grid-area: 1 / 2;
+    }
+
+    .hermit-dreaming__trace .hermit-dreaming__recovery {
+        grid-area: 2 / 1 / 3 / 3;
+        gap      : .3rem        ;
+    }
+
+    .hermit-dreaming__trace .hermit-dreaming__written {
+        gap: .3rem;
+    }
+
+    .hermit-dreaming__mark {
+        font-size: clamp(1.25rem, 4vw, 1.85rem);
+    }
+
+    .hermit-dreaming__detail {
+        font-size: .94rem;
+    }
+
+    .hermit-dreaming__night {
+        height: 81%;
+    }
+
+    .hermit-dreaming__sky::after {
+        background: linear-gradient(transparent 47%, #03171f79 64%, #03171f 84%);
+    }
+}
+
+@media (max-width: 375px) {
+    .hermit-dreaming {
+        padding-block: 1rem;
+    }
+
+    .hermit-dreaming__foreground {
+        gap: .6rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hermit-dreaming {
+        --away : 0;
+        --leave: 0;
+        --drift: 0;
+    }
+}

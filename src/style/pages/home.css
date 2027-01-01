@@ -47,28 +47,28 @@
 }
 
 .seechen-home__stage--portrait {
-    display              : grid                                   ;
-    grid-template-rows   : auto minmax(0, 1fr)                    ;
-    align-content        : start                                  ;
-    height               : 100svh                                 ;
-    padding-top          : calc(
+    display           : grid                        ;
+    grid-template-rows: auto minmax(0, 1fr)         ;
+    align-content     : start                       ;
+    height            : 100svh                      ;
+    padding-top       : calc(
         var(--seechen-layout-header-expanded-height) + var(--seechen-space-xs)
-    )                                                             ;
-    border-top           : 0                                      ;
-    background-color     : var(--seechen-color-surface)           ;
+    )                                               ;
+    border-top        : 0                           ;
+    background-color  : var(--seechen-color-surface);
 }
 
 .seechen-home__portrait-media {
     width              : min(
         calc(100% - 2 * var(--seechen-layout-page-padding)),
         var(--seechen-layout-wide-content-width)
-    )                                                                   ;
-    height             : clamp(15rem, 41svh, 31rem)                     ;
-    margin-inline      : auto                                           ;
-    background-image   : url('/assets/images/pages/home/hero.avif')     ;
-    background-position: top center                                     ;
-    background-repeat  : no-repeat                                      ;
-    background-size    : cover                                          ;
+    )                                                      ;
+    height             : clamp(15rem, 41svh, 31rem)        ;
+    margin-inline      : auto                              ;
+    background-image   : var(--seechen-home-portrait, none);
+    background-position: top center                        ;
+    background-repeat  : no-repeat                         ;
+    background-size    : cover                             ;
 }
 
 .seechen-home__identity {
@@ -142,8 +142,8 @@
 
 .seechen-home__identity-role-label,
 .seechen-home__identity-role-value {
-    font-family   : var(--seechen-font-mono) ;
-    text-transform: uppercase                ;
+    font-family   : var(--seechen-font-mono);
+    text-transform: uppercase               ;
 }
 
 .seechen-home__identity-role-label {
@@ -185,22 +185,22 @@
 }
 
 .seechen-home__stage--work {
-    display            : grid                                                 ;
-    align-items        : stretch                                              ;
+    display            : grid                                   ;
+    align-items        : stretch                                ;
     padding            : calc(
         var(--seechen-layout-header-height) + var(--seechen-space-xl)
-    ) var(--seechen-layout-page-padding) var(--seechen-space-xl)              ;
-    border-top         : 0                                                    ;
-    background-color   : var(--seechen-color-surface-dark)                    ;
+    ) var(--seechen-layout-page-padding) var(--seechen-space-xl);
+    border-top         : 0                                      ;
+    background-color   : var(--seechen-color-surface-dark)      ;
     background-image   : linear-gradient(
         var(--seechen-color-scrim-dark-start),
         var(--seechen-color-scrim-dark-end)
-    ), url('/assets/images/pages/home/workspace.png')                         ;
-    background-position: center                                               ;
-    background-repeat  : no-repeat                                            ;
-    background-size    : cover                                                ;
-    color              : var(--seechen-color-canvas)                          ;
-    height             : 100svh                                               ;
+    ), var(--seechen-home-workspace, none)                      ;
+    background-position: center                                 ;
+    background-repeat  : no-repeat                              ;
+    background-size    : cover                                  ;
+    color              : var(--seechen-color-canvas)            ;
+    height             : 100svh                                 ;
 }
 
 .seechen-home__work {
@@ -209,6 +209,7 @@
     gap               : var(--seechen-space-xl)                            ;
     width             : min(100%, var(--seechen-layout-wide-content-width));
     height            : 100%                                               ;
+    min-height        : 0                                                  ;
     margin-inline     : auto                                               ;
 }
 
@@ -219,27 +220,49 @@
     text-transform: uppercase                         ;
 }
 
+.seechen-home__section-error {
+    display      : grid                       ;
+    grid-column  : 1 / -1                     ;
+    align-content: center                     ;
+    justify-items: start                      ;
+    gap          : var(--seechen-space-md)    ;
+    padding-block: var(--seechen-space-lg)    ;
+    font-family  : var(--seechen-font-mono)   ;
+    font-size    : var(--seechen-font-size-sm);
+}
+
+.seechen-home__section-error button {
+    color     : inherit                                        ;
+    background: transparent                                    ;
+    border    : 1px solid currentColor                         ;
+    padding   : var(--seechen-space-sm) var(--seechen-space-md);
+    font      : inherit                                        ;
+    cursor    : pointer                                        ;
+}
+
 .seechen-home__work-projects {
-    display              : grid                                          ;
+    display              : grid  ;
     grid-template-columns: repeat(
         var(--seechen-work-project-count, 1),
         minmax(0, 1fr)
-    )                                                                    ;
-    align-self           : center                                        ;
-    min-width            : 0                                             ;
+    )                            ;
+    align-self           : center;
+    min-width            : 0     ;
+    max-height           : 100%  ;
+    overflow-y           : auto  ;
 }
 
 .seechen-home__work-project {
-    display           : grid                                             ;
-    grid-template-rows: auto auto minmax(0, 1fr) auto                    ;
-    gap               : var(--seechen-space-sm)                          ;
-    min-width         : 0                                                ;
-    min-height        : 15rem                                            ;
-    padding           : var(--seechen-space-md) var(--seechen-space-xl)  ;
-    border-left       : 1px solid var(--seechen-color-on-dark-border)    ;
-    background-color  : transparent                                      ;
+    display           : grid                                           ;
+    grid-template-rows: auto auto minmax(0, 1fr) auto                  ;
+    gap               : var(--seechen-space-sm)                        ;
+    min-width         : 0                                              ;
+    min-height        : 15rem                                          ;
+    padding           : var(--seechen-space-md) var(--seechen-space-xl);
+    border-left       : 1px solid var(--seechen-color-on-dark-border)  ;
+    background-color  : transparent                                    ;
     transition        : background-color var(--seechen-motion-normal)
-        var(--seechen-motion-ease-standard)                              ;
+        var(--seechen-motion-ease-standard)                            ;
 }
 
 .seechen-home__work-project:hover,
@@ -278,14 +301,14 @@
 }
 
 .seechen-home__work-project-link {
-    justify-self: start                              ;
-    color       : var(--seechen-color-primary-soft)  ;
-    font-size   : var(--seechen-font-size-xs)        ;
+    justify-self: start                            ;
+    color       : var(--seechen-color-primary-soft);
+    font-size   : var(--seechen-font-size-xs)      ;
 }
 
 .seechen-home__work-project-link::after {
-    margin-left: var(--seechen-space-xs)   ;
-    content    : '\2192'                   ;
+    margin-left: var(--seechen-space-xs);
+    content    : '\2192'                ;
 }
 
 .seechen-home__work-project-link:hover,
@@ -295,11 +318,11 @@
 }
 
 .seechen-home__work-meta {
-    display    : flex                                            ;
-    flex-wrap  : wrap                                            ;
-    gap        : var(--seechen-space-2xs) var(--seechen-space-xs);
-    color      : var(--seechen-color-primary-soft)               ;
-    font-size  : var(--seechen-font-size-2xs)                    ;
+    display  : flex                                            ;
+    flex-wrap: wrap                                            ;
+    gap      : var(--seechen-space-2xs) var(--seechen-space-xs);
+    color    : var(--seechen-color-primary-soft)               ;
+    font-size: var(--seechen-font-size-2xs)                    ;
 }
 
 .seechen-home__work-meta-item + .seechen-home__work-meta-item::before {
@@ -308,15 +331,15 @@
 }
 
 .seechen-home__stage--travel {
-    display         : grid                                                 ;
-    align-items     : stretch                                              ;
-    height          : 100svh                                               ;
+    display         : grid                                      ;
+    align-items     : stretch                                   ;
+    height          : 100svh                                    ;
     padding         : calc(
         var(--seechen-layout-header-height) + var(--seechen-space-xl)
-    ) var(--seechen-layout-page-padding) var(--seechen-space-xl)           ;
-    overflow        : hidden                                               ;
-    border-top      : 0                                                    ;
-    background-color: var(--seechen-color-primary-soft)                    ;
+    ) var(--seechen-layout-page-padding) var(--seechen-space-xl);
+    overflow        : hidden                                    ;
+    border-top      : 0                                         ;
+    background-color: var(--seechen-color-primary-soft)         ;
 }
 
 .seechen-home__travel {
@@ -363,8 +386,8 @@
 
 .seechen-home__travel-number,
 .seechen-home__narrative-number {
-    color    : var(--seechen-color-amber-deep) ;
-    font-size: var(--seechen-font-size-xs)     ;
+    color    : var(--seechen-color-amber-deep);
+    font-size: var(--seechen-font-size-xs)    ;
 }
 
 .seechen-home__travel-kicker {
@@ -373,23 +396,23 @@
 }
 
 .seechen-home__travel-title {
-    max-width     : none                              ;
-    margin-block  : var(--seechen-space-sm) 0         ;
-    color         : var(--seechen-color-text)         ;
-    font-family   : var(--seechen-font-body)          ;
-    font-size     : clamp(1.5rem, 2vw, 2rem)          ;
-    font-weight   : 700                               ;
-    line-height   : var(--seechen-line-height-tight)  ;
-    letter-spacing: 0                                 ;
+    max-width     : none                            ;
+    margin-block  : var(--seechen-space-sm) 0       ;
+    color         : var(--seechen-color-text)       ;
+    font-family   : var(--seechen-font-body)        ;
+    font-size     : clamp(1.5rem, 2vw, 2rem)        ;
+    font-weight   : 700                             ;
+    line-height   : var(--seechen-line-height-tight);
+    letter-spacing: 0                               ;
 }
 
 .seechen-home__travel-statement {
-    max-width  : 64rem                              ;
-    margin-top : var(--seechen-space-xs)            ;
-    color      : var(--seechen-color-text-muted)    ;
-    font-family: var(--seechen-font-body)           ;
-    font-size  : var(--seechen-font-size-lg)        ;
-    line-height: var(--seechen-line-height-normal)  ;
+    max-width  : 64rem                            ;
+    margin-top : var(--seechen-space-xs)          ;
+    color      : var(--seechen-color-text-muted)  ;
+    font-family: var(--seechen-font-body)         ;
+    font-size  : var(--seechen-font-size-lg)      ;
+    line-height: var(--seechen-line-height-normal);
 }
 
 .seechen-home__travel-carousel {
@@ -488,22 +511,22 @@
 }
 
 .seechen-home__travel-track {
-    display              : grid                                 ;
-    position             : relative                             ;
-    grid-auto-columns    : 100%                                 ;
-    grid-auto-flow       : column                               ;
-    justify-self         : stretch                              ;
-    width                : 100%                                 ;
-    max-width            : none                                 ;
-    height               : 100%                                 ;
-    min-width            : 0                                    ;
-    min-height           : 0                                    ;
-    overflow-x           : auto                                 ;
-    overflow-y           : hidden                               ;
-    border               : 1px solid var(--seechen-color-border);
-    scroll-behavior      : smooth                               ;
-    scroll-snap-type     : x mandatory                          ;
-    scrollbar-width      : none                                 ;
+    display          : grid                                 ;
+    position         : relative                             ;
+    grid-auto-columns: 100%                                 ;
+    grid-auto-flow   : column                               ;
+    justify-self     : stretch                              ;
+    width            : 100%                                 ;
+    max-width        : none                                 ;
+    height           : 100%                                 ;
+    min-width        : 0                                    ;
+    min-height       : 0                                    ;
+    overflow-x       : auto                                 ;
+    overflow-y       : hidden                               ;
+    border           : 1px solid var(--seechen-color-border);
+    scroll-behavior  : smooth                               ;
+    scroll-snap-type : x mandatory                          ;
+    scrollbar-width  : none                                 ;
 }
 
 .seechen-home__travel-track::-webkit-scrollbar {
@@ -511,16 +534,16 @@
 }
 
 .seechen-home__travel-card {
-    position          : relative                        ;
-    display           : grid                            ;
-    grid-template-rows: minmax(0, 1fr)                  ;
-    height            : 100%                            ;
-    min-width         : 0                               ;
-    min-height        : 0                               ;
-    overflow          : hidden                          ;
-    background-color  : var(--seechen-color-surface)    ;
-    scroll-snap-align : start                           ;
-    scroll-snap-stop  : always                          ;
+    position          : relative                    ;
+    display           : grid                        ;
+    grid-template-rows: minmax(0, 1fr)              ;
+    height            : 100%                        ;
+    min-width         : 0                           ;
+    min-height        : 0                           ;
+    overflow          : hidden                      ;
+    background-color  : var(--seechen-color-surface);
+    scroll-snap-align : start                       ;
+    scroll-snap-stop  : always                      ;
 }
 
 .seechen-home__travel-image {
@@ -565,19 +588,19 @@
 }
 
 .seechen-home__travel-location-icon {
-    display              : inline-block                                   ;
-    flex                 : 0 0 auto                                       ;
-    width                : 0.875rem                                       ;
-    height               : 0.875rem                                       ;
-    background-color     : currentColor                                   ;
-    mask-image           : url('/assets/images/icons/ico_location.png')   ;
-    mask-position        : center                                         ;
-    mask-repeat          : no-repeat                                      ;
-    mask-size            : contain                                        ;
-    -webkit-mask-image   : url('/assets/images/icons/ico_location.png')   ;
-    -webkit-mask-position: center                                         ;
-    -webkit-mask-repeat  : no-repeat                                      ;
-    -webkit-mask-size    : contain                                        ;
+    display              : inline-block                                ;
+    flex                 : 0 0 auto                                    ;
+    width                : 0.875rem                                    ;
+    height               : 0.875rem                                    ;
+    background-color     : currentColor                                ;
+    mask-image           : url('/assets/images/icons/ico_location.png');
+    mask-position        : center                                      ;
+    mask-repeat          : no-repeat                                   ;
+    mask-size            : contain                                     ;
+    -webkit-mask-image   : url('/assets/images/icons/ico_location.png');
+    -webkit-mask-position: center                                      ;
+    -webkit-mask-repeat  : no-repeat                                   ;
+    -webkit-mask-size    : contain                                     ;
 }
 
 .seechen-home__travel-card-title {
@@ -591,12 +614,12 @@
 }
 
 .seechen-home__travel-description {
-    grid-area  : description                         ;
-    max-width  : 64ch                                ;
-    color      : var(--seechen-color-neutral)        ;
-    font-family: var(--seechen-font-body)            ;
-    font-size  : var(--seechen-font-size-sm)         ;
-    line-height: var(--seechen-line-height-normal)   ;
+    grid-area  : description                      ;
+    max-width  : 64ch                             ;
+    color      : var(--seechen-color-neutral)     ;
+    font-family: var(--seechen-font-body)         ;
+    font-size  : var(--seechen-font-size-sm)      ;
+    line-height: var(--seechen-line-height-normal);
 }
 
 .seechen-home__travel-link {
@@ -625,14 +648,14 @@
 }
 
 .seechen-home__stage--chronicle {
-    display         : block                                                ;
-    min-height      : auto                                                 ;
+    display         : block                                     ;
+    min-height      : auto                                      ;
     padding         : calc(
         var(--seechen-layout-header-height) + var(--seechen-space-xl)
-    ) var(--seechen-layout-page-padding) var(--seechen-space-xl)           ;
-    overflow        : visible                                              ;
-    border-top      : 0                                                    ;
-    background-color: var(--seechen-color-surface)                         ;
+    ) var(--seechen-layout-page-padding) var(--seechen-space-xl);
+    overflow        : visible                                   ;
+    border-top      : 0                                         ;
+    background-color: var(--seechen-color-surface)              ;
 }
 
 .seechen-home__chapter--chronicle {
@@ -640,16 +663,16 @@
 }
 
 .seechen-home__chronicle {
-    display           : grid                                                ;
-    grid-template-rows: max-content minmax(0, 1fr)                          ;
-    gap               : var(--seechen-space-lg)                             ;
-    width             : min(100%, var(--seechen-layout-wide-content-width)) ;
+    display           : grid                                               ;
+    grid-template-rows: max-content minmax(0, 1fr)                         ;
+    gap               : var(--seechen-space-lg)                            ;
+    width             : min(100%, var(--seechen-layout-wide-content-width));
     height            : calc(
         100svh - var(--seechen-layout-header-height) -
         var(--seechen-space-xl) - var(--seechen-space-xl)
-    )                                                                       ;
-    min-height        : 0                                                   ;
-    margin-inline     : auto                                                ;
+    )                                                                      ;
+    min-height        : 0                                                  ;
+    margin-inline     : auto                                               ;
 }
 
 .seechen-home__chronicle-heading {
@@ -733,9 +756,9 @@
 
 .seechen-home__chronicle-media:not(.are-controls-visible)
     .seechen-home__chronicle-timestamp {
-    opacity  : 0                                      ;
-    transform: translateY(var(--seechen-space-2xs))   ;
-}
+        opacity  : 0                                   ;
+        transform: translateY(var(--seechen-space-2xs));
+    }
 
 .seechen-home__flow {
     min-height      : auto                                         ;
@@ -763,10 +786,10 @@
 }
 
 .seechen-home__narrative-heading::after {
-    content         : ''                              ;
-    width           : 3rem                            ;
-    height          : 1px                             ;
-    background-color: var(--seechen-color-border)     ;
+    content         : ''                         ;
+    width           : 3rem                       ;
+    height          : 1px                        ;
+    background-color: var(--seechen-color-border);
 }
 
 .seechen-home__narrative-kicker {
@@ -775,25 +798,25 @@
 }
 
 .seechen-home__state-grid {
-    display              : grid                                       ;
+    display              : grid                                 ;
     grid-template-columns: repeat(
         var(--seechen-state-count),
         minmax(0, 1fr)
-    )                                                                 ;
-    border-top           : 1px solid var(--seechen-color-border)      ;
+    )                                                           ;
+    border-top           : 1px solid var(--seechen-color-border);
 }
 
 .seechen-home__state-card {
-    display            : grid                                       ;
+    display            : grid                   ;
     grid-template-areas:
         'media'
         'marker'
-        'copy'                                                      ;
-    grid-template-rows : auto auto 1fr                              ;
-    align-content      : start                                      ;
-    gap                : var(--seechen-space-md)                    ;
-    min-width          : 0                                          ;
-    padding            : var(--seechen-space-xl)                    ;
+        'copy'                                  ;
+    grid-template-rows : auto auto 1fr          ;
+    align-content      : start                  ;
+    gap                : var(--seechen-space-md);
+    min-width          : 0                      ;
+    padding            : var(--seechen-space-xl);
 }
 
 .seechen-home__state-card + .seechen-home__state-card {
@@ -949,26 +972,26 @@
 }
 
 .seechen-home__state-icon--travel::after {
-    content         : ''                          ;
-    position        : absolute                    ;
-    right           : 0.1rem                      ;
-    bottom          : -0.13rem                    ;
-    width           : 0.1rem                      ;
-    height          : 0.1rem                      ;
-    border-radius   : var(--seechen-radius-round) ;
-    background-color: currentcolor                ;
-    box-shadow      : -0.48rem 0 currentcolor     ;
+    content         : ''                         ;
+    position        : absolute                   ;
+    right           : 0.1rem                     ;
+    bottom          : -0.13rem                   ;
+    width           : 0.1rem                     ;
+    height          : 0.1rem                     ;
+    border-radius   : var(--seechen-radius-round);
+    background-color: currentcolor               ;
+    box-shadow      : -0.48rem 0 currentcolor    ;
 }
 
 .seechen-home__state-icon--study::before,
 .seechen-home__state-icon--study::after {
-    content         : ''                          ;
-    position        : absolute                    ;
-    top             : 0.08rem                     ;
-    bottom          : 0.08rem                     ;
-    width           : 0.42rem                     ;
-    border          : 1px solid currentcolor      ;
-    background-color: var(--seechen-color-canvas) ;
+    content         : ''                         ;
+    position        : absolute                   ;
+    top             : 0.08rem                    ;
+    bottom          : 0.08rem                    ;
+    width           : 0.42rem                    ;
+    border          : 1px solid currentcolor     ;
+    background-color: var(--seechen-color-canvas);
 }
 
 .seechen-home__state-icon--study::before {
@@ -1020,13 +1043,13 @@
 }
 
 .seechen-home__state-image {
-    grid-area   : media                               ;
-    aspect-ratio: 4 / 3                               ;
-    width       : 100%                                ;
-    object-fit  : cover                               ;
-    filter      : grayscale(1) contrast(0.92)         ;
+    grid-area   : media                      ;
+    aspect-ratio: 4 / 3                      ;
+    width       : 100%                       ;
+    object-fit  : cover                      ;
+    filter      : grayscale(1) contrast(0.92);
     transition  : filter var(--seechen-motion-normal)
-        var(--seechen-motion-ease-standard)           ;
+        var(--seechen-motion-ease-standard)  ;
 }
 
 .seechen-home__state-card:hover .seechen-home__state-image {
@@ -1056,9 +1079,9 @@
 }
 
 .seechen-home__state-description {
-    color      : var(--seechen-color-text-muted)   ;
-    font-size  : var(--seechen-font-size-sm)       ;
-    line-height: var(--seechen-line-height-normal) ;
+    color      : var(--seechen-color-text-muted)  ;
+    font-size  : var(--seechen-font-size-sm)      ;
+    line-height: var(--seechen-line-height-normal);
 }
 
 @media (min-width: 1200px) {
@@ -1085,13 +1108,13 @@
     }
 
     .seechen-home__identity-panel {
-        grid-template-columns: minmax(0, 1fr) max-content    ;
+        grid-template-columns: minmax(0, 1fr) max-content;
         grid-template-areas  :
             'number number'
             'introduction introduction'
-            'role company'                                   ;
-        grid-template-rows   : auto minmax(0, 1fr) auto      ;
-        gap                  : var(--seechen-space-xs)       ;
+            'role company'                               ;
+        grid-template-rows   : auto minmax(0, 1fr) auto  ;
+        gap                  : var(--seechen-space-xs)   ;
     }
 
     .seechen-home__identity-greeting {
@@ -1139,8 +1162,8 @@
     }
 
     .seechen-home__work-projects {
-        grid-template-columns: minmax(0, 1fr)          ;
-        gap                  : var(--seechen-space-md) ;
+        grid-template-columns: minmax(0, 1fr)         ;
+        gap                  : var(--seechen-space-md);
     }
 
     .seechen-home__work-project {
@@ -1289,21 +1312,21 @@
     }
 
     .seechen-home__travel-card-content {
-        align-self           : end                                    ;
-        grid-template-columns: minmax(0, 1fr)                         ;
+        align-self           : end                         ;
+        grid-template-columns: minmax(0, 1fr)              ;
         grid-template-areas  :
             'location'
             'title'
             'description'
-            'link'                                                    ;
-        gap                  : var(--seechen-space-2xs)               ;
-        min-height           : 0                                      ;
+            'link'                                         ;
+        gap                  : var(--seechen-space-2xs)    ;
+        min-height           : 0                           ;
         padding              : var(--seechen-space-xl)
-            var(--seechen-space-md) var(--seechen-space-md)           ;
+            var(--seechen-space-md) var(--seechen-space-md);
         background           : linear-gradient(
             transparent,
             var(--seechen-color-surface-dark)
-        )                                                             ;
+        )                                                  ;
     }
 
     .seechen-home__travel-location {
@@ -1341,12 +1364,12 @@
     }
 
     .seechen-home__stage--chronicle {
-        height    : auto                                             ;
-        min-height: auto                                             ;
+        height    : auto                                            ;
+        min-height: auto                                            ;
         padding   : calc(
             var(--seechen-layout-header-height) + var(--seechen-space-sm)
-        ) var(--seechen-layout-page-padding) var(--seechen-space-sm) ;
-        overflow  : visible                                          ;
+        ) var(--seechen-layout-page-padding) var(--seechen-space-sm);
+        overflow  : visible                                         ;
     }
 
     .seechen-home__chapter--chronicle {
@@ -1354,15 +1377,15 @@
     }
 
     .seechen-home__chronicle {
-        grid-template-rows: max-content max-content     ;
-        align-content     : start                       ;
-        gap               : var(--seechen-space-sm)     ;
-        height            : auto                        ;
+        grid-template-rows: max-content max-content;
+        align-content     : start                  ;
+        gap               : var(--seechen-space-sm);
+        height            : auto                   ;
     }
 
     .seechen-home__chronicle-heading {
-        grid-template-columns: minmax(0, 1fr)           ;
-        gap                  : var(--seechen-space-2xs) ;
+        grid-template-columns: minmax(0, 1fr)          ;
+        gap                  : var(--seechen-space-2xs);
     }
 
     .seechen-home__chronicle-number,
@@ -1424,12 +1447,12 @@
         grid-template-areas:
             'marker'
             'media'
-            'copy'                                                  ;
-        grid-template-rows : auto auto auto                         ;
-        gap                : var(--seechen-space-sm)                ;
-        padding            : var(--seechen-space-md)                ;
-        border             : 1px solid var(--seechen-color-border)  ;
-        background-color   : var(--seechen-color-surface)           ;
+            'copy'                                                ;
+        grid-template-rows : auto auto auto                       ;
+        gap                : var(--seechen-space-sm)              ;
+        padding            : var(--seechen-space-md)              ;
+        border             : 1px solid var(--seechen-color-border);
+        background-color   : var(--seechen-color-surface)         ;
     }
 
     .seechen-home__state-card + .seechen-home__state-card {
@@ -1439,22 +1462,22 @@
     .seechen-home__state-card[data-seechen-state-variant='compact'] {
         grid-template-areas  :
             'marker marker'
-            'media copy'                                      ;
-        grid-template-columns: 6rem minmax(0, 1fr)            ;
-        grid-template-rows   : auto 1fr                       ;
-        align-items          : start                          ;
+            'media copy'                          ;
+        grid-template-columns: 6rem minmax(0, 1fr);
+        grid-template-rows   : auto 1fr           ;
+        align-items          : start              ;
     }
 
     .seechen-home__state-card[data-seechen-state-variant='compact']
         .seechen-home__state-image {
-        aspect-ratio: 1    ;
-        height      : 100% ;
-    }
+            aspect-ratio: 1   ;
+            height      : 100%;
+        }
 
     .seechen-home__state-card[data-seechen-state-variant='compact']
         .seechen-home__state-description {
-        display: none ;
-    }
+            display: none;
+        }
 
     .seechen-home__state-title {
         font-size: var(--seechen-font-size-md) ;
@@ -1519,8 +1542,8 @@
     }
 
     .seechen-home__travel-title {
-        margin-top: var(--seechen-space-2xs) ;
-        font-size : 1.5rem                   ;
+        margin-top: var(--seechen-space-2xs);
+        font-size : 1.5rem                  ;
     }
 
     .seechen-home__travel-card-content {

@@ -1,0 +1,659 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+@import './browser-globe.css';
+@import './browser-race.css';
+@import './browser-links.css';
+
+.amber-site__fallback {
+    color     : var(--seechen-color-primary-soft)                     ;
+    font      : 500 clamp(3rem, 7vw, 8rem)/1 var(--seechen-font-brand);
+    text-align: center                                                ;
+}
+
+
+/* The cover and the first scene share a single sheet of paper. */
+.projects__chapters.amber-site {
+    --ink                : #102d23                   ;
+    --mint               : #d9eee4                   ;
+    --gold               : #ffcf83                   ;
+    --gutter             : clamp(1.25rem, 7vw, 10rem);
+    --mono               : var(--seechen-font-mono)  ;
+    grid-template-columns: minmax(0, 1fr)            ;
+    padding              : 0                         ;
+    gap                  : 0                         ;
+    border               : 0                         ;
+}
+
+.amber-site .amber-site__chapter {
+    position         : relative                                                       ;
+    min-width        : 0                                                              ;
+    margin           : 0                                                              ;
+    padding          : 0                                                              ;
+    scroll-margin-top: calc(var(--seechen-layout-header-height) + var(--projects-bar));
+}
+
+.amber-site .amber-site__link {
+    display        : block  ;
+    color          : inherit;
+    font           : inherit;
+    padding        : 0      ;
+    border         : 0      ;
+    text-decoration: none   ;
+}
+
+.amber-site .amber-site__link:hover {
+    text-decoration: none       ;
+    color          : var(--gold);
+}
+
+.amber-site [data-scene='race'] .amber-site__link:hover {
+    color: var(--seechen-color-primary);
+}
+
+.amber-site__heading {
+    white-space   : pre-line                                                   ;
+    font          : 500 clamp(3rem, 6vw, 7.5rem)/1.03 var(--seechen-font-brand);
+    letter-spacing: -.04em                                                     ;
+    text-wrap     : balance                                                    ;
+}
+
+.amber-site__heading:lang(zh) {
+    font          : 650 clamp(2rem, 4.7vw, 6rem)/1.22 var(--seechen-font-body);
+    letter-spacing: -.055em                                                   ;
+}
+
+.amber-site .amber-site__body {
+    max-width  : 52ch                       ;
+    margin-top : 1.45rem                    ;
+    font-size  : clamp(1rem, 1.3vw, 1.35rem);
+    line-height: 1.75                       ;
+    text-wrap  : pretty                     ;
+}
+
+.amber-site [data-scene='text'] {
+    padding: 1.8rem var(--gutter);
+}
+
+.amber-site [data-scene='text'] .amber-site__heading {
+    font-size: clamp(1.6rem, 3vw, 3rem);
+}
+
+.amber-site [data-scene='text'] .amber-site__body {
+    margin-top: .75rem;
+    max-width : 65ch  ;
+}
+
+.amber-site :is(button, a):focus-visible {
+    outline       : 3px solid currentColor;
+    outline-offset: 4px                   ;
+}
+
+.amber-site__chapter:focus {
+    outline: none;
+}
+
+.amber-site__chapter:focus-visible .amber-site__heading {
+    text-decoration          : underline;
+    text-underline-offset    : .18em    ;
+    text-decoration-thickness: .04em    ;
+}
+
+
+.amber-site__lab {
+    display              : grid                                ;
+    align-items          : center                              ;
+    grid-template-columns: 36% 60%                             ;
+    gap                  : 4%                                  ;
+    padding              : clamp(2rem, 4vw, 8rem) var(--gutter);
+}
+
+.amber-site [data-scene='layers'] .amber-site__heading {
+    color: var(--mint);
+}
+
+.amber-site [data-scene='layers'] .amber-site__body {
+    color: #c9ded3;
+}
+
+.amber-site__model {
+    margin       : 0     ;
+    min-width    : 0     ;
+    display      : grid  ;
+    justify-items: center;
+    text-align   : center;
+}
+
+.amber-site__dock {
+    --spread      : 1          ;
+    width         : 81%        ;
+    aspect-ratio  : 1.84       ;
+    position      : relative   ;
+    margin-block  : 5vw 11vw   ;
+    pointer-events: none       ;
+    container-type: inline-size;
+}
+
+.amber-site__flight {
+    position   : absolute        ;
+    inset      : 0               ;
+    transform  : var(--fly, none);
+    perspective: 145cqw          ;
+}
+
+.amber-site__planes {
+    position       : absolute                                                                  ;
+    inset          : 0                                                                         ;
+    transform-style: preserve-3d                                                               ;
+    transform      : rotateX(calc(var(--spread) * 48deg)) rotateZ(calc(var(--spread) * -23deg));
+}
+
+.amber-site__planes > * {
+    position     : absolute;
+    inset        : 0       ;
+    border-radius: 1.65cqw ;
+}
+
+.amber-site__shell {
+    width    : 100%                       ;
+    height   : 100%                       ;
+    transform: translateZ(.2px)           ;
+    opacity  : calc(1 - var(--spread) * 5);
+}
+
+.amber-site__legend {
+    font          : 500 2.6cqw/1 var(--mono);
+    letter-spacing: .035em                  ;
+}
+
+.amber-site__base, .amber-site__paper > *, .amber-site__rail {
+    opacity: calc((var(--spread) - .18) * 5);
+}
+
+.amber-site__base {
+    display        : flex                                    ;
+    align-items    : flex-end                                ;
+    justify-content: space-between                           ;
+    padding        : 4cqw 5cqw                               ;
+    transform      : translateZ(calc(-20cqw * var(--spread)));
+    background     : #0c241d                                 ;
+    border         : .22cqw solid var(--gold)                ;
+    color          : var(--gold)                             ;
+    box-shadow     : 0 2cqw 0 #091f18, 0 5cqw 9cqw #05181188 ;
+}
+
+.amber-site__path {
+    font: 500 5.4cqw/1 var(--mono);
+}
+
+.amber-site__paper {
+    background: var(--mint)                              ;
+    color     : var(--ink)                               ;
+    padding   : 5cqw                                     ;
+    box-shadow: 0 1.1cqw 0 #73ad8b, 0 4cqw 8cqw #04160f80;
+    overflow  : hidden                                   ;
+}
+
+.amber-site__paper .amber-site__legend {
+    position: absolute;
+    left    : 5cqw    ;
+    bottom  : 5cqw    ;
+}
+
+.amber-site__sheet {
+    display        : flex         ;
+    align-items    : center       ;
+    justify-content: space-between;
+}
+
+.amber-site__name {
+    font          : 500 11.8cqw/1 var(--seechen-font-brand);
+    letter-spacing: -.055em                                ;
+}
+
+.amber-site__name:lang(zh) {
+    font-family: var(--seechen-font-body);
+    font-weight: 700                     ;
+}
+
+.amber-site__rail {
+    color          : var(--ink)                                ;
+    background     : #f2fff8                                   ;
+    box-shadow     : 0 .8cqw 0 #a0c9b6, 0 2.4cqw 6cqw #04160f40;
+    bottom         : auto                                      ;
+    display        : flex                                      ;
+    align-items    : center                                    ;
+    justify-content: space-between                             ;
+    padding        : 3cqw 5cqw                                 ;
+    transform      : translateZ(calc(21cqw * var(--spread)))   ;
+}
+
+.amber-site__brand {
+    font          : 700 5.2cqw/1 var(--seechen-font-brand);
+    text-transform: uppercase                             ;
+}
+
+.amber-site__travel, .amber-site__articles {
+    position    : relative;
+    display     : grid    ;
+    width       : 40cqw   ;
+    aspect-ratio: 1       ;
+    align-items : center  ;
+}
+
+.amber-site__line {
+    display: block;
+}
+
+.amber-site__travel, .amber-site__travel .amber-site__line {
+    border       : .35cqw solid currentColor;
+    border-radius: 50%                      ;
+}
+
+.amber-site__travel .amber-site__line {
+    position: absolute   ;
+    inset   : -.35cqw 20%;
+}
+
+.amber-site__travel .amber-site__line:nth-child(2) {
+    inset: -.35cqw 37%;
+}
+
+.amber-site__travel .amber-site__line:nth-child(3) {
+    inset: 20% -.35cqw;
+}
+
+.amber-site__travel .amber-site__line:nth-child(4) {
+    inset: 37% -.35cqw;
+}
+
+.amber-site__travel .amber-site__line:last-child {
+    inset       : 30% 12% auto auto   ;
+    background  : var(--gold)         ;
+    width       : 5cqw                ;
+    aspect-ratio: 1                   ;
+    box-shadow  : 0 0 0 1cqw #f39d3877;
+}
+
+.amber-site__articles .amber-site__line {
+    height    : 1cqw        ;
+    background: currentColor;
+}
+
+.amber-site__articles .amber-site__line:first-child {
+    height      : 6cqw;
+    margin-right: 40% ;
+}
+
+.amber-site__articles .amber-site__line:last-child {
+    width: 65%;
+}
+
+.amber-site__lab[data-active='articles'] .amber-site__paper {
+    background: var(--gold)                            ;
+    box-shadow: 0 1cqw 0 #d99040, 0 4cqw 8cqw #04160f80;
+}
+
+.amber-site__switch {
+    display        : flex  ;
+    flex-wrap      : wrap  ;
+    justify-content: center;
+    align-items    : center;
+    gap            : .5rem ;
+}
+
+.amber-site__view, .amber-site__back {
+    border       : 1px solid #91b7a5         ;
+    border-radius: 3rem                      ;
+    background   : transparent               ;
+    color        : var(--mint)               ;
+    min-height   : 2.9rem                    ;
+    padding      : .55rem 1.35rem            ;
+    cursor       : pointer                   ;
+    font         : 500 .94rem/1.4 var(--mono);
+}
+
+.amber-site__back {
+    padding  : .55rem;
+    min-width: 2.9rem;
+    font-size: 1.2rem;
+}
+
+.amber-site__back:disabled {
+    opacity: .5     ;
+    cursor : default;
+}
+
+.amber-site__view[aria-pressed='true'] {
+    color     : var(--ink) ;
+    background: var(--mint);
+}
+
+.amber-site__view:hover, .amber-site__back:enabled:hover {
+    background: var(--gold);
+    color     : var(--ink) ;
+}
+
+.amber-site__note {
+    display   : block                 ;
+    color     : var(--mint)           ;
+    max-width : 52ch                  ;
+    margin-top: 1rem                  ;
+    font      : .9rem/1.65 var(--mono);
+    min-height: 3.3em                 ;
+    text-wrap : balance               ;
+}
+
+
+.amber-globe-figure {
+    margin : 0                       ;
+    padding: clamp(2rem, 5vw, 6rem) 0;
+}
+
+.amber-site .amber-globe {
+    padding-inline: clamp(1.25rem, 5vw, 7rem);
+}
+
+.amber-globe-caption {
+    display              : grid                                ;
+    grid-template-columns: 1fr 1fr                             ;
+    align-items          : center                              ;
+    gap                  : 5vw                                 ;
+    padding              : clamp(2rem, 5vw, 5rem) var(--gutter);
+}
+
+.amber-site .amber-globe-caption .amber-site__heading {
+    font-size: clamp(2rem, 3.8vw, 4.8rem);
+    color    : var(--gold)               ;
+}
+
+.amber-globe-description {
+    font-size  : clamp(1rem, 1.35vw, 1.5rem);
+    line-height: 1.75                       ;
+    text-wrap  : pretty                     ;
+}
+
+.amber-race__controls .amber-site__heading {
+    font-size: clamp(2.3rem, 4.2vw, 5.5rem);
+}
+
+.amber-race__controls .amber-site__heading:lang(zh) {
+    font-size: clamp(1.8rem, 3.4vw, 4.5rem);
+}
+
+.amber-site .amber-race__controls {
+    padding-block: clamp(2rem, 4vw, 4.5rem);
+    flex-wrap    : wrap                    ;
+}
+
+.amber-site .amber-race__row, .amber-site .amber-race__sequence {
+    margin: 0;
+}
+
+.amber-race__explanation {
+    font-size  : clamp(1rem, 1.4vw, 1.5rem)                    ;
+    line-height: 1.7                                           ;
+    padding    : 2.2rem var(--race-edge) clamp(3rem, 5vw, 6rem);
+    max-width  : 76ch                                          ;
+    text-wrap  : pretty                                        ;
+}
+
+.amber-links__answer {
+    display              : grid                                     ;
+    grid-template-columns: 1fr 1fr                                  ;
+    align-items          : baseline                                 ;
+    gap                  : 4vw                                      ;
+    margin               : clamp(3rem, 5vw, 6rem) var(--links-inset);
+}
+
+.amber-site .amber-links__answer .amber-site__heading {
+    font-size: clamp(2rem, 3.5vw, 4.5rem);
+}
+
+.amber-links__explanation {
+    font-size  : clamp(1rem, 1.3vw, 1.4rem);
+    line-height: 1.75                      ;
+    color      : var(--links-muted)        ;
+}
+
+.amber-links .amber-links__url:hover {
+    text-decoration      : underline;
+    text-underline-offset: .25em    ;
+}
+
+.amber-site__release {
+    display      : grid                                              ;
+    align-content: center                                            ;
+    min-height   : calc(100svh - var(--seechen-layout-header-height));
+    text-align   : center                                            ;
+    padding      : clamp(5rem, 10vw, 12rem) var(--gutter)            ;
+}
+
+.amber-site__colophon {
+    max-width  : 60ch                         ;
+    margin     : clamp(3rem, 5vw, 6rem) auto 0;
+    font-size  : clamp(.95rem, 1.2vw, 1.25rem);
+    line-height: 1.8                          ;
+    color      : #c9ded3                      ;
+    text-wrap  : pretty                       ;
+}
+
+.amber-site [data-scene='release'] .amber-site__heading {
+    color    : var(--gold)               ;
+    font-size: clamp(3.2rem, 7.5vw, 9rem);
+}
+
+.amber-site [data-scene='release'] .amber-site__heading:lang(zh) {
+    font-size: clamp(2.1rem, 5vw, 6rem);
+}
+
+.amber-site__actions {
+    display        : flex  ;
+    align-items    : center;
+    justify-content: center;
+    flex-wrap      : wrap  ;
+    gap            : 1.6rem;
+    margin-top     : 3rem  ;
+}
+
+.amber-site__actions a {
+    font-weight          : 550        ;
+    color                : var(--mint);
+    text-decoration      : underline  ;
+    text-underline-offset: .3em       ;
+}
+
+.amber-site__actions .amber-site__start {
+    padding        : 1rem 1.7rem;
+    color          : var(--ink) ;
+    background     : var(--gold);
+    border-radius  : 3rem       ;
+    text-decoration: none       ;
+}
+
+.amber-site__read {
+    flex-basis: 100%  ;
+    font-size : .95rem;
+}
+
+.amber-site__actions a:hover {
+    text-decoration          : underline;
+    text-decoration-thickness: .15em    ;
+}
+
+.amber-site__proofs {
+    padding: 2rem var(--gutter);
+}
+
+.amber-site__proof:not([hidden]) {
+    display: block;
+}
+
+.amber-site__page {
+    display     : block  ;
+    margin-top  : 1rem   ;
+    width       : 100%   ;
+    aspect-ratio: 1.84   ;
+    object-fit  : contain;
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+    .amber-site__lab[data-active] .amber-site__paper {
+        transition: background-color .42s, box-shadow .42s;
+    }
+
+    .amber-site__travel, .amber-site__articles {
+        animation: amber-arrive .45s cubic-bezier(.2, .8, .25, 1);
+    }
+
+}
+@keyframes amber-arrive {
+    from {
+        transform: translateX(14cqw);
+        opacity  : 0                ;
+    }
+
+}
+@media (max-width: 760px) {
+    .amber-site__lab {
+        grid-template-columns: minmax(0, 1fr);
+        gap                  : 1.5rem        ;
+    }
+
+    .amber-site__opening {
+        text-align: center;
+    }
+
+    .amber-globe-caption, .amber-links__answer {
+        grid-template-columns: minmax(0, 1fr);
+        gap                  : 1rem          ;
+    }
+
+    .amber-site__console {
+        justify-self: center;
+    }
+
+    .amber-site [data-scene='layers'] .amber-site__body {
+        margin-inline: auto;
+    }
+
+    .amber-site__model {
+        margin : 0       ;
+        display: contents;
+    }
+
+    .amber-site__dock {
+        order       : -1       ;
+        justify-self: center   ;
+        margin-block: 10vw 20vw;
+        width       : 86%      ;
+    }
+
+    .amber-site__note {
+        margin-top  : .85rem;
+        justify-self: center;
+        text-align  : center;
+    }
+
+    .amber-site [data-scene='layers'] .amber-site__heading {
+        font-size: clamp(2.15rem, 9vw, 3rem);
+    }
+
+    .amber-site [data-scene='layers'] .amber-site__body {
+        margin-top: .7rem ;
+        font-size : .97rem;
+    }
+
+
+    .amber-site__switch {
+        gap: .4rem;
+    }
+
+    .amber-site__view {
+        padding-inline: .9rem;
+    }
+
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+    .amber-site__lab {
+        grid-template-columns: 42% 54%   ;
+        padding              : 1.2rem 4vw;
+    }
+
+    .amber-globe-figure {
+        padding-top: 0;
+    }
+
+    .amber-site .amber-globe__stage {
+        height: max(10rem, calc(100svh - var(--seechen-layout-header-height) - var(--projects-bar) - 5rem));
+    }
+
+    .amber-site .amber-race__controls {
+        padding-block: .75rem;
+    }
+
+    .amber-race__controls .amber-site__heading, .amber-race__controls .amber-site__heading:lang(zh) {
+        font-size: 1.6rem;
+    }
+
+    .amber-site .amber-links .amber-links__stage {
+        min-height: max(10rem, calc(100svh - var(--seechen-layout-header-height) - var(--projects-bar) - 4rem));
+    }
+
+    .amber-site .amber-links .amber-links__article {
+        padding-block: .65rem;
+    }
+
+    .amber-site .amber-links .amber-links__mark {
+        font-size: min(24vw, 48svh);
+    }
+
+    .amber-site .amber-links .amber-links__anchor {
+        font-size   : 2rem ;
+        margin-block: .4rem;
+    }
+
+    .amber-site .amber-links .amber-links__excerpt {
+        font-size  : .95rem;
+        line-height: 1.45  ;
+    }
+
+    .amber-site__model {
+        margin : 0   ;
+        display: grid;
+    }
+
+    .amber-site__dock {
+        width       : min(64%, 59svh);
+        margin-block: 5vw 9vw        ;
+    }
+
+    .amber-site__note {
+        margin-top: .8rem;
+    }
+
+    .amber-site [data-scene='layers'] .amber-site__heading {
+        font-size: clamp(1.65rem, 4.6vw, 2.75rem);
+    }
+
+    .amber-site [data-scene='layers'] .amber-site__body {
+        font-size: .9rem;
+    }
+
+    .amber-site__view {
+        padding  : .6rem .8rem;
+        font-size: .85rem     ;
+    }
+
+}

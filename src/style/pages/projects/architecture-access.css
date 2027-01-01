@@ -1,0 +1,415 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+.hermit-access {
+    --gold       : #ffce89                                ;
+    --mint       : #9bffda                                ;
+    --coral      : #ff9a88                                ;
+    --fog        : #bbd7d4                                ;
+    --travel     : var(--hermit-travel, 0)                ;
+    --enter      : var(--hermit-in, 1)                    ;
+    --exit       : var(--hermit-out, 0)                   ;
+    --light      : clamp(0, (var(--enter) - .52) * 2.5, 1);
+    --return     : clamp(0, (var(--enter) - .78) * 5, 1)  ;
+    position     : relative                               ;
+    isolation    : isolate                                ;
+    display      : grid                                   ;
+    align-content: center                                 ;
+    justify-items: center                                 ;
+    box-sizing   : border-box                             ;
+    line-height  : 1.36                                   ;
+    font-size    : clamp(1rem, 1.28vw, 1.4rem)            ;
+    color        : #f1fbf7                                ;
+    text-align   : center                                 ;
+    padding-block: 1.5rem                                 ;
+}
+
+.hermit-access::before, .hermit-access::after {
+    content       : ""                                                             ;
+    position      : absolute                                                       ;
+    pointer-events: none                                                           ;
+    inset         : 0 -3vw                                                         ;
+    z-index       : -1                                                             ;
+    mask-image    : linear-gradient(transparent, black 18%, black 83%, transparent);
+}
+
+.hermit-access::before {
+    background: radial-gradient(ellipse at 50% 49%, #124344, #041c25 49%, #020e16 91%);
+}
+
+.hermit-access::after {
+    background: radial-gradient(ellipse at 30% 66%, #32e9b61c, transparent 35%), radial-gradient(ellipse at 73% 62%, #f5745021, transparent 29%);
+}
+
+.hermit-access :is(h2, p, ol, li, figure, figcaption, blockquote) {
+    border : 0      ;
+    margin : 0      ;
+    padding: 0      ;
+    color  : inherit;
+    font   : inherit;
+}
+
+.hermit-access .access-film {
+    display         : block                                                                                         ;
+    fill            : none                                                                                          ;
+    max-width       : none                                                                                          ;
+    width           : 100%                                                                                          ;
+    height          : 100%                                                                                          ;
+    position        : absolute                                                                                      ;
+    inset           : 0                                                                                             ;
+    stroke-linecap  : round                                                                                         ;
+    stroke-linejoin : round                                                                                         ;
+    overflow        : visible                                                                                       ;
+    pointer-events  : none                                                                                          ;
+    transform       : translateY(calc(var(--travel) * 9%)) scale(calc(1.45 - var(--enter) * .45 + var(--exit) * .3));
+    transform-origin: 50% 54%                                                                                       ;
+    z-index         : -1                                                                                            ;
+}
+
+.hermit-access .access-distance {
+    transform       : translateX(calc(var(--travel) * 86px)) scale(calc(1.35 + var(--travel) * .19));
+    transform-origin: center                                                                        ;
+}
+
+.hermit-access .access-filament {
+    stroke-dasharray : 1 1                   ;
+    stroke-dashoffset: calc(1 - var(--light));
+}
+
+.hermit-access .access-flare {
+    mix-blend-mode: screen;
+}
+
+.hermit-access .access-conclusion {
+    font-size: .96em     ;
+    color    : var(--fog);
+    text-wrap: balance   ;
+}
+
+.hermit-access .access-question {
+    font-size     : clamp(1.65rem, 3vw, 3.25rem);
+    font-weight   : 630                         ;
+    letter-spacing: -.03em                      ;
+    line-height   : 1.12                        ;
+    text-wrap     : balance                     ;
+}
+
+.hermit-access .access-filter {
+    display      : grid                       ;
+    justify-items: center                     ;
+    gap          : clamp(.5rem, 1.9vh, 1.2rem);
+    width        : min(100%, 78rem)           ;
+    margin-top   : 1em                        ;
+}
+
+.hermit-access .access-request {
+    color    : #f3fafa;
+    font-size: 1.17em ;
+    text-wrap: balance;
+}
+
+.hermit-access .access-private {
+    color                    : var(--coral);
+    text-decoration          : line-through;
+    text-decoration-thickness: 1px         ;
+}
+
+.hermit-access .access-zero {
+    color         : var(--gold);
+    font-weight   : 500        ;
+    font-size     : .94em      ;
+    letter-spacing: .05em      ;
+}
+
+.hermit-access .access-fork {
+    --depth              : min(39svh, 36vw, 35rem);
+    width                : 100%                   ;
+    position             : relative               ;
+    display              : grid                   ;
+    grid-template-columns: 1fr auto 1fr           ;
+    grid-template-rows   : var(--depth) auto      ;
+    align-items          : center                 ;
+}
+
+.hermit-access .access-fork .access-film {
+    height: var(--depth);
+}
+
+.hermit-access .access-decision {
+    grid-area: 2 / 2     ;
+    color    : var(--fog);
+    font-size: .86em     ;
+}
+
+.hermit-access .access-kept {
+    grid-area: 2 / 1      ;
+    color    : var(--mint);
+}
+
+.hermit-access .access-dropped {
+    grid-area: 2 / 3       ;
+    color    : var(--coral);
+}
+
+.hermit-access .access-destination {
+    font-size: .9em      ;
+    color    : var(--fog);
+}
+
+.hermit-access .access-answer {
+    display       : block                         ;
+    font-size     : clamp(1.3rem, 2.12vw, 2.25rem);
+    font-weight   : 620                           ;
+    text-wrap     : balance                       ;
+    letter-spacing: -.02em                        ;
+}
+
+.hermit-access .access-filter .access-conclusion {
+    margin-top: 1.45em;
+}
+
+.hermit-access .access-crystal {
+    transform-origin: center                                                                                                                          ;
+    transform       : perspective(1040px) rotateY(calc(var(--travel) * 38deg)) rotateX(calc(var(--travel) * -14deg)) scale(calc(1 + var(--exit) * .4));
+}
+
+.hermit-access .access-input .access-filament {
+    stroke-dashoffset: clamp(0, (1 - var(--enter) * 1.64), 1);
+}
+
+.hermit-access .access-source {
+    opacity: clamp(0, var(--enter) * 2, 1);
+}
+
+.hermit-access .access-scatter, .hermit-access .access-focus {
+    opacity: var(--light);
+}
+
+.hermit-access .access-verdict, .hermit-access .access-kept, .hermit-access .access-dropped {
+    opacity: var(--return);
+}
+
+.hermit-access .access-fragments {
+    transform-box   : fill-box                                    ;
+    transform-origin: center                                      ;
+    transform       : scale(calc(var(--return) + var(--exit) * 2));
+}
+
+.hermit-access .access-headline {
+    width         : min(100%, 68rem)            ;
+    font-size     : clamp(1.9rem, 3.3vw, 3.8rem);
+    text-align    : left                        ;
+    font-weight   : 660                         ;
+    letter-spacing: -.04em                      ;
+    line-height   : 1.12                        ;
+    text-wrap     : balance                     ;
+}
+
+.hermit-access .access-readback {
+    --depth              : min(43svh, 36vw, 35rem);
+    position             : relative               ;
+    width                : min(100%, 68rem)       ;
+    display              : grid                   ;
+    grid-template-columns: 1fr 1fr                ;
+    grid-template-rows   : auto var(--depth) auto ;
+    margin-top           : 1.45em                 ;
+    column-gap           : 5%                     ;
+    text-align           : left                   ;
+    align-items          : center                 ;
+}
+
+.hermit-access .access-readback .access-film {
+    grid-column     : 1 / -1                                                                                           ;
+    grid-row        : 2                                                                                                ;
+    transform       : translateX(calc(var(--travel) * -12%)) scale(calc(1.36 - var(--enter) * .36 + var(--exit) * .54));
+    transform-origin: 30% 54%                                                                                          ;
+}
+
+.hermit-access .access-journey {
+    display   : contents;
+    list-style: none    ;
+}
+
+.hermit-access .access-operation {
+    list-style: none  ;
+    text-wrap : pretty;
+}
+
+.hermit-access .access-operation:nth-child(2) {
+    text-align: right;
+}
+
+.hermit-access .access-operation:nth-child(3) {
+    grid-area: 3 / 1        ;
+    opacity  : var(--return);
+}
+
+.hermit-access .access-verb {
+    display    : block     ;
+    font-weight: 550       ;
+    color      : var(--fog);
+    font-size  : .94em     ;
+}
+
+.hermit-access .access-detail {
+    font-size: 1.12em     ;
+    color    : var(--gold);
+}
+
+.hermit-access .access-build {
+    font-size     : 1.75em     ;
+    line-height   : 1.2        ;
+    letter-spacing: -.025em    ;
+    font-weight   : 680        ;
+    color         : var(--mint);
+}
+
+.hermit-access .access-readback .access-conclusion {
+    grid-area   : 3 / 2        ;
+    color       : var(--coral) ;
+    justify-self: end          ;
+    max-width   : 22em         ;
+    text-align  : right        ;
+    opacity     : var(--return);
+}
+
+.hermit-access .access-wall {
+    transform-origin: center                                                                   ;
+    transform       : translateX(calc(var(--travel) * 72px)) skewY(calc(var(--travel) * 16deg));
+}
+
+.hermit-access .access-rotor {
+    transform: rotate(calc(var(--travel) * 124deg));
+}
+
+.hermit-access .access-archive {
+    transform: translate(calc(var(--travel) * 52px), calc(var(--travel) * 23px));
+}
+
+.hermit-access .access-probe .access-flare {
+    opacity: var(--light);
+}
+
+.hermit-access .access-return .access-filament, .hermit-access .access-timeout .access-filament {
+    stroke-dashoffset: calc(1 - var(--return));
+}
+
+.hermit-access .access-return .access-flare, .hermit-access .access-timeout {
+    opacity: var(--return);
+}
+
+.hermit-access .access-receipt {
+    transform-box   : fill-box                                                                                                                          ;
+    transform-origin: center                                                                                                                            ;
+    opacity         : var(--return)                                                                                                                     ;
+    transform       : translate(calc((1 - var(--return)) * 265px), calc(var(--exit) * -65px)) scale(calc(.46 + var(--return) * .54 + var(--exit) * 1.3));
+}
+
+@media (max-width: 730px) {
+    .hermit-access {
+        font-size: 1rem       ;
+        padding  : 1.25rem 1vw;
+    }
+
+    .hermit-access .access-question, .hermit-access .access-headline {
+        font-size: clamp(1.65rem, 7vw, 2.3rem);
+    }
+
+    .hermit-access .access-private {
+        display: block;
+    }
+
+    .hermit-access .access-fork {
+        --depth              : min(67vw, 32svh);
+        grid-template-columns: 1fr 1fr         ;
+        column-gap           : 1rem            ;
+        row-gap              : .6em            ;
+    }
+
+    .hermit-access .access-film {
+        width: 150%;
+        left : -25%;
+    }
+
+    .hermit-access .access-decision {
+        grid-area : 1 / 1 / 2 / -1;
+        align-self: end           ;
+    }
+
+    .hermit-access .access-kept {
+        grid-area: 2 / 1;
+    }
+
+    .hermit-access .access-dropped {
+        grid-area: 2 / 2;
+    }
+
+    .hermit-access .access-answer {
+        font-size: 1.18rem;
+    }
+
+    .hermit-access .access-readback {
+        --depth           : min(53vw, 33svh)                ;
+        grid-template-rows: auto auto var(--depth) auto auto;
+        gap               : .85rem 0                        ;
+        margin-top        : 1.6rem                          ;
+    }
+
+    .hermit-access .access-readback .access-film {
+        grid-row: 3   ;
+        top     : -17%;
+        width   : 120%;
+        left    : -10%;
+    }
+
+    .hermit-access .access-operation {
+        grid-column: 1 / -1;
+    }
+
+    .hermit-access .access-operation:nth-child(2) {
+        grid-row  : 2    ;
+        text-align: right;
+    }
+
+    .hermit-access .access-operation:nth-child(3) {
+        grid-area: 4 / 1 / 5 / -1;
+    }
+
+    .hermit-access .access-readback .access-conclusion {
+        grid-area   : 5 / 1 / 6 / -1;
+        text-align  : left          ;
+        justify-self: start         ;
+    }
+
+    .hermit-access .access-detail {
+        font-size: 1.03em ;
+        text-wrap: balance;
+    }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+    .hermit-access {
+        padding-block: 1rem;
+    }
+
+    .hermit-access .access-readback, .hermit-access .access-fork {
+        --depth: 14rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hermit-access {
+        --travel: 0;
+        --enter : 1;
+        --exit  : 0;
+    }
+}

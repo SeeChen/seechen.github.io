@@ -1,0 +1,161 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+.amber-globe-scroll::after {
+    content: ""   ;
+    display: block;
+    height : 75svh;
+}
+
+.amber-globe-scroll .amber-globe {
+    position: sticky                                                         ;
+    top     : calc(var(--seechen-layout-header-height) + var(--projects-bar));
+}
+
+.amber-globe {
+    --gold    : #ffca83                                                              ;
+    position  : relative                                                             ;
+    width     : 100%                                                                 ;
+    min-width : 0                                                                    ;
+    color     : #e0faef                                                              ;
+    font      : 500 clamp(.75rem, 1vw, .9rem)/1.5 var(--seechen-font-mono, monospace);
+    background: radial-gradient(ellipse closest-side, #204f414d, transparent)        ;
+}
+
+.amber-globe [hidden] {
+    display: none;
+}
+
+.amber-globe__readout, .amber-globe__controls {
+    display        : flex                   ;
+    align-items    : center                 ;
+    justify-content: space-between          ;
+    gap            : clamp(.5rem, 2vw, 2rem);
+}
+
+.amber-globe__time {
+    flex-shrink         : 0           ;
+    font-variant-numeric: tabular-nums;
+    color               : var(--gold) ;
+}
+
+.amber-globe__phase {
+    font-family: var(--seechen-font-body, sans-serif);
+    font-size  : clamp(.875rem, 1.4vw, 1.25rem)      ;
+}
+
+.amber-globe__stage {
+    position        : relative                                                       ;
+    height          : clamp(21rem, min(48vw, 65svh), 44rem)                          ;
+    background-image: radial-gradient(#b0edd822 .85px, transparent 1px)              ;
+    background-size : 28px 28px                                                      ;
+    mask-image      : linear-gradient(transparent, black 10%, black 90%, transparent);
+}
+
+.amber-globe__map {
+    display: block;
+    width  : 100% ;
+    height : 100% ;
+}
+
+.amber-globe__pin {
+    position      : absolute                     ;
+    transform     : translateY(-50%)             ;
+    background    : #09251df2                    ;
+    color         : var(--gold)                  ;
+    padding       : .25rem .5rem                 ;
+    white-space   : nowrap                       ;
+    pointer-events: none                         ;
+    font-size     : clamp(.75rem, 1.2vw, 1.05rem);
+}
+
+.amber-globe__pin::after {
+    content  : attr(data-position);
+    display  : block              ;
+    color    : #e0faef            ;
+    font-size: .8em               ;
+}
+
+.amber-globe__notice {
+    position     : absolute;
+    inset        : 0       ;
+    display      : grid    ;
+    place-content: center  ;
+    justify-items: center  ;
+    gap          : 1rem    ;
+}
+
+.amber-globe button {
+    display        : inline-flex        ;
+    align-items    : center             ;
+    justify-content: center             ;
+    gap            : .5em               ;
+    min-height     : 44px               ;
+    min-width      : 6.2em              ;
+    padding        : .5em               ;
+    border         : 1px solid #ffca8380;
+    border-radius  : 99px               ;
+    color          : var(--gold)        ;
+    background     : transparent        ;
+    font           : inherit            ;
+    cursor         : pointer            ;
+}
+
+.amber-globe button:enabled:hover {
+    background: #ddfff0;
+    color     : #10291f;
+}
+
+.amber-globe :disabled {
+    opacity: .45    ;
+    cursor : default;
+}
+
+.amber-globe :focus-visible {
+    outline       : 2px solid #effff7;
+    outline-offset: 4px              ;
+}
+
+.amber-globe__seek {
+    appearance  : none                                                                                            ;
+    margin      : 0                                                                                               ;
+    flex        : 1                                                                                               ;
+    min-width   : 0                                                                                               ;
+    width       : 100%                                                                                            ;
+    height      : 44px                                                                                            ;
+    cursor      : ew-resize                                                                                       ;
+    background  : linear-gradient(90deg, var(--gold) var(--position, 0%), #b1e6cf55 0) center / 100% 3px no-repeat;
+    accent-color: var(--gold)                                                                                     ;
+}
+
+.amber-globe__seek::-webkit-slider-thumb {
+    appearance   : none              ;
+    width        : 18px              ;
+    height       : 18px              ;
+    background   : var(--gold)       ;
+    box-shadow   : 0 0 16px #ffbe6b66;
+    border-radius: 50%               ;
+}
+
+.amber-globe__seek::-moz-range-thumb {
+    width        : 18px       ;
+    height       : 18px       ;
+    background   : var(--gold);
+    border       : 0          ;
+    border-radius: 50%        ;
+}
+
+@media (max-width: 620px) {
+    .amber-globe__stage {
+        height: clamp(17rem, 86vw, 24rem);
+    }
+}

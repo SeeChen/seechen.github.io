@@ -1,0 +1,371 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+@import './architecture-atlas.css';
+@import './architecture-practice.css';
+@import './architecture-trail.css';
+@import './architecture-access.css';
+@import './architecture-sources.css';
+@import './architecture-dreaming.css';
+@import './architecture-dispatch.css';
+@import './architecture-devices.css';
+@import './architecture-timeline.css';
+@import './architecture-canopy.css';
+
+.projects [data-presentation='architecture'], .projects[data-presentation='architecture'] {
+    --projects-paper : #06161e;
+    --projects-art   : #0d2d35;
+    --projects-accent: #7be9d3;
+    --hermit-amber   : #ffc476;
+    --hermit-fault   : #ff8a79;
+}
+
+.projects__visual.hermit-cover {
+    background: radial-gradient(ellipse at 47% 67%, #1b5552, #092a32 43%, var(--projects-paper));
+    overflow  : clip                                                                            ;
+}
+
+.hermit-crown {
+    position    : relative                                                          ;
+    width       : 100%                                                              ;
+    aspect-ratio: 1.85                                                              ;
+    min-height  : 11rem                                                             ;
+    margin      : auto                                                              ;
+    background  : radial-gradient(ellipse at 50% 76.25%, #df8d3f52, transparent 26%);
+}
+
+.hermit-sprout {
+    position    : absolute              ;
+    inset       : 0                     ;
+    width       : 100%                  ;
+    height      : 100%                  ;
+    fill        : none                  ;
+    stroke      : var(--projects-accent);
+    stroke-width: .88                   ;
+}
+
+.hermit-veins {
+    opacity: .41;
+}
+
+.hermit-surf {
+    opacity: .16;
+}
+
+.hermit-bud, .hermit-seed {
+    fill  : var(--projects-accent)                     ;
+    stroke: none                                       ;
+    filter: drop-shadow(0 0 8px var(--projects-accent));
+}
+
+.hermit-seed {
+    fill        : #fff0c4                                 ;
+    stroke      : var(--hermit-amber)                     ;
+    stroke-width: 3                                       ;
+    filter      : drop-shadow(0 0 9px var(--hermit-amber));
+}
+
+.hermit-stop {
+    position  : absolute                                                        ;
+    width     : 31%                                                             ;
+    left      : 0                                                               ;
+    bottom    : 70%                                                             ;
+    font      : 500 clamp(.75rem, 1.15vw, 1.15rem)/1.26 var(--seechen-font-body);
+    text-align: center                                                          ;
+    color     : #dffcf6                                                         ;
+    text-wrap : balance                                                         ;
+}
+
+.hermit-stop:nth-child(3) {
+    left  : 34.5%              ;
+    bottom: 87%                ;
+    color : var(--hermit-amber);
+}
+
+.hermit-stop:last-child {
+    left: 69%;
+}
+
+/* Opening the project hands the seed on the cover to the first shot. */
+.projects[data-reading] .projects__showcase:has(> .hermit) > .projects__cover {
+    position      : absolute                                 ;
+    inset         : 0 0 auto                                 ;
+    width         : 100%                                     ;
+    opacity       : calc(1 - 1.35 * var(--projects-progress));
+    pointer-events: none                                     ;
+}
+
+.projects[data-open] .projects__showcase:has(> .hermit) > .projects__cover {
+    visibility: hidden;
+}
+
+.hermit.projects__chapters {
+    --hermit-top         : calc(var(--seechen-layout-header-height) + var(--projects-bar));
+    --hermit-room        : max(1px, calc(100svh - var(--hermit-top)))                     ;
+    --hermit-inset       : clamp(.6rem, 2.6svh, 2rem)                                     ;
+    grid-template-columns: minmax(0, 1fr)                                                 ;
+    gap                  : 0                                                              ;
+    padding              : 0                                                              ;
+    border               : 0                                                              ;
+    isolation            : isolate                                                        ;
+    margin-top           : var(--projects-bar)                                            ;
+    opacity              : var(--projects-progress)                                       ;
+}
+
+.hermit-frame, .hermit-track {
+    grid-area: 1 / 1;
+}
+
+.hermit-track {
+    padding-bottom: var(--hermit-room);
+    pointer-events: none              ;
+}
+
+.hermit-track .hermit-mark {
+    height             : calc(var(--hermit-span) * var(--hermit-room) + var(--hermit-extra, 0px));
+    scroll-margin-top  : var(--hermit-top)                                                       ;
+    transition-property: none                                                                    ;
+    outline            : none                                                                    ;
+}
+
+/* In the same strip as the project switcher, outside the clipped picture.
+   Moving or rotating the stage never puts a control over the captions. */
+.hermit-play {
+    display          : none                                               ;
+    position         : sticky                                             ;
+    grid-area        : 1 / 1                                              ;
+    align-self       : start                                              ;
+    justify-self     : end                                                ;
+    top              : var(--hermit-top)                                  ;
+    margin-inline-end: calc(var(--seechen-layout-page-padding) + 11.25rem);
+    translate        : 0 calc(.5rem - var(--projects-bar))                ;
+    width            : 2.75rem                                            ;
+    height           : 2.75rem                                            ;
+    z-index          : 2                                                  ;
+    place-items      : center                                             ;
+    padding          : 0                                                  ;
+    color            : var(--hermit-amber)                                ;
+    background       : #372c22                                            ;
+    border           : 1px solid #ffc47688                                ;
+    border-radius    : 50%                                                ;
+    cursor           : pointer                                            ;
+    touch-action     : manipulation                                       ;
+}
+
+.projects[data-open] .projects__showcase:not([inert]) .hermit-play {
+    display: grid;
+}
+
+.hermit-play-icon {
+    width         : 1.25rem     ;
+    height        : 1.25rem     ;
+    fill          : currentColor;
+    pointer-events: none        ;
+}
+
+.hermit-play:is(:hover, :focus-visible), .hermit-play[data-playback='pause'] {
+    background: var(--hermit-amber)  ;
+    color     : var(--projects-paper);
+}
+
+.projects .hermit-play:focus-visible {
+    outline-color: var(--hermit-amber);
+}
+
+@media (max-width: 25rem) {
+    .hermit-play {
+        margin-inline-end: calc(var(--seechen-layout-page-padding) + 6rem);
+    }
+}
+
+/* Only the shared camera sticks. No vertical transforms are needed to
+   compensate for scrolling, so fast swipes cannot drag old shots off axis. */
+.hermit-frame {
+    position  : sticky                                                                   ;
+    top       : var(--hermit-top)                                                        ;
+    height    : var(--hermit-room)                                                       ;
+    overflow  : clip                                                                     ;
+    isolation : isolate                                                                  ;
+    background: radial-gradient(ellipse at 49% 46%, #104045 0%, #0a2733 33%, #06161e 72%);
+}
+
+.hermit-stage {
+    position      : absolute;
+    inset         : 0       ;
+    width         : 100%    ;
+    height        : 100%    ;
+    pointer-events: none    ;
+    z-index       : 1       ;
+}
+
+.hermit .hermit-step {
+    position             : absolute                 ;
+    inset                : 0 0 auto                 ;
+    display              : grid                     ;
+    min-height           : 100%                     ;
+    grid-template-columns: minmax(0, 1fr)           ;
+    translate            : 0 var(--hermit-lift, 0px);
+    opacity              : var(--hermit-opacity, 0) ;
+    pointer-events       : none                     ;
+    text-align           : center                   ;
+}
+
+.hermit .hermit-step[data-present] {
+    pointer-events: auto;
+}
+
+.hermit .hermit-full {
+    grid-template-rows: 1fr auto                   ;
+    padding           : var(--hermit-inset) 3vw 1vh;
+    text-align        : left                       ;
+    align-items       : stretch                    ;
+}
+
+/* Fade only the glyphs. The same boxes, colours and SVG strokes remain
+   composited through the crossing, while just one voice is legible. */
+.hermit-step[data-mixing]:not(.hermit-shot) :not(svg, svg *) {
+    -webkit-text-fill-color: color-mix(in srgb, currentColor calc(var(--hermit-caption) * 100%), transparent);
+    text-shadow            : none                                                                            ;
+}
+
+.hermit-full > * {
+    min-width: 0;
+}
+
+.hermit-full .hermit-aperture, .hermit-fallback .hermit-aperture {
+    position      : absolute;
+    inset         : 0       ;
+    pointer-events: none    ;
+}
+
+.hermit .hermit-shot {
+    grid-template-rows: minmax(12rem, 1fr) auto             ;
+    gap               : 1.4svh                              ;
+    padding           : 1.8svh 3vw clamp(1rem, 4svh, 3.2rem);
+    z-index           : 2                                   ;
+}
+
+.hermit-subtitle {
+    position   : relative                            ;
+    display    : grid                                ;
+    place-items: center                              ;
+    text-align : center                              ;
+    text-shadow: 0 1px 10px #041116, 0 0 25px #041116;
+    opacity    : var(--hermit-caption, 1)            ;
+}
+
+.hermit-subtitle > * {
+    grid-area  : 1 / 1          ;
+    max-width  : min(100%, 43em);
+    opacity    : 0              ;
+    user-select: none           ;
+}
+
+.hermit-step .hermit-heading {
+    font-size     : clamp(1.3rem, 2.1vw, 2.15rem);
+    font-weight   : 500                          ;
+    line-height   : 1.28                         ;
+    color         : #f4fbfa                      ;
+    letter-spacing: -.012em                      ;
+    text-wrap     : balance                      ;
+}
+
+.hermit-step .hermit-body, .hermit-step .hermit-cue {
+    color      : #e6f5f2                    ;
+    font-size  : clamp(1rem, 1.42vw, 1.5rem);
+    font-weight: 400                        ;
+    line-height: 1.6                        ;
+    text-wrap  : balance                    ;
+}
+
+.hermit-step .hermit-cue {
+    color: var(--hermit-amber);
+}
+
+.hermit-step[data-line='heading'] .hermit-heading,
+.hermit-step[data-line='body'] .hermit-body,
+.hermit-step[data-line='cue'] .hermit-cue {
+    opacity    : 1   ;
+    user-select: text;
+}
+
+.hermit .hermit-fallback {
+    align-content: center  ;
+    justify-items: center  ;
+    gap          : 1rem    ;
+    padding      : 2rem 6vw;
+}
+
+.hermit-fallback .hermit-body {
+    max-width: 43em;
+}
+
+.hermit-credit {
+    display        : flex                                ;
+    justify-content: center                              ;
+    align-items    : center                              ;
+    flex-wrap      : wrap                                ;
+    gap            : .6rem 1rem                          ;
+    margin-top     : .5rem                               ;
+    color          : var(--projects-accent)              ;
+    font           : .875rem/1.5 var(--seechen-font-mono);
+    opacity        : var(--hermit-caption, 1)            ;
+}
+
+.hermit-source {
+    color                : inherit  ;
+    text-decoration      : underline;
+    text-underline-offset: .2em     ;
+}
+
+.hermit-article {
+    color: var(--hermit-amber);
+}
+
+/* The site's 1ms reduced-motion rule must not interpolate a height or
+   opacity while a deep link is being measured and painted. */
+@media (prefers-reduced-motion: reduce) {
+    .hermit-frame, .hermit-frame * {
+        transition-property: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .hermit-credit {
+        gap      : .25rem 1rem;
+        font-size: .75rem     ;
+    }
+
+    .hermit-shot .hermit-body, .hermit-shot .hermit-cue {
+        font-size  : clamp(.98rem, 4.2vw, 1.18rem);
+        line-height: 1.5                          ;
+    }
+}
+
+@media (max-height: 550px) and (orientation: landscape) {
+    .hermit .hermit-shot {
+        grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+        grid-template-rows   : minmax(10rem, 1fr)             ;
+        padding              : 1vh 2vw                        ;
+        gap                  : 2vw                            ;
+    }
+
+    .hermit-shot .hermit-heading {
+        font-size: 1.05rem;
+    }
+
+    .hermit-shot .hermit-body, .hermit-shot .hermit-cue {
+        font-size  : .875rem;
+        line-height: 1.4    ;
+        text-align : left   ;
+    }
+}

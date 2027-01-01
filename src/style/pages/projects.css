@@ -1,0 +1,695 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+@import './projects/browser.css';
+@import './projects/architecture.css';
+@import './projects/route.css';
+
+.projects {
+    max-width    : 78rem                                                    ;
+    margin-inline: auto                                                     ;
+    padding      : clamp(2rem, 5vw, 5rem) var(--seechen-layout-page-padding);
+    overflow-wrap: anywhere                                                 ;
+}
+
+.projects :is(h1, h2, h3, p) {
+    margin: 0;
+}
+
+.projects__hero {
+    display        : flex                       ;
+    flex-wrap      : wrap                       ;
+    align-items    : center                     ;
+    justify-content: space-between              ;
+    gap            : 1rem                       ;
+    padding-bottom : clamp(1.25rem, 2.4vw, 2rem);
+}
+
+.projects__hero .projects__title {
+    font-size: clamp(2.25rem, 5vw, 4rem);
+}
+
+.projects__title {
+    font          : 600 clamp(3rem, 7vw, 6rem)/1.05 var(--seechen-font-brand);
+    letter-spacing: -.045em                                                  ;
+    color         : var(--seechen-color-primary)                             ;
+}
+
+.projects__label,
+.projects__tags {
+    font          : var(--seechen-font-size-xs)/1.65 var(--seechen-font-mono);
+    letter-spacing: .055em                                                   ;
+}
+
+.projects__label {
+    color         : var(--seechen-color-primary);
+    text-transform: uppercase                   ;
+}
+
+.projects__hand {
+    color: var(--seechen-color-primary)                                   ;
+    font : 500 clamp(1.55rem, 3vw, 2.4rem)/1.25 var(--seechen-font-accent);
+}
+
+.projects__summary, .projects__tags {
+    color: var(--seechen-color-text-muted);
+}
+
+.projects__controls, .projects__arrow {
+    display    : flex  ;
+    align-items: center;
+}
+
+.projects__controls:empty {
+    display: none;
+}
+
+.projects__arrow, .projects__choice {
+    background: transparent                 ;
+    border    : 0                           ;
+    color     : var(--seechen-color-primary);
+    cursor    : pointer                     ;
+}
+
+.projects__arrow {
+    justify-content: center                                                ;
+    width          : 2.75rem                                               ;
+    height         : 2.75rem                                               ;
+    padding        : 0                                                     ;
+    font           : var(--seechen-font-size-xl)/1 var(--seechen-font-mono);
+    transition     : background-color var(--seechen-motion-fast)           ;
+}
+
+.projects__arrow:hover {
+    background: var(--seechen-color-surface-muted);
+}
+
+.projects__position {
+    margin-right: 1rem                                                ;
+    font        : var(--seechen-font-size-xs) var(--seechen-font-mono);
+    color       : var(--seechen-color-text-muted)                     ;
+}
+
+.projects__entries {
+    display              : grid                     ;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap           : 2rem                     ;
+}
+
+.projects__card {
+    border-top: 1px solid var(--seechen-color-border);
+}
+
+.projects__copy {
+    display      : grid  ;
+    align-content: center;
+    justify-items: start ;
+    gap          : 1rem  ;
+    padding-block: 1.5rem;
+}
+
+.projects__card-title, .projects__name {
+    font     : 500 clamp(1.5rem, 3vw, 2.5rem)/1.26 var(--seechen-font-brand);
+    text-wrap: balance                                                      ;
+}
+
+.projects__stage, .projects__choices {
+    grid-column: 1 / -1;
+}
+
+/* The active article alone sets the scroll range. */
+.projects__stage {
+    position: relative;
+    overflow: clip    ;
+}
+
+.projects__entries:has(.projects__showcase[inert]) {
+    touch-action: pan-y pinch-zoom;
+}
+
+.projects__stage:has(.projects__showcase[inert]) .projects__visual {
+    user-select: none;
+    cursor     : grab;
+}
+
+.projects__stage:has(.projects__showcase[inert]) .projects__visual:active {
+    cursor: grabbing;
+}
+
+.projects__showcase {
+    position  : relative                   ;
+    display   : flow-root                  ;
+    background: var(--projects-paper)      ;
+    color     : var(--seechen-color-canvas);
+}
+
+.projects__cover {
+    position             : relative                                               ;
+    display              : grid                                                   ;
+    grid-template-columns: calc(42% + var(--projects-gutter) * .16) minmax(0, 1fr);
+    min-height           : clamp(23rem, 39vw, 29rem)                              ;
+}
+
+.projects--gallery[data-reading] .projects__cover {
+    --compact  : clamp(23rem, 39vw, 29rem)                                                                                                ;
+    min-height : calc(var(--compact) + var(--projects-progress) * max(0px, 100dvh - var(--seechen-layout-header-height) - var(--compact)));
+    padding-top: calc(var(--projects-progress) * var(--projects-bar))                                                                     ;
+}
+
+.projects__showcase[inert] {
+    position  : absolute;
+    inset     : 0 0 auto;
+    visibility: hidden  ;
+}
+
+/* The incoming page covers a slower retreating page. Keep both opaque. */
+@media (prefers-reduced-motion: no-preference) {
+    .projects__stage[data-slide] {
+        --projects-offset: 100%;
+    }
+
+    .projects__stage[data-slide='previous'] {
+        --projects-offset: -100%;
+    }
+
+    .projects__stage[data-slide] > :not([inert]) {
+        z-index  : 1                                                                 ;
+        animation: projects-enter var(--seechen-motion-drawer) var(--projects-easing);
+    }
+
+    .projects__stage [data-leaving] {
+        animation: projects-leave var(--seechen-motion-drawer) var(--projects-easing);
+    }
+}
+
+@keyframes projects-enter {
+    from {
+        transform : translateX(var(--projects-offset))            ;
+        box-shadow: 0 0 3rem var(--seechen-color-dark-translucent);
+    }
+
+    to {
+        transform : translateX(0);
+        box-shadow: none         ;
+    }
+}
+
+@keyframes projects-leave {
+    from, to {
+        visibility: visible;
+    }
+
+    to {
+        transform: translateX(calc(-.22 * var(--projects-offset)));
+    }
+}
+
+.projects__showcase .projects__copy {
+    padding: clamp(1.65rem, 3.8vw, 3.2rem);
+}
+
+.projects__showcase .projects__copy:only-child {
+    grid-column: 1 / -1;
+    max-width  : 54rem ;
+}
+
+.projects__showcase .projects__label {
+    color: var(--projects-accent);
+}
+
+.projects__showcase .projects__summary {
+    color      : var(--seechen-color-primary-soft);
+    line-height: 1.85                             ;
+}
+
+.projects__showcase :is(.projects__tags, .projects__number) {
+    color: var(--seechen-color-primary-soft);
+}
+
+.projects__wordmark {
+    font-size     : clamp(3rem, 6.6vw, 5.75rem);
+    line-height   : 1.1                        ;
+    letter-spacing: -.055em                    ;
+}
+
+.projects__visual {
+    position        : relative           ;
+    display         : grid               ;
+    align-content   : center             ;
+    padding         : 3.5rem 8%          ;
+    background-color: var(--projects-art);
+}
+
+.projects__caption {
+    z-index        : 1                                                                                       ;
+    pointer-events : none                                                                                    ;
+    display        : flex                                                                                    ;
+    justify-content: space-between                                                                           ;
+    align-items    : baseline                                                                                ;
+    gap            : 1rem                                                                                    ;
+    position       : absolute                                                                                ;
+    inset          : 1rem calc(var(--projects-gutter) + 3.5%) auto calc(45.5% + var(--projects-gutter) * .16);
+    font           : var(--seechen-font-size-xs) var(--seechen-font-mono)                                    ;
+}
+
+.projects__screen {
+    aspect-ratio: 1.84                                                                                           ;
+    width       : 100%                                                                                           ;
+    max-height  : 25rem                                                                                          ;
+    object-fit  : contain                                                                                        ;
+    filter      : drop-shadow(0 1rem 1rem color-mix(in srgb, var(--seechen-color-surface-dark) 28%, transparent));
+}
+
+.projects__diagram {
+    justify-self: center                           ;
+    display     : grid                             ;
+    gap         : 1.25rem                          ;
+    color       : var(--seechen-color-primary-soft);
+}
+
+.projects__diagram-title {
+    font: 500 clamp(2.1rem, 4.4vw, 4rem)/1.15 var(--seechen-font-brand);
+}
+
+.projects__steps {
+    margin      : 0                                                       ;
+    padding-left: 2rem                                                    ;
+    list-style  : decimal-leading-zero                                    ;
+    font        : var(--seechen-font-size-sm)/2.1 var(--seechen-font-mono);
+}
+
+.projects__step {
+    padding-left: .5rem;
+}
+
+.projects__choices {
+    display              : grid                                             ;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+    border-bottom        : 1px solid var(--seechen-color-border)            ;
+}
+
+.projects__choice {
+    position     : relative                        ;
+    display      : grid                            ;
+    align-content: start                           ;
+    gap          : .45rem                          ;
+    padding      : 1.35rem .8rem 1.35rem 0         ;
+    color        : var(--seechen-color-text)       ;
+    text-align   : left                            ;
+    transition   : color var(--seechen-motion-fast);
+}
+
+.projects__choice::before {
+    content         : ""                                                                        ;
+    position        : absolute                                                                  ;
+    inset           : 0 0 auto                                                                  ;
+    height          : .2rem                                                                     ;
+    background      : var(--seechen-color-amber)                                                ;
+    transform       : scaleX(0)                                                                 ;
+    transform-origin: left                                                                      ;
+    transition      : transform var(--seechen-motion-normal) var(--seechen-motion-ease-standard);
+}
+
+.projects__choice[aria-pressed="true"]::before {
+    transform: scaleX(1);
+}
+
+.projects__choice .projects__label {
+    color: var(--seechen-color-text-muted);
+}
+
+.projects__name {
+    font-size: clamp(1.125rem, 2vw, 1.55rem);
+}
+
+.projects__choice:is([aria-pressed="true"], :hover) {
+    color: var(--seechen-color-primary);
+}
+
+.projects__actions {
+    display   : flex  ;
+    flex-wrap : wrap  ;
+    column-gap: 1.5rem;
+}
+
+.projects__link {
+    display              : inline-flex                                             ;
+    align-items          : center                                                  ;
+    min-height           : 44px                                                    ;
+    width                : fit-content                                             ;
+    padding              : .4rem 0                                                 ;
+    border               : 0                                                       ;
+    background           : transparent                                             ;
+    color                : var(--seechen-color-primary)                            ;
+    font                 : var(--seechen-font-size-sm)/1.5 var(--seechen-font-mono);
+    text-decoration      : underline                                               ;
+    text-underline-offset: .32em                                                   ;
+    cursor               : pointer                                                 ;
+}
+
+.projects__showcase .projects__link {
+    color                : var(--seechen-color-canvas)    ;
+    text-decoration-color: var(--seechen-color-amber-soft);
+}
+
+.projects :is(a, button):focus-visible {
+    outline       : 2px solid currentColor;
+    outline-offset: 3px                   ;
+}
+
+@property --projects-fold {
+    syntax       : "<number>";
+    inherits     : true      ;
+    initial-value: 0         ;
+}
+
+/* Start as a cover. The same article opens under the navigation, with no nested scroll area. */
+.projects--gallery {
+    --projects-easing  : cubic-bezier(.2, .8, .2, 1)                                                                                              ;
+    --projects-gutter  : max(var(--seechen-layout-page-padding), calc(50vw - 39rem + var(--seechen-layout-page-padding)))                         ;
+    --projects-progress: 0                                                                                                                        ;
+    --projects-fold    : 0                                                                                                                        ;
+    --projects-inset   : calc((1 - var(--projects-progress)) * var(--projects-gutter) + var(--projects-fold) * var(--seechen-layout-page-padding));
+    --projects-bar     : 3.5rem                                                                                                                   ;
+    --projects-space   : clamp(1.65rem, 3.8vw, 3.2rem)                                                                                            ;
+    position           : relative                                                                                                                 ;
+    padding-block      : 0 clamp(2rem, 5vw, 5rem)                                                                                                 ;
+    max-width          : none                                                                                                                     ;
+    padding-inline     : 0                                                                                                                        ;
+    overflow-anchor    : none                                                                                                                     ;
+}
+
+.projects--gallery, .projects__showcase {
+    --projects-paper : color-mix(in srgb, var(--seechen-color-primary) 36%, var(--seechen-color-surface-dark));
+    --projects-art   : color-mix(in srgb, var(--seechen-color-primary) 61%, var(--seechen-color-surface-dark));
+    --projects-accent: var(--seechen-color-amber-soft)                                                        ;
+}
+
+.projects [data-presentation='process'], .projects[data-presentation='process'] {
+    --projects-paper : var(--seechen-color-surface-dark);
+    --projects-art   : var(--seechen-color-text)        ;
+    --projects-accent: var(--seechen-color-warm)        ;
+}
+
+.projects [data-presentation='route'], .projects[data-presentation='route'] {
+    --projects-paper : var(--seechen-travel-map-ocean)  ;
+    --projects-art   : var(--seechen-color-surface-dark);
+    --projects-accent: var(--seechen-color-highlight)   ;
+}
+
+/* The list heading scrolls away. Only the controls follow the reader. */
+.projects--gallery:not(.projects--story) {
+    --projects-intro: clamp(6rem, 11vw, 10rem);
+    min-height      : 100svh                  ;
+}
+
+.projects--gallery::before {
+    content   : ""                         ;
+    display   : block                      ;
+    height    : var(--projects-intro, 0px) ;
+    background: var(--seechen-color-canvas);
+}
+
+.projects--gallery[data-open]::before {
+    background: var(--projects-paper)      ;
+    box-shadow: 0 1px var(--projects-paper);
+}
+
+/* This strip leaves with the cover, so the glass sees the actual chapters while reading. */
+.projects--gallery[data-open]::after {
+    content       : ""                                                ;
+    position      : absolute                                          ;
+    inset         : calc(-1 * var(--seechen-layout-header-height)) 0 0;
+    height        : var(--seechen-layout-header-height)               ;
+    pointer-events: none                                              ;
+    background    : var(--projects-paper)                             ;
+}
+
+.projects--gallery .projects__hero {
+    position      : sticky                                           ;
+    top           : calc(var(--seechen-layout-header-height) + .5rem);
+    z-index       : 2                                                ;
+    height        : 0                                                ;
+    flex-wrap     : nowrap                                           ;
+    align-items   : flex-start                                       ;
+    padding       : 0                                                ;
+    margin-inline : var(--projects-gutter)                           ;
+    pointer-events: none                                             ;
+    transform     : translateY(var(--projects-exit, 0px))            ;
+}
+
+.projects--gallery .projects__title {
+    font-size       : min(8vw, clamp(2.25rem, 5vw, 4rem))           ;
+    position        : absolute                                      ;
+    bottom          : 1rem                                          ;
+    max-width       : 60%                                           ;
+    transform-origin: left bottom                                   ;
+    transform       : scale(calc(1 - .4 * var(--projects-progress)));
+    opacity         : calc(1 - 2 * var(--projects-progress))        ;
+}
+
+.projects--gallery .projects__controls,
+.projects--gallery .projects__hero > a {
+    pointer-events: auto                       ;
+    border-radius : var(--seechen-radius-round);
+}
+
+.projects--gallery .projects__controls {
+    margin-left: auto;
+}
+
+.projects--gallery:not(.projects--story) .projects__controls {
+    transform: translateY(calc((var(--projects-progress) - 1) * 4rem));
+}
+
+.projects--gallery[data-open] .projects__title {
+    color: var(--seechen-color-canvas);
+}
+
+.projects--gallery[data-reading] .projects__hero {
+    margin-inline: max(var(--seechen-layout-page-padding), var(--projects-inset));
+}
+
+.projects--gallery[data-reading] :is(.projects__controls, .projects__hero > a) {
+    background: color-mix(in srgb, var(--projects-paper) 93%, transparent);
+    color     : var(--seechen-color-canvas)                               ;
+}
+
+.projects--gallery[data-reading] .projects__hero > a {
+    padding-inline: .85rem;
+}
+
+.projects--gallery[data-reading] .projects__position {
+    margin-left: 1rem   ;
+    color      : inherit;
+}
+
+.projects--gallery[data-reading] .projects__arrow {
+    color        : inherit;
+    border-radius: inherit;
+}
+
+.projects--gallery[data-reading] .projects__arrow:hover {
+    background: var(--seechen-color-on-dark-hover);
+}
+
+.projects--gallery .projects__entries {
+    display: block;
+}
+
+.projects--gallery .projects__stage {
+    clip-path : inset(0 var(--projects-inset));
+    background: var(--projects-paper)         ;
+}
+
+.projects--gallery .projects__card-title {
+    transform-origin: left center                                    ;
+    transform       : scale(calc(1 - .14 * var(--projects-progress)));
+}
+
+.projects--gallery .projects__showcase :is(a, button, input) {
+    scroll-margin-block: calc(var(--seechen-layout-header-height) + var(--projects-bar)) 1rem;
+}
+
+.projects--gallery .projects__summary {
+    font-size: calc(1rem - .05rem * var(--projects-progress));
+}
+
+.projects--gallery .projects__copy {
+    padding-inline-start: calc(var(--projects-gutter) + var(--projects-space));
+}
+
+.projects--gallery .projects__visual {
+    padding-inline-end: calc(var(--projects-gutter) + 8%);
+}
+
+/* The small cover has two tones. The opened page uses one continuous surface. */
+.projects--gallery[data-reading] .projects__visual {
+    background: transparent;
+}
+
+.projects--gallery[data-reading] .projects__caption {
+    position      : static;
+    pointer-events: auto  ;
+}
+
+.projects--gallery[data-reading] .projects__caption .projects__number {
+    display: none;
+}
+
+.projects--gallery .projects__choices {
+    padding-inline: var(--projects-gutter);
+}
+
+.projects--gallery .projects__choice {
+    padding-left: clamp(.75rem, 2vw, 1.65rem);
+}
+
+.projects__showcase[data-presentation='browser'] .projects__screen {
+    border       : 1px solid var(--seechen-color-border)       ;
+    border-radius: var(--seechen-radius-md)                    ;
+    background   : var(--seechen-color-canvas)                 ;
+    box-shadow   : 0 -.85rem var(--seechen-color-surface-muted);
+}
+
+.projects__showcase[data-presentation='process'] :is(.projects__diagram-title, .projects__hand, .projects__name) {
+    font-family: var(--seechen-font-mono);
+}
+
+.projects__showcase[data-presentation='route'] .projects__screen {
+    filter: none;
+}
+
+:where(.projects__chapters) {
+    display              : none                                                                       ;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr)                                              ;
+    align-items          : start                                                                      ;
+    gap                  : clamp(1.5rem, 5vw, 5rem)                                                   ;
+    padding              : clamp(3rem, 7vw, 7rem) calc(var(--projects-gutter) + var(--projects-space));
+    border-block         : 1px solid var(--seechen-color-on-dark-border)                              ;
+}
+
+.projects--gallery[data-reading] :where(.projects__chapters) {
+    display: grid;
+}
+
+.projects__outline {
+    position: sticky                                                                ;
+    top     : calc(var(--seechen-layout-header-height) + var(--projects-bar) + 2rem);
+}
+
+.projects__outline .projects__name {
+    margin-bottom: 1.25rem;
+}
+
+.projects__chapter-link {
+    display      : flex                                         ;
+    align-items  : baseline                                     ;
+    gap          : 1rem                                         ;
+    padding-block: .8rem                                        ;
+    border-top   : 1px solid var(--seechen-color-on-dark-border);
+    color        : var(--seechen-color-primary-soft)            ;
+    font-size    : var(--seechen-font-size-sm)                  ;
+}
+
+.projects__chapter-link .projects__number {
+    font : var(--seechen-font-size-xs) var(--seechen-font-mono);
+    color: var(--projects-accent)                              ;
+}
+
+.projects__chapter-link:hover {
+    text-decoration      : underline;
+    text-underline-offset: .25em    ;
+}
+
+.projects__chapter {
+    scroll-margin-top: calc(var(--seechen-layout-header-height) + var(--projects-bar) + 2rem);
+}
+
+.projects__prose .projects__chapter + .projects__chapter {
+    margin-top: clamp(2rem, 4vw, 4rem);
+}
+
+.projects__prose .projects__chapter:last-child {
+    min-height: max(30svh, 17rem);
+}
+
+.projects__prose .projects__chapter p {
+    margin-top : 1rem;
+    line-height: 1.95;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .projects--gallery {
+        transition: --projects-fold var(--seechen-motion-panel) var(--projects-easing);
+    }
+
+    .projects--gallery::before {
+        transition: background-color var(--seechen-motion-panel) var(--seechen-motion-ease-standard);
+    }
+
+    .projects--gallery .projects__visual {
+        transition: background-color var(--seechen-motion-panel) var(--seechen-motion-ease-standard);
+    }
+
+    .projects--gallery .projects__visual > * {
+        scale: calc(1 + .07 * var(--projects-progress));
+    }
+}
+
+@media (max-width: 767px) {
+    .projects__entries, .projects__cover, .projects__choices, .projects__chapters:where(:has(.projects__prose)) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .projects__cover {
+        grid-template-rows: auto 1fr;
+    }
+
+    .projects--gallery .projects__copy {
+        padding-inline: calc(var(--projects-gutter) + 1.5rem);
+    }
+
+    .projects--gallery .projects__visual {
+        order  : -1                                            ;
+        padding: 3rem calc(var(--projects-gutter) + 8%) 1.75rem;
+    }
+
+    .projects--gallery .projects__caption {
+        inset-inline: calc(var(--projects-gutter) + 6%);
+    }
+
+    .projects__outline {
+        position: static;
+    }
+
+    .projects__screen {
+        max-height: 16rem;
+    }
+
+    .projects__choice {
+        grid-template-columns: minmax(6.25rem, 33%) 1fr             ;
+        align-items          : baseline                             ;
+        padding              : 1rem 0                               ;
+        border-top           : 1px solid var(--seechen-color-border);
+    }
+
+    .projects__choice::before {
+        width: 2rem;
+    }
+}
+
+@media (max-width: 25rem) {
+    .projects__position {
+        display: none;
+    }
+}
