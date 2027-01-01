@@ -27,6 +27,7 @@
                 "id": "loading_bar",
                 "class": "context-normal"
             },
+            "lang": "LOADING",
             "children": [
                 "LOADING"
             ]

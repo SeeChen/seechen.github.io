@@ -1,20 +1,10 @@
 {
-    "SUBDIVISION_BEIJING"       : "北京",
-    "SUBDIVISION_FUJIAN"        : "福建",
-    "SUBDIVISION_HONG_KONG"     : "香港",
+    "SUBDIVISION_BEIJING": "北京",
+    "SUBDIVISION_FUJIAN": "福建",
+    "SUBDIVISION_HONG_KONG": "香港",
     "SUBDIVISION_INNER_MONGOLIA": "内蒙古",
-    "SUBDIVISION_MACAO"         : "澳门",
-    "SUBDIVISION_SHANDONG"      : "山东",
-    "SUBDIVISION_SHANGHAI"      : "上海",
-    "SUBDIVISION_YUNNAN"        : "云南",
-
-    "GALLERY_AREA_BEIJING"         : "北京",
-    "GALLERY_AREA_HOHHOT"          : "呼和浩特",
-    "GALLERY_AREA_HONG_KONG_ISLAND": "香港岛",
-    "GALLERY_AREA_LIANJIANG"       : "连江",
-    "GALLERY_AREA_ORDOS"           : "鄂尔多斯",
-    "GALLERY_AREA_WEIHAI"          : "威海",
-    "GALLERY_AREA_XIAMEN"          : "厦门",
-    "GALLERY_AREA_YANTAI"          : "烟台",
-    "GALLERY_AREA_YUNNAN"          : "云南"
+    "SUBDIVISION_MACAO": "澳门",
+    "SUBDIVISION_SHANDONG": "山东",
+    "SUBDIVISION_SHANGHAI": "上海",
+    "SUBDIVISION_YUNNAN": "云南"
 }

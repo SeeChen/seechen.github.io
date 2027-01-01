@@ -1,0 +1,15 @@
+{
+    "TITLE": "项目。",
+    "SELECTED": "精选项目",
+    "PREVIOUS": "上一个项目",
+    "NEXT": "下一个项目",
+    "POSITION": "{current} / {total}",
+    "READ": "查看详情 →",
+    "SOURCE": "查看源码 ↗",
+    "BACK": "← 全部项目",
+    "MISSING": "暂时无法查看这个项目的详情。",
+    "EMPTY": "还没有发布项目。",
+    "ERROR": "暂时无法加载项目内容。",
+    "RETRY": "重新加载",
+    "TAG_SEPARATOR": " / "
+}

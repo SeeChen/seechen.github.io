@@ -15,8 +15,6 @@
                     "tag": "a",
                     "props": {
                         "class": "seechen-navigation__brand",
-                        "href": "/",
-                        "data-seechen-route": "/",
                         "data-seechen-slot": "brand"
                     },
                     "children": []
@@ -44,6 +42,73 @@
                         "data-seechen-slot": "current"
                     },
                     "children": []
+                },
+                {
+                    "tag": "details",
+                    "props": {
+                        "class": "seechen-navigation__language",
+                        "data-seechen-slot": "language"
+                    },
+                    "children": [
+                        {
+                            "tag": "summary",
+                            "props": {
+                                "class": "seechen-navigation__language-trigger",
+                                "data-seechen-slot": "language-trigger",
+                                "data-seechen-action": "toggle-language"
+                            },
+                            "children": [
+                                {
+                                    "tag": "svg",
+                                    "props": {
+                                        "viewBox": "0 0 24 24",
+                                        "fill": "none",
+                                        "stroke": "currentColor",
+                                        "stroke-width": "1.6",
+                                        "aria-hidden": "true",
+                                        "focusable": "false"
+                                    },
+                                    "children": [
+                                        {
+                                            "tag": "circle",
+                                            "props": {
+                                                "cx": "12",
+                                                "cy": "12",
+                                                "r": "9.25"
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "tag": "ellipse",
+                                            "props": {
+                                                "cx": "12",
+                                                "cy": "12",
+                                                "rx": "4",
+                                                "ry": "9.25"
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "tag": "path",
+                                            "props": {
+                                                "d": "M2.75 12h18.5"
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "tag": "div",
+                            "props": {
+                                "class": "seechen-navigation__languages",
+                                "role": "group",
+                                "data-seechen-slot": "languages"
+                            },
+                            "children": []
+                        }
+                    ]
                 },
                 {
                     "tag": "button",

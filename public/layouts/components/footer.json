@@ -224,13 +224,11 @@
                                             "tag": "a",
                                             "props": {
                                                 "class": "seechen-footer__inline-link",
-                                                "href": "https://pages.github.com/",
                                                 "target": "_blank",
-                                                "rel": "noreferrer"
+                                                "rel": "noreferrer",
+                                                "data-seechen-slot": "hosting"
                                             },
-                                            "children": [
-                                                "GitHub Pages"
-                                            ]
+                                            "children": []
                                         },
                                         {
                                             "tag": "span",
@@ -260,13 +258,11 @@
                                             "tag": "a",
                                             "props": {
                                                 "class": "seechen-footer__inline-link",
-                                                "href": "https://github.com/SeeChen/seechen.github.io/issues",
                                                 "target": "_blank",
-                                                "rel": "noreferrer"
+                                                "rel": "noreferrer",
+                                                "data-seechen-slot": "issues"
                                             },
-                                            "children": [
-                                                "GitHub Issues"
-                                            ]
+                                            "children": []
                                         },
                                         {
                                             "tag": "span",
@@ -409,8 +405,6 @@
                                     "tag": "a",
                                     "props": {
                                         "class": "seechen-footer__domain",
-                                        "href": "/",
-                                        "data-seechen-route": "/",
                                         "data-seechen-slot": "domain"
                                     },
                                     "children": []

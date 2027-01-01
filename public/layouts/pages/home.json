@@ -24,7 +24,7 @@
                             "props": {
                                 "class": "seechen-home__portrait-media",
                                 "role": "img",
-                                "aria-label": "SEECHEN LEE"
+                                "data-seechen-slot": "portrait"
                             },
                             "children": []
                         },
@@ -45,8 +45,9 @@
                                             "props": {
                                                 "class": "seechen-home__identity-number"
                                             },
+                                            "lang": "HOME",
                                             "children": [
-                                                "00 / PERSONAL"
+                                                "CHAPTER_PERSONAL"
                                             ]
                                         },
                                         {
@@ -69,12 +70,10 @@
                                                     "tag": "h1",
                                                     "props": {
                                                         "id": "seechenHomeIntroTitle",
-                                                        "class": "seechen-home__identity-title"
+                                                        "class": "seechen-home__identity-title",
+                                                        "data-seechen-slot": "name"
                                                     },
-                                                    "lang": "HOME",
-                                                    "children": [
-                                                        "INTRO_NAME"
-                                                    ]
+                                                    "children": []
                                                 }
                                             ]
                                         },
@@ -127,8 +126,8 @@
                                                     "props": {
                                                         "class": "seechen-home__identity-company-logo",
                                                         "src": "/assets/images/brands/ant-group.svg",
-                                                        "alt": "Ant Group",
-                                                        "decoding": "async"
+                                                        "decoding": "async",
+                                                        "data-seechen-slot": "employer"
                                                     },
                                                     "children": []
                                                 }
@@ -169,8 +168,9 @@
                                         "id": "seechenHomeWorkLabel",
                                         "class": "seechen-home__work-number"
                                     },
+                                    "lang": "HOME",
                                     "children": [
-                                        "01 / WORK"
+                                        "CHAPTER_WORK"
                                     ]
                                 },
                                 {
@@ -200,12 +200,10 @@
                                         {
                                             "tag": "p",
                                             "props": {
-                                                "class": "seechen-home__work-meta-item"
+                                                "class": "seechen-home__work-meta-item",
+                                                "data-seechen-slot": "domain"
                                             },
-                                            "lang": "HOME",
-                                            "children": [
-                                                "WORK_SUBTITLE"
-                                            ]
+                                            "children": []
                                         },
                                         {
                                             "tag": "p",
@@ -263,8 +261,9 @@
                                                     "props": {
                                                         "class": "seechen-home__travel-number"
                                                     },
+                                                    "lang": "HOME",
                                                     "children": [
-                                                        "02 / TRAVEL"
+                                                        "CHAPTER_TRAVEL"
                                                     ]
                                                 },
                                                 {
@@ -376,8 +375,9 @@
                                             "props": {
                                                 "class": "seechen-home__chronicle-number"
                                             },
+                                            "lang": "HOME",
                                             "children": [
-                                                "03 / CHRONICLES"
+                                                "CHAPTER_CHRONICLES"
                                             ]
                                         },
                                         {
@@ -424,7 +424,8 @@
                                 {
                                     "tag": "div",
                                     "props": {
-                                        "class": "seechen-home__chronicle-media"
+                                        "class": "seechen-home__chronicle-media",
+                                        "data-seechen-slot": "year-chronicle"
                                     },
                                     "component": "MEDIA_PLAYER",
                                     "children": [
@@ -471,8 +472,9 @@
                                     "props": {
                                         "class": "seechen-home__narrative-number"
                                     },
+                                    "lang": "HOME",
                                     "children": [
-                                        "04 / NARRATIVE"
+                                        "CHAPTER_NARRATIVE"
                                     ]
                                 },
                                 {

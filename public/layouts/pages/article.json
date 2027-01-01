@@ -1,0 +1,48 @@
+{
+    "tag": "article",
+    "props": { "class": "articles articles--reader", "data-seechen-page": "articles" },
+    "children": [
+        {
+            "tag": "a",
+            "props": { "class": "articles__link", "data-seechen-slot": "back", "data-articles-back": "" },
+            "lang": "ARTICLES",
+            "children": ["BACK"]
+        },
+        {
+            "tag": "header",
+            "props": { "class": "articles__heading", "data-seechen-slot": "heading" }
+        },
+        {
+            "tag": "div",
+            "props": { "class": "articles__tools" },
+            "children": [
+                {
+                    "tag": "div",
+                    "props": { "class": "articles__contents", "data-seechen-slot": "contents" }
+                }
+            ]
+        },
+        {
+            "tag": "aside",
+            "props": { "class": "articles__aside" },
+            "children": [
+                {
+                    "tag": "dl",
+                    "props": { "class": "articles__facts", "data-seechen-slot": "metadata" }
+                },
+                {
+                    "tag": "section",
+                    "props": { "class": "articles__related", "data-seechen-slot": "related" }
+                }
+            ]
+        },
+        {
+            "tag": "div",
+            "props": { "class": "articles__prose", "data-seechen-slot": "article" }
+        },
+        {
+            "tag": "div",
+            "props": { "class": "articles__next", "data-seechen-slot": "next" }
+        }
+    ]
+}

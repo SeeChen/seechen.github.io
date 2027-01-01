@@ -1,0 +1,8 @@
+{
+    "BACK": "返回脚注 {number} 的第 {index} 处引用",
+    "NOTE": "说明",
+    "TIP": "提示",
+    "IMPORTANT": "重点",
+    "WARNING": "警告",
+    "CAUTION": "注意"
+}

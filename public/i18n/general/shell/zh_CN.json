@@ -1,11 +1,25 @@
 {
+    "DOCUMENT_TITLE": "{title} | {site}",
+    "MENU_HOME_DESCRIPTION": "认识我，看看我正在做的项目。",
+    "MENU_TRAVEL_DESCRIPTION": "转动地球，沿着地图探索我走过的地方。",
+    "MENU_PROJECTS_DESCRIPTION": "体验琥珀，看看这个网站是怎么运作的。",
+    "MENU_ARTICLES_DESCRIPTION": "我会在这里分享学习和开发笔记。",
+    "MENU_ABOUT_DESCRIPTION": "了解建站历程、所用字体和联系方式。",
     "MENU_HOME": "主页",
     "MENU_TRAVEL": "旅行",
-    "MENU_NOTES": "笔记",
+    "MENU_ARTICLES": "文章",
     "MENU_PROJECTS": "项目",
     "MENU_ABOUT": "关于",
     "MENU_COMING_SOON": "开发中",
     "NAVIGATION_OPEN_MENU": "打开菜单",
     "NAVIGATION_CLOSE_MENU": "关闭菜单",
-    "NOT_FOUND": "未找到页面"
+    "NOT_FOUND": "未找到页面",
+    "NOT_FOUND_TITLE": "找不到页面。",
+    "NOT_FOUND_DESCRIPTION": "页面可能已经搬走了，也可能是链接不完整。",
+    "NOT_FOUND_HOME": "返回主页",
+    "RELEASE_AMBER_NAME": "琥珀",
+    "RELEASE_AMBER_DESCRIPTION": "我把早年的想法和代码重新打磨成了第一颗数字琥珀。",
+    "RELEASE_BRAND": "版本 {version} / {name}",
+    "RELEASE_META": "版本 {version} / {date}",
+    "LANGUAGE": "切换语言"
 }

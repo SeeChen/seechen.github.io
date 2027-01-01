@@ -1,33 +1,28 @@
 {
-    "tag": "div",
-    "props": {
-        "class": "seechen-page seechen-not-found",
-        "data-seechen-page": "not-found"
-    },
+    "tag": "section",
+    "props": { "class": "not-found", "data-seechen-page": "not-found", "aria-labelledby": "not-found-title" },
     "children": [
         {
             "tag": "div",
-            "props": {
-                "class": "seechen-content"
-            },
+            "props": { "class": "not-found__code", "aria-hidden": "true" },
             "children": [
+                "4",
+                { "tag": "span", "props": { "class": "not-found__compass" } },
+                "4"
+            ]
+        },
+        {
+            "tag": "div",
+            "props": { "class": "not-found__copy" },
+            "children": [
+                { "tag": "h1", "props": { "id": "not-found-title" }, "lang": "SHELL", "children": ["NOT_FOUND_TITLE"] },
+                { "tag": "p", "lang": "SHELL", "children": ["NOT_FOUND_DESCRIPTION"] },
                 {
-                    "tag": "p",
-                    "props": {
-                        "class": "seechen-not-found__code"
-                    },
+                    "tag": "a",
+                    "props": { "data-seechen-slot": "home" },
                     "children": [
-                        "404"
-                    ]
-                },
-                {
-                    "tag": "p",
-                    "props": {
-                        "class": "seechen-not-found__message"
-                    },
-                    "lang": "SHELL",
-                    "children": [
-                        "NOT_FOUND"
+                        { "tag": "span", "props": { "aria-hidden": "true" }, "children": ["←"] },
+                        { "tag": "span", "lang": "SHELL", "children": ["NOT_FOUND_HOME"] }
                     ]
                 }
             ]

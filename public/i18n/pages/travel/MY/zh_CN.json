@@ -1,14 +1,7 @@
 {
-    "SUBDIVISION_JOHOR"       : "柔佛",
+    "SUBDIVISION_JOHOR": "柔佛",
     "SUBDIVISION_KUALA_LUMPUR": "吉隆坡",
-    "SUBDIVISION_PENANG"      : "槟城",
-    "SUBDIVISION_PUTRAJAYA"   : "布城",
-    "SUBDIVISION_SELANGOR"    : "雪兰莪",
-
-    "GALLERY_AREA_KUALA_LUMPUR": "吉隆坡",
-    "GALLERY_AREA_PENANG"      : "槟城",
-    "GALLERY_AREA_PUTRAJAYA"   : "布城",
-
-    "PHOTO_KLCC_NIGHT_001_TITLE"      : "夜幕后的吉隆坡",
-    "PHOTO_KLCC_NIGHT_001_DESCRIPTION": "最后一缕日光离开后，城市灯火重新勾勒出吉隆坡的天际线。"
+    "SUBDIVISION_PENANG": "槟城",
+    "SUBDIVISION_PUTRAJAYA": "布城",
+    "SUBDIVISION_SELANGOR": "雪兰莪"
 }

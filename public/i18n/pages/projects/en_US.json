@@ -1,0 +1,15 @@
+{
+    "TITLE": "Projects.",
+    "SELECTED": "Selected work",
+    "PREVIOUS": "Previous project",
+    "NEXT": "Next project",
+    "POSITION": "{current} / {total}",
+    "READ": "View project details →",
+    "SOURCE": "View source ↗",
+    "BACK": "← All projects",
+    "MISSING": "Project details are currently unavailable.",
+    "EMPTY": "No projects have been published yet.",
+    "ERROR": "Couldn’t load the projects.",
+    "RETRY": "Try again",
+    "TAG_SEPARATOR": " / "
+}

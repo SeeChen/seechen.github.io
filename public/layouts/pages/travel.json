@@ -34,6 +34,7 @@
                                         "tabindex": "0",
                                         "data-seechen-travel-map-canvas": "true",
                                         "data-seechen-interactive": "false",
+                                        "data-seechen-map-control": "true",
                                         "data-seechen-slot": "travel-map-canvas"
                                     },
                                     "children": []
@@ -121,6 +122,15 @@
                                                                     },
                                                                     "lang": "TRAVEL",
                                                                     "children": ["GALLERY_COLLECTION_LABEL"]
+                                                                },
+                                                                {
+                                                                    "tag": "p",
+                                                                    "props": {
+                                                                        "class": "seechen-travel__photo-status",
+                                                                        "data-seechen-slot": "travel-gallery-status",
+                                                                        "role": "status"
+                                                                    },
+                                                                    "children": []
                                                                 },
                                                                 {
                                                                     "tag": "p",
@@ -219,6 +229,32 @@
                                                             "children": []
                                                         },
                                                         {
+                                                            "tag": "div",
+                                                            "props": {
+                                                                "class": "seechen-travel__gallery-error",
+                                                                "data-seechen-travel-gallery-error": "true",
+                                                                "role": "alert",
+                                                                "hidden": "hidden"
+                                                            },
+                                                            "children": [
+                                                                {
+                                                                    "tag": "span",
+                                                                    "lang": "TRAVEL",
+                                                                    "children": ["GALLERY_LOAD_ERROR"]
+                                                                },
+                                                                {
+                                                                    "tag": "button",
+                                                                    "props": {
+                                                                        "class": "seechen-travel__gallery-retry",
+                                                                        "type": "button",
+                                                                        "data-seechen-gallery-retry": "true"
+                                                                    },
+                                                                    "lang": "TRAVEL",
+                                                                    "children": ["GALLERY_RETRY"]
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
                                                             "tag": "p",
                                                             "props": {
                                                                 "class": "seechen-travel__gallery-empty",
@@ -272,7 +308,7 @@
                                     ]
                                 },
                                 {
-                                    "tag": "section",
+                                    "tag": "dialog",
                                     "props": {
                                         "class": "seechen-travel__photo-viewer",
                                         "data-seechen-travel-photo-viewer": "true",
@@ -348,6 +384,26 @@
                                                                     "children": []
                                                                 }
                                                             ]
+                                                        },
+                                                        {
+                                                            "tag": "button",
+                                                            "props": {
+                                                                "class": "seechen-travel__photo-direction seechen-travel__photo-direction--previous",
+                                                                "type": "button",
+                                                                "data-seechen-photo-action": "previous",
+                                                                "data-seechen-photo-swipe": "true"
+                                                            },
+                                                            "children": ["←"]
+                                                        },
+                                                        {
+                                                            "tag": "button",
+                                                            "props": {
+                                                                "class": "seechen-travel__photo-direction seechen-travel__photo-direction--next",
+                                                                "type": "button",
+                                                                "data-seechen-photo-action": "next",
+                                                                "data-seechen-photo-swipe": "true"
+                                                            },
+                                                            "children": ["→"]
                                                         }
                                                     ]
                                                 },
@@ -360,7 +416,8 @@
                                                         {
                                                             "tag": "div",
                                                             "props": {
-                                                                "class": "seechen-travel__photo-media"
+                                                                "class": "seechen-travel__photo-media",
+                                                                "data-seechen-photo-swipe": "true"
                                                             },
                                                             "children": [
                                                                 {
@@ -398,24 +455,6 @@
                                                                             "children": []
                                                                         }
                                                                     ]
-                                                                },
-                                                                {
-                                                                    "tag": "button",
-                                                                    "props": {
-                                                                        "class": "seechen-travel__photo-direction seechen-travel__photo-direction--previous",
-                                                                        "type": "button",
-                                                                        "data-seechen-photo-action": "previous"
-                                                                    },
-                                                                    "children": ["←"]
-                                                                },
-                                                                {
-                                                                    "tag": "button",
-                                                                    "props": {
-                                                                        "class": "seechen-travel__photo-direction seechen-travel__photo-direction--next",
-                                                                        "type": "button",
-                                                                        "data-seechen-photo-action": "next"
-                                                                    },
-                                                                    "children": ["→"]
                                                                 }
                                                             ]
                                                         }
@@ -523,9 +562,8 @@
                                 "class": "seechen-travel__back",
                                 "type": "button",
                                 "data-seechen-action": "travel-back",
-                                "data-seechen-slot": "travel-back",
-                                "aria-hidden": "true",
-                                "tabindex": "-1"
+                                "data-seechen-map-control": "true",
+                                "data-seechen-slot": "travel-back"
                             },
                             "children": [
                                 {
@@ -554,6 +592,15 @@
                                         "aria-live": "polite"
                                     },
                                     "children": []
+                                },
+                                {
+                                    "tag": "p",
+                                    "props": {
+                                        "class": "seechen-travel__photo-status",
+                                        "data-seechen-slot": "travel-map-status",
+                                        "role": "status"
+                                    },
+                                    "children": []
                                 }
                             ]
                         },
@@ -563,7 +610,9 @@
                                 "class": "seechen-travel__notice",
                                 "type": "button",
                                 "data-seechen-action": "open-map-notice",
-                                "data-seechen-dialog-trigger": "TRAVEL_MAP_NOTICE",
+                                "aria-controls": "seechenMapNotice",
+                                "aria-haspopup": "dialog",
+                                "data-seechen-map-control": "true",
                                 "data-seechen-slot": "travel-notice"
                             },
                             "children": [
@@ -586,8 +635,43 @@
                             ]
                         },
                         {
+                            "tag": "dialog",
+                            "lang": "TRAVEL",
+                            "props": {
+                                "class": "seechen-travel__notice-dialog",
+                                "id": "seechenMapNotice",
+                                "aria-labelledby": "seechenMapNoticeTitle",
+                                "aria-describedby": "seechenMapNoticeText",
+                                "closedby": "any"
+                            },
+                            "children": [
+                                {
+                                    "tag": "h2",
+                                    "props": { "id": "seechenMapNoticeTitle" },
+                                    "children": ["MAP_NOTICE_ACTION"]
+                                },
+                                {
+                                    "tag": "p",
+                                    "props": { "id": "seechenMapNoticeText" },
+                                    "children": ["MAP_DISCLAIMER"]
+                                },
+                                {
+                                    "tag": "form",
+                                    "props": { "method": "dialog" },
+                                    "children": [
+                                        {
+                                            "tag": "button",
+                                            "props": { "type": "submit" },
+                                            "children": ["MAP_NOTICE_CLOSE"]
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "tag": "div",
                             "props": {
+                                "data-seechen-map-control": "true",
                                 "class": "seechen-travel__trace"
                             },
                             "children": [

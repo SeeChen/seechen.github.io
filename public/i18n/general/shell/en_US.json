@@ -1,11 +1,25 @@
 {
+    "DOCUMENT_TITLE": "{title} | {site}",
+    "MENU_HOME_DESCRIPTION": "Meet me and see what I’m working on.",
+    "MENU_TRAVEL_DESCRIPTION": "Spin the globe and explore the places I’ve visited.",
+    "MENU_PROJECTS_DESCRIPTION": "Try Amber and see how this site works.",
+    "MENU_ARTICLES_DESCRIPTION": "I’ll share notes on what I’m learning and building here.",
+    "MENU_ABOUT_DESCRIPTION": "Read the story of this site, explore its typefaces and get in touch.",
     "MENU_HOME": "Home",
     "MENU_TRAVEL": "Travel",
-    "MENU_NOTES": "Notes",
+    "MENU_ARTICLES": "Articles",
     "MENU_PROJECTS": "Projects",
     "MENU_ABOUT": "About",
     "MENU_COMING_SOON": "Coming soon",
     "NAVIGATION_OPEN_MENU": "Open menu",
     "NAVIGATION_CLOSE_MENU": "Close menu",
-    "NOT_FOUND": "Not Found"
+    "NOT_FOUND": "Not Found",
+    "NOT_FOUND_TITLE": "Page not found.",
+    "NOT_FOUND_DESCRIPTION": "This page may have moved, or the address may be incomplete.",
+    "NOT_FOUND_HOME": "Back to home",
+    "RELEASE_AMBER_NAME": "琥珀",
+    "RELEASE_AMBER_DESCRIPTION": "I reworked old ideas and code into my first piece of digital amber.",
+    "RELEASE_BRAND": "VERSION {version} / {name}",
+    "RELEASE_META": "VERSION {version} / {date}",
+    "LANGUAGE": "Change language"
 }
