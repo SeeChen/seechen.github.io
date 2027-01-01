@@ -10,3 +10,10 @@
 # Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 
 theme: jekyll-theme-dinky
+exclude:
+  - scripts
+  - docs
+  - temp
+  - AGENTS.md
+  - "**/README.md"
+  - README.md
