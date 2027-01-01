@@ -1,0 +1,246 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+/* Shared by the article reader and individual About text blocks. */
+[data-markdown] {
+    min-width    : 0       ;
+    overflow-wrap: anywhere;
+}
+
+[data-markdown] :where(h2, h3, h4, h5, h6, p, blockquote, pre, ul, ol, hr) {
+    margin: 0;
+}
+
+[data-markdown] :is(h2, h3, h4, h5, h6) {
+    color      : var(--seechen-color-primary);
+    line-height: 1.45                        ;
+    text-wrap  : balance                     ;
+}
+
+[data-markdown] [id] {
+    scroll-margin-top: calc(var(--seechen-layout-header-height) + 1rem);
+}
+
+.md-literal {
+    white-space: pre-wrap;
+}
+
+[data-markdown] img {
+    max-width     : 100%  ;
+    height        : auto  ;
+    vertical-align: middle;
+}
+
+[data-markdown] p > img:only-child {
+    display      : block;
+    margin-inline: auto ;
+}
+
+[data-markdown] :is(ol, ul) {
+    padding-inline-start: 1.65em;
+}
+
+[data-markdown] :is(li, blockquote) > * + :is(p, ul, ol, pre, blockquote, .md-table),
+[data-markdown] li > :is(ul, ol),
+[data-markdown] li + li {
+    margin-block-start: .4em;
+}
+
+[data-markdown] li::marker {
+    color: var(--seechen-color-primary);
+}
+
+[data-markdown] .md-task {
+    list-style: none;
+}
+
+.md-task > input, .md-task > p:first-child > input {
+    appearance    : none                                     ;
+    width         : 1em                                      ;
+    height        : 1em                                      ;
+    margin        : 0 .25em 0 -1.55em                        ;
+    vertical-align: -.1em                                    ;
+    border        : 1px solid var(--seechen-color-text-muted);
+    border-radius : .15em                                    ;
+    opacity       : 1                                        ;
+}
+
+.md-task input:checked {
+    border-color: var(--seechen-color-primary);
+    background  : var(--seechen-color-primary);
+}
+
+.md-task input:checked::before {
+    content     : ""                                ;
+    display     : block                             ;
+    width       : .5em                              ;
+    height      : .25em                             ;
+    margin      : .17em auto                        ;
+    border      : solid var(--seechen-color-surface);
+    border-width: 0 0 .13em .13em                   ;
+    transform   : rotate(-45deg)                    ;
+}
+
+[data-markdown] blockquote {
+    padding-inline-start: 1.2rem                              ;
+    border-inline-start : 3px solid var(--seechen-color-amber);
+    color               : var(--seechen-color-text-muted)     ;
+}
+
+[data-markdown] [data-alert] {
+    padding     : .8em 1.25em                      ;
+    background  : var(--seechen-color-primary-soft);
+    border-color: var(--seechen-color-primary)     ;
+    color       : var(--seechen-color-text)        ;
+}
+
+[data-markdown] :is([data-alert="warning"], [data-alert="caution"]) {
+    background  : var(--seechen-color-highlight);
+    border-color: var(--seechen-color-warm)     ;
+}
+
+.md-alert-title {
+    font-weight: 700;
+}
+
+.md-table, [data-markdown] pre, .md-equation, .md-inline-equation {
+    max-width                 : 100%   ;
+    overflow-x                : auto   ;
+    overscroll-behavior-inline: contain;
+}
+
+.md-table:focus-visible, .md-equation:focus-visible, [data-markdown] pre:focus-visible {
+    outline       : 2px solid var(--seechen-color-primary);
+    outline-offset: .2rem                                 ;
+}
+
+.md-table table {
+    min-width      : 100%       ;
+    width          : max-content;
+    border-spacing : 0          ;
+    border-collapse: collapse   ;
+    font-size      : .95em      ;
+    line-height    : 1.65       ;
+    overflow-wrap  : normal     ;
+}
+
+.md-table :is(th, td) {
+    padding       : .65em clamp(.5em, 2vw, 1em)          ;
+    max-width     : min(65vw, 32rem)                     ;
+    border-bottom : 1px solid var(--seechen-color-border);
+    text-align    : start                                ;
+    vertical-align: top                                  ;
+    word-break    : keep-all                             ;
+    overflow-wrap : break-word                           ;
+}
+
+.md-table th {
+    font-weight: 600                              ;
+    color      : var(--seechen-color-primary)     ;
+    background : var(--seechen-color-primary-soft);
+}
+
+.md-table [data-align="left"] {
+    text-align: left;
+}
+
+.md-table [data-align="center"] {
+    text-align: center;
+}
+
+.md-table [data-align="right"] {
+    text-align: right;
+}
+
+[data-markdown] code {
+    font: var(--seechen-font-size-sm)/1.75 var(--seechen-font-mono);
+}
+
+[data-markdown] :not(pre) > code {
+    background: var(--seechen-color-surface-muted);
+    padding   : .1em .25em                        ;
+}
+
+[data-markdown] pre {
+    padding    : 1rem 1.25rem                     ;
+    background : var(--seechen-color-surface-dark);
+    color      : var(--seechen-color-primary-soft);
+    line-height: 1.6                              ;
+    white-space: pre                              ;
+    text-align : left                             ;
+    tab-size   : 4                                ;
+}
+
+.md-code-keyword {
+    color: var(--seechen-color-warm);
+}
+
+.md-code-comment {
+    color     : var(--seechen-color-neutral);
+    font-style: italic                      ;
+}
+
+.md-code-function, .md-code-key {
+    color: var(--seechen-color-accent-soft);
+}
+
+.md-code-string {
+    color: var(--seechen-color-amber-soft);
+}
+
+.md-code-number {
+    color: var(--seechen-color-highlight);
+}
+
+[data-markdown] math {
+    font-family: math  ;
+    font-size  : 1.15em;
+}
+
+.md-equation {
+    padding-block: .75em                       ;
+    color        : var(--seechen-color-primary);
+}
+
+.md-inline-equation {
+    display       : inline-block;
+    overflow-y    : hidden      ;
+    line-height   : 1.6         ;
+    vertical-align: middle      ;
+}
+
+.md-equation math {
+    width        : max-content;
+    margin-inline: auto       ;
+}
+
+@media (forced-colors: active) {
+    .md-task > input, .md-task > p:first-child > input {
+        appearance: auto;
+    }
+}
+
+[data-markdown] hr, .md-footnotes {
+    border    : 0                                    ;
+    border-top: 1px solid var(--seechen-color-border);
+}
+
+.md-noteref {
+    line-height   : 0    ;
+    padding-inline: .12em;
+}
+
+.md-footnotes {
+    padding-top: 1rem                           ;
+    color      : var(--seechen-color-text-muted);
+    font-size  : .9em                           ;
+}

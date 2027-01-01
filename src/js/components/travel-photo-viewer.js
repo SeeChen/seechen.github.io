@@ -12,13 +12,12 @@
 
 /** @fileoverview Route-aware Travel photo detail presentation. */
 
+import { TRAVEL_CONFIG } from '../config/travel-config.js';
+import { getFilterLabel, getPhotoTitle } from './travel-presentation.js';
 import { SEECHEN_I18N } from '../services/i18n-service.js';
 import { logger } from '../util/logger.js';
 
-const SWIPE_THRESHOLD_PX = 48;
-const PHOTO_MOTION_MS = 520;
-const PHOTO_REPLACE_MS = 360;
-const PHOTO_MOTION_EASING = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+const {SWIPE_THRESHOLD_PX, PHOTO_MOTION_MS, PHOTO_REPLACE_MS, PHOTO_RETRACT_MS} = TRAVEL_CONFIG.PHOTO;
 const SELECTOR = Object.freeze({
     DATE: '[data-seechen-travel-photo-date]',
     DESCRIPTION: '[data-seechen-travel-photo-description]',
@@ -52,11 +51,6 @@ function getRequiredElement(root, selector) {
     return element;
 }
 
-/** @param {string} value @return {string} */
-function humanizeSlug(value) {
-    return value.replace(/-/g, ' ').toUpperCase();
-}
-
 class SeeChenTravelPhotoViewer {
     /**
      * @param {!Object} options
@@ -68,6 +62,7 @@ class SeeChenTravelPhotoViewer {
      */
     constructor({root, onBack, onNavigate, onSelect, onCloseComplete}) {
         this.root = root;
+        root.style.setProperty('--seechen-photo-motion', `${PHOTO_MOTION_MS}ms`);
         this.onBack = onBack;
         this.onNavigate = onNavigate;
         this.onSelect = onSelect;
@@ -89,7 +84,7 @@ class SeeChenTravelPhotoViewer {
         this.current = null;
         this.isOpen = false;
         this.pointerStart = null;
-        this.closeTimerId = null;
+        this.cancelCloseDelay = null;
         this.imageAnimation = null;
         this.outgoingAnimation = null;
         this.presentationRevision = 0;
@@ -97,17 +92,16 @@ class SeeChenTravelPhotoViewer {
         this.handleClick = this.handleClick.bind(this);
         this.handleKeydown = this.handleKeydown.bind(this);
         this.handlePointerDown = this.handlePointerDown.bind(this);
-        this.handlePointerUp = this.handlePointerUp.bind(this);
+        this.handlePointerEnd = this.handlePointerEnd.bind(this);
         this.root.addEventListener('click', this.handleClick);
-        this.root.addEventListener('keydown', this.handleKeydown);
-        this.image.parentElement.addEventListener(
-            'pointerdown',
-            this.handlePointerDown,
-        );
-        this.image.parentElement.addEventListener(
-            'pointerup',
-            this.handlePointerUp,
-        );
+        this.handleCancel = event => {
+            event.preventDefault();
+            if (this.isOpen) this.onBack();
+        };
+        this.root.addEventListener('cancel', this.handleCancel);
+        this.root.addEventListener('pointerdown', this.handlePointerDown);
+        this.root.addEventListener('pointerup', this.handlePointerEnd);
+        this.root.addEventListener('pointercancel', this.handlePointerEnd);
     }
 
     /** @param {!MouseEvent} event */
@@ -160,7 +154,18 @@ class SeeChenTravelPhotoViewer {
             return;
         }
 
-        if (event.key === 'Escape') {
+        if (event.key === 'Tab') {
+            const buttons = [...this.root.querySelectorAll('button:enabled')]
+                .filter(button => button.getClientRects().length > 0);
+            const first = buttons[0];
+            const last = buttons.at(-1);
+            const boundary = event.shiftKey ? first : last;
+            if (first && (document.activeElement === boundary ||
+                document.activeElement === this.root || !this.root.contains(document.activeElement))) {
+                event.preventDefault();
+                (event.shiftKey ? last : first).focus();
+            }
+        } else if (event.key === 'Escape') {
             event.preventDefault();
             this.onBack();
         } else if (event.key === 'ArrowLeft') {
@@ -174,7 +179,9 @@ class SeeChenTravelPhotoViewer {
 
     /** @param {!PointerEvent} event */
     handlePointerDown(event) {
-        if (event.pointerType === 'mouse') {
+        this.pointerStart = null;
+        if (event.pointerType === 'mouse' || !event.isPrimary ||
+            !event.target.closest('[data-seechen-photo-swipe]')) {
             return;
         }
 
@@ -182,15 +189,17 @@ class SeeChenTravelPhotoViewer {
     }
 
     /** @param {!PointerEvent} event */
-    handlePointerUp(event) {
-        if (!this.pointerStart || this.pointerStart.id !== event.pointerId) {
+    handlePointerEnd(event) {
+        const start = this.pointerStart;
+        if (!start || start.id !== event.pointerId) {
             return;
         }
 
-        const deltaX = event.clientX - this.pointerStart.x;
-        const deltaY = event.clientY - this.pointerStart.y;
-
         this.pointerStart = null;
+        if (event.type === 'pointercancel') return;
+
+        const deltaX = event.clientX - start.x;
+        const deltaY = event.clientY - start.y;
 
         if (
             Math.abs(deltaX) >= SWIPE_THRESHOLD_PX &&
@@ -251,7 +260,7 @@ class SeeChenTravelPhotoViewer {
 
         const animation = this.image.animate(keyframes, {
             duration,
-            easing: PHOTO_MOTION_EASING,
+            easing: TRAVEL_CONFIG.MOTION_EASING,
             fill: 'both',
         });
 
@@ -334,7 +343,7 @@ class SeeChenTravelPhotoViewer {
             ],
             {
                 duration: PHOTO_REPLACE_MS,
-                easing: PHOTO_MOTION_EASING,
+                easing: TRAVEL_CONFIG.MOTION_EASING,
                 fill: 'both',
             },
         );
@@ -349,7 +358,7 @@ class SeeChenTravelPhotoViewer {
             ],
             {
                 duration: PHOTO_REPLACE_MS,
-                easing: PHOTO_MOTION_EASING,
+                easing: TRAVEL_CONFIG.MOTION_EASING,
                 fill: 'both',
             },
         );
@@ -411,15 +420,9 @@ class SeeChenTravelPhotoViewer {
     /** @param {!Object} detail @return {!Array<!Array<string>>} */
     getSpecs(detail) {
         const camera = detail.camera || {};
-
-        return [
-            ['PHOTO_CAMERA', camera.model || ''],
-            ['PHOTO_LENS', camera.lens || ''],
-            ['PHOTO_FOCAL_LENGTH', camera.focalLength || ''],
-            ['PHOTO_APERTURE', camera.aperture || ''],
-            ['PHOTO_SHUTTER_SPEED', camera.shutterSpeed || ''],
-            ['PHOTO_ISO', Number.isFinite(camera.iso) ? String(camera.iso) : ''],
-        ].filter((entry) => entry[1]);
+        return Object.entries(TRAVEL_CONFIG.PHOTO.CAMERA_FIELDS)
+            .filter(([field]) => camera[field] || camera[field] === 0)
+            .map(([field, key]) => [key, String(camera[field])]);
     }
 
     /** Renders text that may change when the active language changes. */
@@ -428,30 +431,34 @@ class SeeChenTravelPhotoViewer {
             return;
         }
 
-        const {detail, namespace, locationLabel} = this.current;
-
-        this.position.textContent =
-            `${this.current.index + 1} / ${this.current.total}`;
-        this.location.textContent = locationLabel;
+        const {detail, namespace, areaKey, subdivisionKey, index, total} = this.current;
+        this.position.textContent = SEECHEN_I18N.format('TRAVEL', 'PHOTO_POSITION', {
+            index: index + 1,
+            total,
+        });
+        this.location.textContent = SEECHEN_I18N.format('TRAVEL', 'PHOTO_LOCATION', {
+            subdivision: SEECHEN_I18N.t(namespace, subdivisionKey),
+            area: SEECHEN_I18N.t('TRAVEL', areaKey),
+        });
         this.date.textContent = detail.capturedAt;
         this.date.hidden = !detail.capturedAt;
-        this.title.textContent = detail.titleKey ?
-            SEECHEN_I18N.t(namespace, detail.titleKey) :
-            humanizeSlug(detail.id);
+        this.title.textContent = getPhotoTitle(namespace, detail.id, detail.titleKey);
         this.description.textContent = detail.descriptionKey ?
             SEECHEN_I18N.t(namespace, detail.descriptionKey) :
             SEECHEN_I18N.t('TRAVEL', 'PHOTO_DESCRIPTION_UNAVAILABLE');
-        this.image.alt = this.title.textContent;
+        this.image.alt = getPhotoTitle(namespace, detail.id);
         this.tags.replaceChildren(...detail.tags.map((tag) => {
             const item = document.createElement('span');
-            const key = `GALLERY_TAG_${tag.replace(/-/g, '_').toUpperCase()}`;
-
-            item.textContent = SEECHEN_I18N.has('TRAVEL', key) ?
-                SEECHEN_I18N.t('TRAVEL', key) :
-                humanizeSlug(tag);
+            item.textContent = getFilterLabel('tag', tag);
             return item;
         }));
         this.tags.hidden = detail.tags.length === 0;
+        for (const button of this.related.children) {
+            button.querySelector('span').textContent = getPhotoTitle(
+                namespace,
+                button.dataset.seechenPhotoId,
+            );
+        }
 
         [
             ['previous', 'PHOTO_PREVIOUS'],
@@ -496,7 +503,6 @@ class SeeChenTravelPhotoViewer {
             image.alt = '';
             image.loading = 'lazy';
             image.decoding = 'async';
-            label.textContent = humanizeSlug(item.id);
             button.append(image, label);
             return button;
         }));
@@ -508,10 +514,8 @@ class SeeChenTravelPhotoViewer {
      * @param {!Object} presentation
      */
     show(presentation) {
-        if (this.closeTimerId !== null) {
-            window.clearTimeout(this.closeTimerId);
-            this.closeTimerId = null;
-        }
+        this.pointerStart = null;
+        this.cancelCloseDelay?.();
         this.cancelImageAnimation();
 
         const revision = ++this.presentationRevision;
@@ -526,8 +530,8 @@ class SeeChenTravelPhotoViewer {
         this.current = presentation;
         this.root.classList.remove('is-image-error');
         this.setLoading(!replacesOpenPhoto);
-        this.renderText();
         this.renderRelated();
+        this.renderText();
 
         const previous = this.root.querySelector(
             '[data-seechen-photo-action="previous"]',
@@ -541,6 +545,10 @@ class SeeChenTravelPhotoViewer {
 
         if (!this.isOpen) {
             this.root.hidden = false;
+            this.root.inert = false;
+            if (!this.root.open) this.root.showModal();
+            // Clicking a non-focusable image can move keyboard events to the document.
+            document.addEventListener('keydown', this.handleKeydown);
             this.root.getBoundingClientRect();
             this.isOpen = true;
             this.root.classList.add('is-open');
@@ -600,27 +608,53 @@ class SeeChenTravelPhotoViewer {
         logger.info(`Travel photo viewer opened: ${presentation.detail.id}`);
     }
 
-    /** Closes the detail layer while leaving its gallery session mounted. */
-    close(options = {}) {
+    /** Restore the image's resting position before measuring its path back to the thumbnail. */
+    async close(options = {}) {
         if (!this.isOpen) {
-            this.onCloseComplete();
+            if (this.root.hidden) this.onCloseComplete();
             return;
         }
 
-        this.presentationRevision++;
-        this.animateClose(options.origin || null);
+        const revision = ++this.presentationRevision;
+        const reduced = this.prefersReducedMotion();
         this.isOpen = false;
-        this.root.classList.remove('is-open');
-        this.closeTimerId = window.setTimeout(() => {
-            this.closeTimerId = null;
-
-            if (!this.isOpen) {
-                this.root.hidden = true;
-                this.current = null;
-                this.cancelImageAnimation();
-                this.onCloseComplete();
+        document.removeEventListener('keydown', this.handleKeydown);
+        this.pointerStart = null;
+        this.root.inert = true;
+        const offset = this.scroll.scrollTop;
+        if (offset > 0 && !reduced) {
+            const start = performance.now();
+            let elapsed = 0;
+            while (elapsed < PHOTO_RETRACT_MS) {
+                const now = await new Promise(resolve => window.requestAnimationFrame(resolve));
+                if (revision !== this.presentationRevision) return;
+                elapsed = Math.max(0, now - start);
+                const remaining = Math.max(0, 1 - elapsed / PHOTO_RETRACT_MS);
+                this.scroll.scrollTop = offset * remaining ** 3;
             }
-        }, PHOTO_MOTION_MS);
+        }
+
+        this.scroll.scrollTop = 0;
+        this.animateClose(options.origin || null);
+        this.root.classList.remove('is-open');
+        // The gallery can focus a thumbnail only after the native modal closes.
+        if (!reduced) {
+            await new Promise(resolve => {
+                const timer = window.setTimeout(resolve, PHOTO_MOTION_MS);
+                this.cancelCloseDelay = () => {
+                    window.clearTimeout(timer);
+                    this.cancelCloseDelay = null;
+                    resolve();
+                };
+            });
+            if (revision !== this.presentationRevision) return;
+            this.cancelCloseDelay = null;
+        }
+        this.root.close();
+        this.root.hidden = true;
+        this.current = null;
+        this.cancelImageAnimation();
+        this.onCloseComplete();
         logger.info('Travel photo viewer closed.');
     }
 
@@ -629,21 +663,15 @@ class SeeChenTravelPhotoViewer {
     }
 
     destroy() {
-        if (this.closeTimerId !== null) {
-            window.clearTimeout(this.closeTimerId);
-            this.closeTimerId = null;
-        }
+        if (this.root.open) this.root.close();
+        this.cancelCloseDelay?.();
 
         this.root.removeEventListener('click', this.handleClick);
-        this.root.removeEventListener('keydown', this.handleKeydown);
-        this.image.parentElement.removeEventListener(
-            'pointerdown',
-            this.handlePointerDown,
-        );
-        this.image.parentElement.removeEventListener(
-            'pointerup',
-            this.handlePointerUp,
-        );
+        this.root.removeEventListener('cancel', this.handleCancel);
+        if (this.isOpen) document.removeEventListener('keydown', this.handleKeydown);
+        this.root.removeEventListener('pointerdown', this.handlePointerDown);
+        this.root.removeEventListener('pointerup', this.handlePointerEnd);
+        this.root.removeEventListener('pointercancel', this.handlePointerEnd);
         this.image.onload = null;
         this.image.onerror = null;
         this.cancelImageAnimation();
@@ -665,7 +693,7 @@ export function mountSeeChenTravelPhotoViewer(options) {
 
     return {
         close(options) {
-            viewer.close(options);
+            return viewer.close(options);
         },
         destroy() {
             viewer.destroy();

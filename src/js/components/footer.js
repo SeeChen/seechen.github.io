@@ -19,15 +19,16 @@ import { SEECHEN_REGION_MANAGER } from '../core/region-manager.js';
 import { router } from '../core/route.js';
 import { vDom } from '../core/vDom.js';
 import { SEECHEN_SITE_MANIFEST } from '../repositories/site-manifest-repository.js';
-import { SEECHEN_I18N } from '../services/i18n-service.js';
 import { SEECHEN_RESPONSIVE } from '../services/responsive.js';
-import { setSeeChenLayoutSlotChildren } from '../util/layout.js';
+import { formatRelease } from '../util/release.js';
+import { findSeeChenLayoutSlot, setSeeChenLayoutSlotChildren } from '../util/layout.js';
+import { isPlainClick } from '../util/page-link.js';
 import { logger } from '../util/logger.js';
 import { cloneSeeChenObject, isNonEmptyString } from '../util/type.js';
+import { menuItem } from './menu-item.js';
 
 const COMPONENT_NAME = 'FOOTER';
 const REGION_NAME = 'FOOTER';
-const I18N_NAMESPACES = Object.freeze(['SHELL', 'FOOTER']);
 
 let clickCleanup = null;
 let responsiveCleanup = null;
@@ -62,7 +63,7 @@ function createReleaseLayout(release) {
             props: {
                 class: 'seechen-footer__release-meta',
             },
-            children: [`VERSION ${release.VERSION} / ${release.YEAR}`],
+            children: [formatRelease('SHELL', 'RELEASE_META', release)],
         },
         {
             tag: 'p',
@@ -76,7 +77,7 @@ function createReleaseLayout(release) {
             props: {
                 class: 'seechen-footer__release-localized',
             },
-            lang: 'FOOTER',
+            lang: 'SHELL',
             children: [release.LOCALIZED_NAME_KEY],
         },
         {
@@ -84,7 +85,7 @@ function createReleaseLayout(release) {
             props: {
                 class: 'seechen-footer__release-description',
             },
-            lang: 'FOOTER',
+            lang: 'SHELL',
             children: [release.DESCRIPTION_KEY],
         },
     ];
@@ -98,37 +99,8 @@ function createReleaseLayout(release) {
  * @return {!Object}
  */
 function createMenuLayout(route, index, activeMenu) {
-    const isEnabled = route.ENABLED !== false;
-    const isCurrent = isEnabled && route.NAME === activeMenu;
-    const classNames = ['seechen-footer__menu-item'];
-
-    if (!isEnabled) {
-        classNames.push('seechen-footer__menu-item--disabled');
-    }
-
-    if (isCurrent) {
-        classNames.push('seechen-footer__menu-item--current');
-    }
-
-    const props = {
-        class: classNames.join(' '),
-        'data-seechen-menu-route': route.NAME,
-    };
-
-    if (isEnabled) {
-        props.href = route.PATH;
-        props['data-seechen-route'] = route.PATH;
-    } else {
-        props['aria-disabled'] = 'true';
-    }
-
-    if (isCurrent) {
-        props['aria-current'] = 'page';
-    }
-
     return {
-        tag: isEnabled ? 'a' : 'div',
-        props,
+        ...menuItem(route, 'seechen-footer__menu-item', activeMenu),
         children: [
             {
                 tag: 'span',
@@ -217,8 +189,8 @@ function createSocialLayout(item) {
  */
 function getVisibleSocialItems() {
     const viewport = SEECHEN_RESPONSIVE.getCurrentViewport();
-    const maxVisible = footerState.manifest.SOCIAL.MAX_VISIBLE[viewport];
-    return footerState.socialItems.slice(0, maxVisible);
+    const social = footerState.manifest.SOCIAL;
+    return social.ITEMS.slice(0, social.MAX_VISIBLE[viewport]);
 }
 
 /**
@@ -234,10 +206,21 @@ function createFooterVDom(activeMenu) {
     }
 
     const layout = cloneSeeChenObject(template);
+    const {SITE} = footerState.manifest;
+    const domain = findSeeChenLayoutSlot(layout, 'domain');
+    domain.props.href = router.pathFor('HOME');
+    domain.props['data-seechen-route'] = domain.props.href;
+    domain.children = [SITE.DOMAIN];
+    for (const key of ['HOSTING', 'ISSUES']) {
+        const link = findSeeChenLayoutSlot(layout, key.toLowerCase());
+        const config = SITE.LINKS?.[key];
+        link.props.href = config?.HREF;
+        link.children = config?.LABEL ? [config.LABEL] : [];
+    }
     setSeeChenLayoutSlotChildren(
         layout,
         'brand',
-        [footerState.manifest.SITE.NAME],
+        [SITE.NAME],
     );
     setSeeChenLayoutSlotChildren(
         layout,
@@ -256,11 +239,6 @@ function createFooterVDom(activeMenu) {
         'social',
         getVisibleSocialItems().map(createSocialLayout),
     );
-    setSeeChenLayoutSlotChildren(
-        layout,
-        'domain',
-        [footerState.manifest.SITE.DOMAIN],
-    );
 
     return vDom.create(layout);
 }
@@ -270,14 +248,7 @@ function createFooterVDom(activeMenu) {
  * @param {!MouseEvent} event
  */
 function handleClick(event) {
-    if (
-        event.defaultPrevented ||
-        event.button !== 0 ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey
-    ) {
+    if (!isPlainClick(event)) {
         return;
     }
 
@@ -346,23 +317,16 @@ export const SEECHEN_FOOTER = {
      * @return {!Promise<void>}
      */
     async render(initialRoute) {
-        await Promise.all([
-            SEECHEN_COMPONENTS.register(COMPONENT_NAME),
-            ...I18N_NAMESPACES.map((namespace) => {
-                return SEECHEN_I18N.loadNamespace(namespace);
-            }),
-        ]);
+        await SEECHEN_COMPONENTS.register(COMPONENT_NAME);
 
-        const [manifest, menuRoutes, socialItems] = await Promise.all([
+        const [manifest, menuRoutes] = await Promise.all([
             SEECHEN_SITE_MANIFEST.get(),
             SEECHEN_SITE_MANIFEST.getMenuRoutes(),
-            SEECHEN_SITE_MANIFEST.getSocialItems(),
         ]);
 
         footerState = {
             manifest,
             menuRoutes,
-            socialItems,
             activeMenu: initialRoute.activeMenu,
             isVisible: isFooterVisible(initialRoute),
         };

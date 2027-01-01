@@ -61,10 +61,10 @@
 .seechen-footer__section-index,
 .seechen-footer__release-meta,
 .seechen-footer__social-title {
-    color         : var(--seechen-color-primary)  ;
-    font-size     : var(--seechen-font-size-xs)   ;
-    font-weight   : 400                           ;
-    text-transform: uppercase                     ;
+    color         : var(--seechen-color-primary);
+    font-size     : var(--seechen-font-size-xs) ;
+    font-weight   : 400                         ;
+    text-transform: uppercase                   ;
 }
 
 .seechen-footer__brand {
@@ -124,8 +124,8 @@
 }
 
 .seechen-footer__section {
-    padding-top     : var(--seechen-space-md)              ;
-    border-top      : 1px solid var(--seechen-color-border);
+    padding-top: var(--seechen-space-md)              ;
+    border-top : 1px solid var(--seechen-color-border);
 }
 
 .seechen-footer__section-title {
@@ -205,9 +205,9 @@ a.seechen-footer__menu-item:focus-visible {
 }
 
 .seechen-footer__menu-number {
-    padding-top: 0.2rem                           ;
-    color      : var(--seechen-color-text-muted)  ;
-    font-size  : var(--seechen-font-size-xs)      ;
+    padding-top: 0.2rem                         ;
+    color      : var(--seechen-color-text-muted);
+    font-size  : var(--seechen-font-size-xs)    ;
 }
 
 .seechen-footer__menu-label {
@@ -217,20 +217,20 @@ a.seechen-footer__menu-item:focus-visible {
 }
 
 .seechen-footer__menu-description {
-    display    : none                                  ;
-    margin-top : var(--seechen-space-2xs)              ;
-    color      : var(--seechen-color-text-muted)       ;
-    font-size  : var(--seechen-font-size-xs)           ;
-    line-height: var(--seechen-line-height-normal)     ;
+    display    : none                             ;
+    margin-top : var(--seechen-space-2xs)         ;
+    color      : var(--seechen-color-text-muted)  ;
+    font-size  : var(--seechen-font-size-xs)      ;
+    line-height: var(--seechen-line-height-normal);
 }
 
 .seechen-footer__inline-link,
 .seechen-footer__license-link {
-    color                    : var(--seechen-color-primary) ;
-    text-decoration          : underline                    ;
-    text-decoration-color    : var(--seechen-color-amber)   ;
-    text-decoration-thickness: 0.1rem                       ;
-    text-underline-offset    : 0.2rem                       ;
+    color                    : var(--seechen-color-primary);
+    text-decoration          : underline                   ;
+    text-decoration-color    : var(--seechen-color-amber)  ;
+    text-decoration-thickness: 0.1rem                      ;
+    text-underline-offset    : 0.2rem                      ;
 }
 
 .seechen-footer__inline-link:hover,
@@ -257,13 +257,17 @@ a.seechen-footer__menu-item:focus-visible {
 }
 
 .seechen-footer__social {
-    display        : flex                                      ;
-    flex-wrap      : wrap                                      ;
-    align-items    : center                                    ;
-    justify-content: space-between                             ;
-    gap            : var(--seechen-space-md)                   ;
-    padding-block  : var(--seechen-space-md)                   ;
-    border-block   : 1px solid var(--seechen-color-primary)    ;
+    display        : flex                                  ;
+    flex-wrap      : wrap                                  ;
+    align-items    : center                                ;
+    justify-content: space-between                         ;
+    gap            : var(--seechen-space-md)               ;
+    padding-block  : var(--seechen-space-md)               ;
+    border-block   : 1px solid var(--seechen-color-primary);
+}
+
+.seechen-footer__social:has(.seechen-footer__social-list:empty) {
+    display: none;
 }
 
 .seechen-footer__social-list {
@@ -273,21 +277,21 @@ a.seechen-footer__menu-item:focus-visible {
 }
 
 .seechen-footer__social-link {
-    display         : grid                                                                                                               ;
-    place-items     : center                                                                                                             ;
-    width           : 2.75rem                                                                                                            ;
-    height          : 2.75rem                                                                                                            ;
-    border          : 0px solid var(--seechen-color-primary)                                                                             ;
-    border-radius   : var(--seechen-radius-round)                                                                                        ;
-    color           : var(--seechen-color-primary)                                                                                       ;
-    transition      : background-color var(--seechen-motion-fast), color var(--seechen-motion-fast), transform var(--seechen-motion-fast);
+    display      : grid                                                                                                               ;
+    place-items  : center                                                                                                             ;
+    width        : 2.75rem                                                                                                            ;
+    height       : 2.75rem                                                                                                            ;
+    border       : 0px solid var(--seechen-color-primary)                                                                             ;
+    border-radius: var(--seechen-radius-round)                                                                                        ;
+    color        : var(--seechen-color-primary)                                                                                       ;
+    transition   : background-color var(--seechen-motion-fast), color var(--seechen-motion-fast), transform var(--seechen-motion-fast);
 }
 
 .seechen-footer__social-link:hover,
 .seechen-footer__social-link:focus-visible {
-    background-color: var(--seechen-color-primary)  ;
-    color           : var(--seechen-color-surface)  ;
-    transform       : translateY(-0.15rem)          ;
+    background-color: var(--seechen-color-primary);
+    color           : var(--seechen-color-surface);
+    transform       : translateY(-0.15rem)        ;
 }
 
 .seechen-footer__social-mark {
@@ -300,15 +304,15 @@ a.seechen-footer__menu-item:focus-visible {
 }
 
 .seechen-footer__social-mark--icon {
-    background-color     : currentColor                        ;
-    mask-image           : var(--seechen-social-icon)          ;
-    mask-position        : center                              ;
-    mask-repeat          : no-repeat                           ;
-    mask-size            : cover                               ;
-    -webkit-mask-image   : var(--seechen-social-icon)          ;
-    -webkit-mask-position: center                              ;
-    -webkit-mask-repeat  : no-repeat                           ;
-    -webkit-mask-size    : cover                               ;
+    background-color     : currentColor              ;
+    mask-image           : var(--seechen-social-icon);
+    mask-position        : center                    ;
+    mask-repeat          : no-repeat                 ;
+    mask-size            : cover                     ;
+    -webkit-mask-image   : var(--seechen-social-icon);
+    -webkit-mask-position: center                    ;
+    -webkit-mask-repeat  : no-repeat                 ;
+    -webkit-mask-size    : cover                     ;
 }
 
 .seechen-footer__legal {
@@ -318,18 +322,18 @@ a.seechen-footer__menu-item:focus-visible {
 }
 
 .seechen-footer__signature {
-    display              : grid                                       ;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)         ;
-    align-items          : center                                     ;
-    gap                  : var(--seechen-space-sm)                    ;
-    margin-bottom        : var(--seechen-space-sm)                    ;
+    display              : grid                              ;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items          : center                            ;
+    gap                  : var(--seechen-space-sm)           ;
+    margin-bottom        : var(--seechen-space-sm)           ;
 }
 
 .seechen-footer__signature::before,
 .seechen-footer__signature::after {
-    height          : 1px                         ;
-    background-color: var(--seechen-color-border) ;
-    content         : ''                          ;
+    height          : 1px                        ;
+    background-color: var(--seechen-color-border);
+    content         : ''                         ;
 }
 
 .seechen-footer__domain {

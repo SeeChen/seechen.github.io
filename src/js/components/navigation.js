@@ -14,11 +14,13 @@
  * @fileoverview Persistent Navigation component for SeeChen Website.
  */
 
+import { SEECHEN_WEBPAGE_CONFIG } from '../config/app-config.js';
 import { SEECHEN_COMPONENTS } from '../core/component-registry.js';
 import { SEECHEN_REGION_MANAGER } from '../core/region-manager.js';
 import { router } from '../core/route.js';
 import { vDom } from '../core/vDom.js';
 import { SEECHEN_SITE_MANIFEST } from '../repositories/site-manifest-repository.js';
+import { SEECHEN_LANGUAGE } from '../services/language-service.js';
 import { SEECHEN_I18N } from '../services/i18n-service.js';
 import {
     SEECHEN_RESPONSIVE,
@@ -32,143 +34,55 @@ import {
     findSeeChenLayoutSlot,
     setSeeChenLayoutSlotChildren,
 } from '../util/layout.js';
+import { languageName } from '../util/language.js';
+import { formatRelease } from '../util/release.js';
+import { isPlainClick } from '../util/page-link.js';
 import { logger } from '../util/logger.js';
 import { cloneSeeChenObject } from '../util/type.js';
+import { menuItem } from './menu-item.js';
+import { cancelDisclosureExit, exitDisclosure } from './disclosure-motion.js';
 
 const COMPONENT_NAME = 'NAVIGATION';
 const REGION_NAME = 'NAVIGATION';
 const MENU_TOGGLE_ACTION = 'toggle-menu';
-const EDITORIAL_VARIANT = 'EDITORIAL';
-const GLOBE_VARIANT = 'GLOBE';
-const DEFAULT_VARIANT = 'DEFAULT';
+const {
+    EDITORIAL: EDITORIAL_VARIANT,
+    GLOBE: GLOBE_VARIANT,
+    DEFAULT: DEFAULT_VARIANT,
+} = SEECHEN_WEBPAGE_CONFIG.NAVIGATION_VARIANTS;
 const EXPANDED_MODE = 'EXPANDED';
 const COMPACT_MODE = 'COMPACT';
 
-let clickCleanup = null;
-let documentClickCleanup = null;
-let keydownCleanup = null;
+let events = null;
 let responsiveCleanup = null;
 let scrollCleanup = null;
 let navigationState = null;
 
-/**
- * Creates the shared class and interaction props for a menu route.
- * @param {!Object} route
- * @param {string} className
- * @param {boolean} isCurrent
- * @return {!Object}
- */
-function createMenuProps(route, className, isCurrent) {
-    const isEnabled = route.ENABLED !== false;
-    const classNames = [className];
-
-    if (!isEnabled) {
-        classNames.push(`${className}--disabled`);
-    }
-
-    if (isCurrent) {
-        classNames.push(`${className}--current`);
-    }
-
-    const props = {
-        class: classNames.join(' '),
-        'data-seechen-menu-route': route.NAME,
-    };
-
-    if (isEnabled) {
-        props.href = route.PATH;
-        props['data-seechen-route'] = route.PATH;
-    } else {
-        props['aria-disabled'] = 'true';
-    }
-
-    if (isCurrent) {
-        props['aria-current'] = 'page';
-    }
-
-    return props;
-}
-
-/**
- * Creates one desktop navigation item.
- * @param {!Object} route
- * @param {number} index
- * @return {!Object}
- */
-function createDesktopMenuLayout(route, index) {
-    const isEnabled = route.ENABLED !== false;
-    const isCurrent = isEnabled && route.NAME === navigationState.activeMenu;
-    const className = 'seechen-navigation__desktop-item';
-
-    return {
-        tag: isEnabled ? 'a' : 'div',
-        props: createMenuProps(route, className, isCurrent),
-        children: [
-            {
-                tag: 'span',
-                props: {
-                    class: 'seechen-navigation__desktop-number',
-                    'aria-hidden': 'true',
-                },
-                children: [String(index + 1).padStart(2, '0')],
-            },
-            {
-                tag: 'span',
-                props: {
-                    class: 'seechen-navigation__desktop-label',
-                },
-                lang: 'SHELL',
-                children: [route.MENU.LABEL_KEY],
-            },
-        ],
-    };
-}
-
-/**
- * Creates one mobile navigation item.
- * @param {!Object} route
- * @param {number} index
- * @return {!Object}
- */
-function createMobileMenuLayout(route, index) {
-    const isEnabled = route.ENABLED !== false;
-    const isCurrent = isEnabled && route.NAME === navigationState.activeMenu;
-    const className = 'seechen-navigation__mobile-item';
+function createMenuLayout(route, index, mode) {
+    const prefix = 'seechen-navigation__' + mode;
+    const item = menuItem(route, prefix + '-item', navigationState.activeMenu);
     const children = [
         {
             tag: 'span',
-            props: {
-                class: 'seechen-navigation__mobile-number',
-                'aria-hidden': 'true',
-            },
+            props: {class: prefix + '-number', 'aria-hidden': 'true'},
             children: [String(index + 1).padStart(2, '0')],
         },
         {
             tag: 'span',
-            props: {
-                class: 'seechen-navigation__mobile-label',
-            },
+            props: {class: prefix + '-label'},
             lang: 'SHELL',
             children: [route.MENU.LABEL_KEY],
         },
     ];
-
-    if (!isEnabled) {
+    if (mode === 'mobile' && item.props['aria-disabled']) {
         children.push({
             tag: 'span',
-            props: {
-                class: 'seechen-navigation__mobile-status',
-            },
+            props: {class: prefix + '-status'},
             lang: 'SHELL',
             children: ['MENU_COMING_SOON'],
         });
     }
-
-    return {
-        tag: isEnabled ? 'a' : 'div',
-        props: createMenuProps(route, className, isCurrent),
-        children,
-    };
+    return {...item, children};
 }
 
 /**
@@ -273,13 +187,57 @@ function configureRoutePresentation(routeResult) {
         collapseAt: config.COLLAPSE_AT,
         expandAt: config.EXPAND_AT,
     };
-    const position = SEECHEN_SCROLL_THRESHOLD.getPosition(options);
+    const subscription = SEECHEN_SCROLL_THRESHOLD.subscribe(options, handleScrollPositionChange);
+    navigationState.mode = getModeForScrollPosition(subscription.position);
+    scrollCleanup = subscription.unsubscribe;
+}
 
-    navigationState.mode = getModeForScrollPosition(position);
-    scrollCleanup = SEECHEN_SCROLL_THRESHOLD.subscribe(
-        options,
-        handleScrollPositionChange,
-    );
+function populateLanguages(layout) {
+    const locales = SEECHEN_LANGUAGE.getSupportedLocales();
+    const current = SEECHEN_LANGUAGE.getLocale();
+    const control = findSeeChenLayoutSlot(layout, 'language');
+    const trigger = findSeeChenLayoutSlot(layout, 'language-trigger');
+    const list = findSeeChenLayoutSlot(layout, 'languages');
+    const label = SEECHEN_I18N.t('SHELL', 'LANGUAGE');
+    control.props.hidden = locales.length < 2;
+    trigger.props['aria-label'] = label + ' · ' + languageName(current);
+    list.props['aria-label'] = label;
+    list.children = locales.map(locale => ({
+        tag: 'button',
+        props: {
+            type: 'button', value: locale, lang: locale.replace('_', '-'),
+            'data-seechen-action': 'language', 'aria-pressed': String(locale === current),
+        },
+        children: [languageName(locale)],
+    }));
+}
+
+function openLanguages(picker) {
+    const list = picker.querySelector('.seechen-navigation__languages');
+    cancelDisclosureExit(list);
+    list.inert = false;
+    picker.open = true;
+}
+
+function closeLanguages(restoreFocus = false) {
+    const picker = SEECHEN_REGION_MANAGER.getRoot(REGION_NAME).querySelector('.seechen-navigation__language[open]');
+    if (!picker) return;
+    const list = picker.querySelector('.seechen-navigation__languages');
+    if (restoreFocus) picker.querySelector('summary').focus({preventScroll: true});
+    list.inert = true;
+    exitDisclosure(list, () => {
+        picker.open = false;
+        list.inert = false;
+    });
+}
+
+async function changeLanguage(locale) {
+    closeLanguages(true);
+    try {
+        await SEECHEN_LANGUAGE.setLocale(locale);
+    } catch (error) {
+        logger.error('Could not switch language.', error);
+    }
 }
 
 /**
@@ -294,6 +252,10 @@ function createNavigationVDom() {
     }
 
     const layout = cloneSeeChenObject(template);
+    populateLanguages(layout);
+    const brand = findSeeChenLayoutSlot(layout, 'brand');
+    brand.props.href = router.pathFor('HOME');
+    brand.props['data-seechen-route'] = brand.props.href;
     const desktopMenu = findSeeChenLayoutSlot(layout, 'desktop-menu');
     const release = findSeeChenLayoutSlot(layout, 'release');
     const toggle = findSeeChenLayoutSlot(layout, 'toggle');
@@ -328,24 +290,17 @@ function createNavigationVDom() {
     desktopMenu.props.style =
         `--seechen-navigation-indicator-position: ${indicatorPosition}%;`;
 
-    setSeeChenLayoutSlotChildren(
-        layout,
-        'brand',
-        [brandName],
-    );
+    brand.children = [brandName];
     setSeeChenLayoutSlotChildren(
         layout,
         'release',
-        [
-            `VERSION ${navigationState.manifest.RELEASE.VERSION} / ` +
-                String(navigationState.manifest.RELEASE.NAME).toUpperCase(),
-        ],
+        [formatRelease('SHELL', 'RELEASE_BRAND', navigationState.manifest.RELEASE).toUpperCase()],
     );
     setSeeChenLayoutSlotChildren(
         layout,
         'desktop-menu',
         [
-            ...navigationState.menuRoutes.map(createDesktopMenuLayout),
+            ...navigationState.menuRoutes.map((route, index) => createMenuLayout(route, index, 'desktop')),
             {
                 tag: 'span',
                 props: {
@@ -359,7 +314,7 @@ function createNavigationVDom() {
     setSeeChenLayoutSlotChildren(
         layout,
         'mobile-menu',
-        navigationState.menuRoutes.map(createMobileMenuLayout),
+        navigationState.menuRoutes.map((route, index) => createMenuLayout(route, index, 'mobile')),
     );
     setSeeChenLayoutSlotChildren(layout, 'current', createCurrentMenuLayout());
 
@@ -419,6 +374,20 @@ function handleClick(event) {
 
     const action = event.target.closest('[data-seechen-action]');
 
+    if (action?.dataset.seechenAction === 'toggle-language') {
+        event.preventDefault();
+        closeMenu();
+        const picker = action.closest('details');
+        if (picker.open && !picker.querySelector('[data-closing]')) closeLanguages(true);
+        else openLanguages(picker);
+        return;
+    }
+
+    if (action?.dataset.seechenAction === 'language') {
+        changeLanguage(action.value);
+        return;
+    }
+
     if (action?.dataset.seechenAction === MENU_TOGGLE_ACTION) {
         event.preventDefault();
         navigationState.isMenuOpen = !navigationState.isMenuOpen;
@@ -426,14 +395,7 @@ function handleClick(event) {
         return;
     }
 
-    if (
-        event.defaultPrevented ||
-        event.button !== 0 ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey
-    ) {
+    if (!isPlainClick(event)) {
         return;
     }
 
@@ -451,29 +413,36 @@ function handleClick(event) {
 }
 
 /**
- * Closes the mobile menu after clicking outside Navigation.
- * @param {!MouseEvent} event
+ * Dismiss a disclosure when the pointer or keyboard moves outside it.
+ * @param {!Event} event
  */
-function handleDocumentClick(event) {
-    if (!navigationState?.isMenuOpen || !(event.target instanceof Node)) {
-        return;
-    }
-
+function handleOutside(event) {
     const root = SEECHEN_REGION_MANAGER.getRoot(REGION_NAME);
-
-    if (!root.contains(event.target)) {
-        closeMenu();
-    }
+    if (!root.querySelector('.seechen-navigation__language').contains(event.target)) closeLanguages();
+    if (!root.contains(event.target)) closeMenu();
 }
 
 /**
- * Supports Escape dismissal for the mobile menu.
+ * Keep native disclosure, Tab and button activation semantics.
  * @param {!KeyboardEvent} event
  */
 function handleKeydown(event) {
     if (event.key === 'Escape') {
+        closeLanguages(true);
         closeMenu(true);
+        return;
     }
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    const picker = event.target.closest('.seechen-navigation__language');
+    if (!picker) return;
+    event.preventDefault();
+    closeMenu();
+    openLanguages(picker);
+    const buttons = [...picker.querySelectorAll('button')];
+    const index = buttons.indexOf(event.target);
+    const step = event.key === 'ArrowDown' ? 1 : -1;
+    const start = step > 0 ? 0 : buttons.length - 1;
+    buttons[index < 0 ? start : (index + step + buttons.length) % buttons.length].focus();
 }
 
 /**
@@ -491,21 +460,12 @@ function handleViewportChange(viewport) {
  */
 function registerEvents() {
     const root = SEECHEN_REGION_MANAGER.getRoot(REGION_NAME);
-    root.addEventListener('click', handleClick);
-    document.addEventListener('click', handleDocumentClick);
-    document.addEventListener('keydown', handleKeydown);
-    clickCleanup = () => {
-        root.removeEventListener('click', handleClick);
-        clickCleanup = null;
-    };
-    documentClickCleanup = () => {
-        document.removeEventListener('click', handleDocumentClick);
-        documentClickCleanup = null;
-    };
-    keydownCleanup = () => {
-        document.removeEventListener('keydown', handleKeydown);
-        keydownCleanup = null;
-    };
+    events = new AbortController();
+    const {signal} = events;
+    root.addEventListener('click', handleClick, {signal});
+    document.addEventListener('click', handleOutside, {signal});
+    document.addEventListener('focusin', handleOutside, {signal});
+    document.addEventListener('keydown', handleKeydown, {signal});
     responsiveCleanup = SEECHEN_RESPONSIVE.subscribe(handleViewportChange);
 }
 
@@ -513,9 +473,8 @@ function registerEvents() {
  * Removes all Navigation event subscriptions.
  */
 function cleanupEvents() {
-    clickCleanup?.();
-    documentClickCleanup?.();
-    keydownCleanup?.();
+    events?.abort();
+    events = null;
     responsiveCleanup?.();
     responsiveCleanup = null;
     scrollCleanup?.();
@@ -529,10 +488,7 @@ export const SEECHEN_NAVIGATION = {
      * @return {!Promise<void>}
      */
     async render(initialRoute) {
-        await Promise.all([
-            SEECHEN_COMPONENTS.register(COMPONENT_NAME),
-            SEECHEN_I18N.loadNamespace('SHELL'),
-        ]);
+        await SEECHEN_COMPONENTS.register(COMPONENT_NAME);
 
         const [manifest, menuRoutes] = await Promise.all([
             SEECHEN_SITE_MANIFEST.get(),
@@ -565,6 +521,7 @@ export const SEECHEN_NAVIGATION = {
             return;
         }
 
+        closeLanguages();
         navigationState.routeResult = routeResult;
         navigationState.activeMenu = routeResult.activeMenu;
         navigationState.isMenuOpen = false;

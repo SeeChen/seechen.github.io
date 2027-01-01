@@ -27,17 +27,26 @@
 }
 
 @font-face {
-    font-display: swap                                                           ;
-    font-family : 'SeeChen Pixel'                                                ;
-    font-style  : normal                                                         ;
-    font-weight : 400                                                            ;
-    src         : url('/assets/fonts/GNUUnifont-CJK.woff2') format('woff2')      ;
+    font-display: swap                                                     ;
+    font-family : 'SeeChen Pixel'                                          ;
+    font-style  : normal                                                   ;
+    font-weight : 400                                                      ;
+    src         : url('/assets/fonts/GNUUnifont-CJK.woff2') format('woff2');
 }
 
 @font-face {
-    font-display: swap                                                                     ;
-    font-family : 'SeeChen Amber'                                                          ;
-    font-style  : normal                                                                   ;
-    font-weight : 400                                                                      ;
-    src         : url('/assets/fonts/QuanHengDuLiang-Amber.woff2') format('woff2')         ;
+    font-display: swap                                                            ;
+    font-family : 'SeeChen Amber'                                                 ;
+    font-style  : normal                                                          ;
+    font-weight : 400                                                             ;
+    src         : url('/assets/fonts/QuanHengDuLiang-Amber.woff2') format('woff2');
+}
+
+/* Keep the Latin specimen local to the credit without changing other Amber headings. */
+@font-face {
+    font-display: swap                                                           ;
+    font-family : 'SeeChen Amber Name'                                           ;
+    font-style  : normal                                                         ;
+    font-weight : 400                                                            ;
+    src         : url('/assets/fonts/QuanHengDuLiang-Name.woff2') format('woff2');
 }

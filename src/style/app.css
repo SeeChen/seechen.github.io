@@ -60,3 +60,83 @@
     width        : min(100%, var(--seechen-layout-content-width));
     margin-inline: auto                                          ;
 }
+
+.seechen-load-error {
+    display      : grid                                              ;
+    justify-items: center                                            ;
+    align-content: center                                            ;
+    min-height   : calc(100dvh - var(--seechen-layout-header-height));
+    padding      : var(--seechen-layout-page-padding)                ;
+    gap          : var(--seechen-space-lg)                           ;
+    text-align   : center                                            ;
+}
+
+.seechen-load-error h1 {
+    font: 500 var(--seechen-font-size-2xl) var(--seechen-font-brand);
+}
+
+.seechen-load-error button {
+    padding      : var(--seechen-space-sm) var(--seechen-space-lg);
+    border       : 0                                              ;
+    border-radius: var(--seechen-radius-round)                    ;
+    background   : var(--seechen-color-primary)                   ;
+    color        : var(--seechen-color-surface)                   ;
+    font         : inherit                                        ;
+    cursor       : pointer                                        ;
+}
+
+/* The persistent navigation stays live above both page snapshots. */
+@media (prefers-reduced-motion: no-preference) {
+    #componentNavigation {
+        view-transition-name: seechen-navigation;
+    }
+
+    ::view-transition {
+        pointer-events: none;
+    }
+
+    ::view-transition-group(*) {
+        animation-duration       : var(--seechen-motion-panel)        ;
+        animation-timing-function: var(--seechen-motion-ease-standard);
+    }
+
+    ::view-transition-group(seechen-navigation) {
+        z-index  : var(--seechen-z-navigation);
+        animation: none                       ;
+    }
+
+    ::view-transition-old(seechen-navigation) {
+        display: none;
+    }
+
+    ::view-transition-new(seechen-navigation) {
+        animation: none;
+    }
+
+    ::view-transition-group(seechen-title),
+    ::view-transition-group(seechen-cover) {
+        animation-timing-function: var(--seechen-motion-ease-emphasized);
+    }
+
+    #componentBody > [data-seechen-page]:where([data-page-enter]) {
+        animation: seechen-page-enter var(--seechen-motion-normal) var(--seechen-motion-ease-standard);
+    }
+
+    #componentBody > [data-page-enter="return"] {
+        animation-duration: var(--seechen-motion-fast);
+    }
+}
+
+/* Keep fixed descendants in viewport coordinates throughout the fallback. */
+@keyframes seechen-page-enter {
+    from {
+        opacity: .55;
+    }
+}
+
+@keyframes seechen-enter {
+    from {
+        opacity  : 0                 ;
+        transform: translateY(.55rem);
+    }
+}

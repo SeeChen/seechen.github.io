@@ -14,406 +14,46 @@
  * @fileoverview Dependency-free orthographic Travel map renderer.
  */
 
-import { resolveTravelMapFeature } from '../repositories/travel-repository.js';
+import { TRAVEL_CONFIG } from '../config/travel-config.js';
 import { logger } from '../util/logger.js';
+import {
+    calculateGeometryMetrics, clamp, createGraticules, easeInOutCubic, getLongitudeDelta, isPointInFeature,
+    prepareFeature, preparePoint, toDegrees, toRadians, wrapLongitude,
+} from './travel-map/geometry.js';
+import { TravelSky } from './travel-map/sky.js';
+import { createInteractiveTargets, getCurrentFeatureId } from './travel-map/targets.js';
 
-const AUTO_ROTATE_DELAY_MS            = 3000;
-const AUTO_ROTATE_SPEED               = 2.4;
-const AREA_MAX_SCALE_RATIO            = 40;
-const BASE_LAYER_FADE_DURATION_MS     = 500;
-const BASE_RADIUS_RATIO               = 0.39;
-const CAMERA_TRANSITION_DURATION_MS   = 720;
-const DEFAULT_WORLD_LATITUDE          = 24;
-const DEFAULT_WORLD_LONGITUDE         = 105;
-const DETAIL_LAYER_REVEAL_DURATION_MS = 250;
-const DRAG_LATITUDE_FACTOR            = 0.16;
-const DRAG_LONGITUDE_FACTOR           = 0.2;
-const FRICTION                        = 0.94;
-const GLOBE_MAX_SCALE                 = 5;
-const GLOBE_MIN_SCALE                 = 0.9;
-const GLOBE_ZOOM_STEP                 = 0.3;
-const MAP_TRANSITION_DURATION_MS      = 240;
-const MAX_AREA_SCALE                  = 1200;
-const MAX_DEVICE_PIXEL_RATIO          = 2;
-const MAX_LATITUDE                    = 82;
-const METEOR_MAX_DELAY_MS             = 12000;
-const METEOR_MIN_DELAY_MS             = 6000;
-const METEOR_DURATION_MS              = 900;
-const MIN_AREA_SCALE                  = 1.2;
-const MIN_POINTER_TRAVEL              = 5;
-const PLANAR_FIT_HEIGHT_RATIO         = 0.82;
-const PLANAR_FIT_WIDTH_RATIO          = 0.86;
-const PROJECTION_MORPH_DURATION_MS     = 900;
-const SCALE_EASING                    = 0.18;
-const SMALL_FEATURE_DEGREES           = 2;
-const SMALL_FEATURE_HIT_RADIUS        = 14;
-const STAR_COUNT                      = 280;
-const TARGET_FRAME_DURATION_MS        = 1000 / 30;
-const TWO_PI                          = Math.PI * 2;
-
-/**
- * Clamps a number to an inclusive range.
- * @param {number} value
- * @param {number} minimum
- * @param {number} maximum
- * @return {number}
- */
-function clamp(value, minimum, maximum) {
-    return Math.min(maximum, Math.max(minimum, value));
-}
-
-/**
- * Converts degrees to radians.
- * @param {number} degrees
- * @return {number}
- */
-function toRadians(degrees) {
-    return degrees * Math.PI / 180;
-}
-
-/**
- * Converts radians to degrees.
- * @param {number} radians
- * @return {number}
- */
-function toDegrees(radians) {
-    return radians * 180 / Math.PI;
-}
-
-/**
- * Wraps longitude to [-180, 180).
- * @param {number} longitude
- * @return {number}
- */
-function wrapLongitude(longitude) {
-    return ((longitude + 540) % 360) - 180;
-}
-
-/**
- * Gets the shortest signed angular delta.
- * @param {number} start
- * @param {number} end
- * @return {number}
- */
-function getLongitudeDelta(start, end) {
-    return wrapLongitude(end - start);
-}
-
-/**
- * Applies the emphasized map-camera easing curve.
- * @param {number} progress
- * @return {number}
- */
-function easeInOutCubic(progress) {
-    return progress < 0.5 ?
-        4 * progress ** 3 :
-        1 - ((-2 * progress + 2) ** 3) / 2;
-}
-
-/**
- * Creates a deterministic pseudo-random number generator.
- * @param {number} seed
- * @return {function(): number}
- */
-function createSeededRandom(seed) {
-    let value = seed >>> 0;
-
-    return () => {
-        value = (value * 1664525 + 1013904223) >>> 0;
-        return value / 4294967296;
-    };
-}
-
-/**
- * Creates one prepared spherical point.
- * @param {!Array<number>} position
- * @return {!Object}
- */
-function preparePoint(position) {
-    const longitude = position[0];
-    const latitude = position[1];
-    const longitudeRadians = toRadians(longitude);
-    const latitudeRadians = toRadians(latitude);
-    const cosineLatitude = Math.cos(latitudeRadians);
-
-    return {
-        longitude,
-        latitude,
-        cosineLatitude,
-        sineLatitude: Math.sin(latitudeRadians),
-        cosineLongitude: Math.cos(longitudeRadians),
-        sineLongitude: Math.sin(longitudeRadians),
-    };
-}
-
-/**
- * Calculates a spherical centroid and approximate span.
- * @param {!Array<!Array<!Array<!Array<number>>>>} polygons
- * @return {!Object}
- */
-function calculateGeometryMetrics(polygons) {
-    let vectorX = 0;
-    let vectorY = 0;
-    let vectorZ = 0;
-    let pointCount = 0;
-    let minimumLongitude = Infinity;
-    let maximumLongitude = -Infinity;
-    let minimumLatitude = Infinity;
-    let maximumLatitude = -Infinity;
-
-    polygons.forEach((polygon) => {
-        polygon.forEach((ring) => {
-            ring.forEach((position) => {
-                const longitudeRadians = toRadians(position[0]);
-                const latitudeRadians = toRadians(position[1]);
-                const cosineLatitude = Math.cos(latitudeRadians);
-
-                vectorX += cosineLatitude * Math.cos(longitudeRadians);
-                vectorY += cosineLatitude * Math.sin(longitudeRadians);
-                vectorZ += Math.sin(latitudeRadians);
-                pointCount += 1;
-                minimumLongitude = Math.min(minimumLongitude, position[0]);
-                maximumLongitude = Math.max(maximumLongitude, position[0]);
-                minimumLatitude = Math.min(minimumLatitude, position[1]);
-                maximumLatitude = Math.max(maximumLatitude, position[1]);
-            });
-        });
-    });
-
-    const horizontalMagnitude = Math.hypot(vectorX, vectorY);
-    return {
-        longitude: wrapLongitude(toDegrees(Math.atan2(vectorY, vectorX))),
-        latitude: toDegrees(Math.atan2(vectorZ, horizontalMagnitude)),
-        longitudeSpan: maximumLongitude - minimumLongitude,
-        latitudeSpan: maximumLatitude - minimumLatitude,
-        pointCount,
-    };
-}
-
-/**
- * Prepares one feature for repeated projection.
- * @param {!Object} feature
- * @return {!Object}
- */
-function prepareFeature(feature) {
-    const metrics = calculateGeometryMetrics(feature.polygons);
-
-    return {
-        ...feature,
-        metrics,
-        polygons: feature.polygons.map((polygon) => {
-            return polygon.map((ring) => {
-                return ring.map(preparePoint);
-            });
-        }),
-    };
-}
-
-/**
- * Checks whether one geographic point is inside a ring.
- * @param {number} longitude
- * @param {number} latitude
- * @param {!Array<!Object>} ring
- * @return {boolean}
- */
-function isPointInRing(longitude, latitude, ring) {
-    let isInside = false;
-
-    for (
-        let currentIndex = 0, previousIndex = ring.length - 1;
-        currentIndex < ring.length;
-        previousIndex = currentIndex++
-    ) {
-        const current = ring[currentIndex];
-        const previous = ring[previousIndex];
-        const currentLongitude = longitude +
-            getLongitudeDelta(longitude, current.longitude);
-        const previousLongitude = longitude +
-            getLongitudeDelta(longitude, previous.longitude);
-        const crossesLatitude =
-            (current.latitude > latitude) !==
-            (previous.latitude > latitude);
-
-        if (!crossesLatitude) {
-            continue;
-        }
-
-        const crossingLongitude =
-            (
-                (previousLongitude - currentLongitude) *
-                (latitude - current.latitude)
-            ) /
-            (previous.latitude - current.latitude) +
-            currentLongitude;
-
-        if (longitude < crossingLongitude) {
-            isInside = !isInside;
-        }
-    }
-
-    return isInside;
-}
-
-/**
- * Checks whether one geographic point is inside a feature.
- * @param {number} longitude
- * @param {number} latitude
- * @param {!Object} feature
- * @return {boolean}
- */
-function isPointInFeature(longitude, latitude, feature) {
-    return feature.polygons.some((polygon) => {
-        if (!isPointInRing(longitude, latitude, polygon[0])) {
-            return false;
-        }
-
-        return !polygon.slice(1).some((hole) => {
-            return isPointInRing(longitude, latitude, hole);
-        });
-    });
-}
-
-/**
- * Resolves the canonical route for one configured map target.
- * @param {!Object} geography
- * @param {!Object} target
- * @return {string}
- */
-function createTargetRoute(geography, target) {
-    const area = geography.areasById.get(target.areaId);
-
-    if (!area) {
-        return '';
-    }
-
-    if (!target.subdivisionId) {
-        return `/travel/${area.ID}`;
-    }
-
-    const subdivision = area.SUBDIVISIONS.find((item) => {
-        return item.ID === target.subdivisionId;
-    });
-
-    return subdivision ?
-        `/travel/${area.ID}/${subdivision.SLUG}` :
-        '';
-}
-
-/**
- * Gets the translation namespace for one map target.
- * @param {!Object} mapData
- * @param {!Object} target
- * @return {string}
- */
-function getTargetNamespace(mapData, target) {
-    return mapData.level === 'AREA' ?
-        'TRAVEL' :
-        `TRAVEL_${target.areaId}`;
-}
-
-/**
- * Builds the strict set of lit map targets.
- * @param {!Object} mapData
- * @param {!Object} geography
- * @param {!Object} location
- * @param {!Object} worldCatalog
- * @param {?Object} areaCatalog
- * @return {!Map<string, !Object>}
- */
-function createInteractiveTargets(
-    mapData,
-    geography,
-    location,
-    worldCatalog,
-    areaCatalog,
-) {
-    const targets = new Map();
-
-    if (mapData.level === 'AREA') {
-        mapData.features.forEach((feature) => {
-            const target = resolveTravelMapFeature(geography, feature.id);
-
-            if (!target) {
-                return;
-            }
-
-            const isAvailable = target.subdivisionId ?
-                worldCatalog.availableSubdivisionIds.has(
-                    target.subdivisionId,
-                ) :
-                (worldCatalog.areasById.get(target.areaId)?.PHOTO_COUNT || 0) >
-                    0;
-
-            if (!isAvailable) {
-                return;
-            }
-
-            const route = createTargetRoute(geography, target);
-            const titleKey = geography.areasById.get(target.areaId)?.NAME_KEY ||
-                '';
-
-            if (route && titleKey) {
-                targets.set(feature.id, {
-                    ...target,
-                    route,
-                    titleKey,
-                    namespace: getTargetNamespace(mapData, target),
-                });
-            }
-        });
-        return targets;
-    }
-
-    if (!location.area) {
-        return targets;
-    }
-
-    const subdivisionsById = new Map(
-        location.area.SUBDIVISIONS
-            .filter((subdivision) => {
-                const entry = areaCatalog?.subdivisionsById.get(
-                    subdivision.ID,
-                );
-
-                return (entry?.PHOTO_COUNT || 0) > 0;
-            })
-            .map((subdivision) => {
-                return [subdivision.ID, subdivision];
-            }),
-    );
-
-    mapData.features.forEach((feature) => {
-        const subdivision = subdivisionsById.get(feature.id);
-
-        if (!subdivision) {
-            return;
-        }
-
-        targets.set(feature.id, {
-            areaId: location.area.ID,
-            subdivisionId: subdivision.ID,
-            route: `/travel/${location.area.ID}/${subdivision.SLUG}`,
-            titleKey: subdivision.NAME_KEY,
-            namespace: `TRAVEL_${location.area.ID}`,
-        });
-    });
-
-    return targets;
-}
-
-/**
- * Gets the currently committed map feature ID.
- * @param {!Object} mapData
- * @param {!Object} location
- * @return {string}
- */
-function getCurrentFeatureId(mapData, location) {
-    if (mapData.level === 'AREA') {
-        return location.area?.ID || '';
-    }
-
-    return location.subdivision?.ID || '';
-}
+const {
+    AUTO_ROTATE_DELAY_MS,
+    AUTO_ROTATE_SPEED,
+    AREA_MAX_SCALE_RATIO,
+    BASE_LAYER_FADE_DURATION_MS,
+    BASE_RADIUS_RATIO,
+    CAMERA_TRANSITION_DURATION_MS,
+    DEFAULT_WORLD_LATITUDE,
+    DEFAULT_WORLD_LONGITUDE,
+    DETAIL_LAYER_REVEAL_DURATION_MS,
+    DRAG_LATITUDE_FACTOR,
+    DRAG_LONGITUDE_FACTOR,
+    FRICTION,
+    GLOBE_MAX_SCALE,
+    GLOBE_MIN_SCALE,
+    GLOBE_ZOOM_STEP,
+    MAP_TRANSITION_DURATION_MS,
+    MAX_AREA_SCALE,
+    MAX_DEVICE_PIXEL_RATIO,
+    MAX_LATITUDE,
+    MIN_AREA_SCALE,
+    MIN_POINTER_TRAVEL,
+    PLANAR_FIT_HEIGHT_RATIO,
+    PLANAR_FIT_WIDTH_RATIO,
+    PROJECTION_MORPH_DURATION_MS,
+    SCALE_EASING,
+    SMALL_FEATURE_DEGREES,
+    SMALL_FEATURE_HIT_RADIUS,
+    TARGET_FRAME_DURATION_MS,
+} = TRAVEL_CONFIG.MAP;
+const TWO_PI = Math.PI * 2;
 
 class SeeChenTravelMap {
     /**
@@ -442,13 +82,7 @@ class SeeChenTravelMap {
         this.featuresById = new Map();
         this.interactiveTargets = new Map();
         this.currentFeatureId = '';
-        this.random = createSeededRandom(0x5eece);
-        this.stars = this.createStars();
-        this.meteor = null;
-        this.nextMeteorAt = performance.now() +
-            METEOR_MIN_DELAY_MS +
-            this.random() *
-            (METEOR_MAX_DELAY_MS - METEOR_MIN_DELAY_MS);
+        this.sky = new TravelSky();
         this.markerPositions = new Map();
         this.hoveredFeatureId = '';
         this.width = 1;
@@ -477,6 +111,7 @@ class SeeChenTravelMap {
         this.pinch = null;
         this.layerTransition = null;
         this.sceneTransition = null;
+        this.routeRevision = 0;
         this.isDestroyed = false;
         this.isDocumentVisible = !document.hidden;
         this.reducedMotion = window.matchMedia(
@@ -487,7 +122,7 @@ class SeeChenTravelMap {
         });
         this.cleanups = [];
         this.colors = this.readColors();
-        this.graticules = this.createGraticules();
+        this.graticules = createGraticules();
         this.applyMapState(options);
         this.configureDefaultView();
         this.longitude = this.defaultLongitude;
@@ -605,86 +240,22 @@ class SeeChenTravelMap {
      */
     readColors() {
         const styles = window.getComputedStyle(this.root);
-        const read = (name, fallback) => {
-            return styles.getPropertyValue(name).trim() || fallback;
-        };
+        const read = name => styles.getPropertyValue(`--seechen-travel-map-${name}`).trim();
 
         return {
-            space: read('--seechen-travel-map-space', '#040807'),
-            ocean: read('--seechen-travel-map-ocean', '#0a1817'),
-            oceanLight: read('--seechen-travel-map-ocean-light', '#173633'),
-            atmosphere: read(
-                '--seechen-travel-map-atmosphere',
-                'rgba(87, 165, 143, 0.3)',
-            ),
-            land: read(
-                '--seechen-travel-map-land',
-                'rgba(207, 216, 220, 0.12)',
-            ),
-            border: read(
-                '--seechen-travel-map-border',
-                'rgba(217, 238, 228, 0.3)',
-            ),
-            visited: read('--seechen-travel-map-visited', '#39745a'),
-            visitedBorder: read(
-                '--seechen-travel-map-visited-border',
-                '#9fc8b5',
-            ),
-            hover: read('--seechen-travel-map-hover', '#8aa542'),
-            current: read('--seechen-travel-map-current', '#d3ad55'),
-            grid: read(
-                '--seechen-travel-map-grid',
-                'rgba(217, 238, 228, 0.08)',
-            ),
-            star: read('--seechen-travel-map-star', '#f5f7f8'),
+            space: read('space'),
+            ocean: read('ocean'),
+            oceanLight: read('ocean-light'),
+            atmosphere: read('atmosphere'),
+            land: read('land'),
+            border: read('border'),
+            visited: read('visited'),
+            visitedBorder: read('visited-border'),
+            hover: read('hover'),
+            current: read('current'),
+            grid: read('grid'),
+            star: read('star'),
         };
-    }
-
-    /**
-     * Creates deterministic star coordinates.
-     * @return {!Array<!Object>}
-     */
-    createStars() {
-        return Array.from({length: STAR_COUNT}, () => {
-            return {
-                x: this.random(),
-                y: this.random(),
-                size: 0.35 + this.random() * 1.35,
-                alpha: 0.25 + this.random() * 0.7,
-                phase: this.random() * TWO_PI,
-                speed: 0.0004 + this.random() * 0.001,
-            };
-        });
-    }
-
-    /**
-     * Creates latitude and longitude guide lines.
-     * @return {!Array<!Array<!Object>>}
-     */
-    createGraticules() {
-        const lines = [];
-
-        for (let latitude = -60; latitude <= 60; latitude += 30) {
-            const line = [];
-
-            for (let longitude = -180; longitude <= 180; longitude += 3) {
-                line.push(preparePoint([longitude, latitude]));
-            }
-
-            lines.push(line);
-        }
-
-        for (let longitude = -150; longitude <= 180; longitude += 30) {
-            const line = [];
-
-            for (let latitude = -90; latitude <= 90; latitude += 3) {
-                line.push(preparePoint([longitude, latitude]));
-            }
-
-            lines.push(line);
-        }
-
-        return lines;
     }
 
     /**
@@ -1294,101 +865,6 @@ class SeeChenTravelMap {
     }
 
     /**
-     * Draws the star field and current meteor.
-     * @param {number} timestamp
-     */
-    drawSpace(timestamp) {
-        const context = this.context;
-
-        context.fillStyle = this.colors.space;
-        context.fillRect(0, 0, this.width, this.height);
-        context.fillStyle = this.colors.star;
-
-        this.stars.forEach((star) => {
-            const twinkle = this.reducedMotion ?
-                1 :
-                0.7 + Math.sin(timestamp * star.speed + star.phase) * 0.3;
-
-            context.globalAlpha = star.alpha * twinkle;
-            context.beginPath();
-            context.arc(
-                star.x * this.width,
-                star.y * this.height,
-                star.size,
-                0,
-                TWO_PI,
-            );
-            context.fill();
-        });
-        context.globalAlpha = 1;
-
-        if (this.reducedMotion) {
-            return;
-        }
-
-        this.updateMeteor(timestamp);
-
-        if (!this.meteor) {
-            return;
-        }
-
-        const progress = clamp(
-            (timestamp - this.meteor.startedAt) / METEOR_DURATION_MS,
-            0,
-            1,
-        );
-        const x = this.meteor.startX + this.meteor.distance * progress;
-        const y = this.meteor.startY + this.meteor.distance * 0.34 * progress;
-        const gradient = context.createLinearGradient(
-            x,
-            y,
-            x - this.meteor.length,
-            y - this.meteor.length * 0.34,
-        );
-
-        gradient.addColorStop(0, this.colors.star);
-        gradient.addColorStop(1, 'transparent');
-        context.globalAlpha = Math.sin(progress * Math.PI) * 0.8;
-        context.strokeStyle = gradient;
-        context.lineWidth = 1.2;
-        context.beginPath();
-        context.moveTo(x, y);
-        context.lineTo(
-            x - this.meteor.length,
-            y - this.meteor.length * 0.34,
-        );
-        context.stroke();
-        context.globalAlpha = 1;
-    }
-
-    /**
-     * Advances or creates the occasional meteor.
-     * @param {number} timestamp
-     */
-    updateMeteor(timestamp) {
-        if (
-            this.meteor &&
-            timestamp - this.meteor.startedAt >= METEOR_DURATION_MS
-        ) {
-            this.meteor = null;
-            this.nextMeteorAt = timestamp +
-                METEOR_MIN_DELAY_MS +
-                this.random() *
-                (METEOR_MAX_DELAY_MS - METEOR_MIN_DELAY_MS);
-        }
-
-        if (!this.meteor && timestamp >= this.nextMeteorAt) {
-            this.meteor = {
-                startedAt: timestamp,
-                startX: this.width * (0.05 + this.random() * 0.55),
-                startY: this.height * (0.05 + this.random() * 0.25),
-                distance: this.width * (0.18 + this.random() * 0.14),
-                length: this.width * 0.08,
-            };
-        }
-    }
-
-    /**
      * Draws the ocean sphere and atmospheric edge.
      */
     drawGlobeBase() {
@@ -1604,7 +1080,7 @@ class SeeChenTravelMap {
             return;
         }
 
-        this.drawSpace(timestamp);
+        this.sky.draw(timestamp, this.context, this.width, this.height, this.colors, this.reducedMotion);
 
         if (this.layerTransition) {
             return;
@@ -2908,6 +2384,8 @@ class SeeChenTravelMap {
      * Clears pointer-owned motion before a route-level transition.
      */
     clearRouteMotion() {
+        this.routeRevision++;
+        this.pendingWorldFeatureId = '';
         this.cameraTransition?.resolve();
         this.cameraTransition = null;
         this.cancelLayerTransition();
@@ -2924,9 +2402,10 @@ class SeeChenTravelMap {
     /**
      * Reveals detailed country geometry on the globe, then unfolds it.
      * @param {!Object} options
+     * @param {number} revision
      * @return {!Promise<void>}
      */
-    async transitionWorldToPlanar(options) {
+    async transitionWorldToPlanar(options, revision) {
         const worldState = this.captureMapState();
         const planarState = this.prepareMapState(options);
 
@@ -2938,6 +2417,7 @@ class SeeChenTravelMap {
             planarState,
             'forward',
         );
+        if (revision !== this.routeRevision) return;
         this.pendingWorldFeatureId = '';
         this.markInteraction();
         logger.info(
@@ -2948,13 +2428,15 @@ class SeeChenTravelMap {
     /**
      * Folds detailed country geometry back onto the saved globe camera.
      * @param {!Object} options
+     * @param {number} revision
      * @return {!Promise<void>}
      */
-    async transitionPlanarToWorld(options) {
+    async transitionPlanarToWorld(options, revision) {
         const committedView = this.getCommittedView();
 
         if (committedView) {
             await this.startCameraTransition(committedView);
+            if (revision !== this.routeRevision) return;
         }
 
         const planarState = this.captureMapState();
@@ -2978,6 +2460,7 @@ class SeeChenTravelMap {
             worldState,
             'reverse',
         );
+        if (revision !== this.routeRevision) return;
         this.pendingWorldFeatureId = '';
         this.worldReturnView = null;
         this.markInteraction();
@@ -2994,6 +2477,8 @@ class SeeChenTravelMap {
             return;
         }
 
+        this.clearRouteMotion();
+        const revision = this.routeRevision;
         const isSamePlanarArea =
             this.mapData.level === 'SUBDIVISION' &&
             options.mapData.level === 'SUBDIVISION' &&
@@ -3006,13 +2491,11 @@ class SeeChenTravelMap {
 
         const previousLevel = this.mapData.level;
 
-        this.clearRouteMotion();
-
         if (
             previousLevel === 'AREA' &&
             options.mapData.level === 'SUBDIVISION'
         ) {
-            await this.transitionWorldToPlanar(options);
+            await this.transitionWorldToPlanar(options, revision);
             return;
         }
 
@@ -3020,7 +2503,7 @@ class SeeChenTravelMap {
             previousLevel === 'SUBDIVISION' &&
             options.mapData.level === 'AREA'
         ) {
-            await this.transitionPlanarToWorld(options);
+            await this.transitionPlanarToWorld(options, revision);
             return;
         }
 
@@ -3053,14 +2536,7 @@ class SeeChenTravelMap {
             this.animationFrameId = null;
         }
 
-        this.cameraTransition?.resolve();
-        this.cameraTransition = null;
-        this.cancelLayerTransition();
-        this.sceneTransition?.resolve();
-        this.sceneTransition = null;
-        this.pointer = null;
-        this.pointers.clear();
-        this.pinch = null;
+        this.clearRouteMotion();
         this.markerPositions.clear();
         this.onPreview('TRAVEL', '');
         logger.info('Travel map destroyed.');
@@ -3093,8 +2569,15 @@ export function mountSeeChenTravelMap(options) {
         navigate(route) {
             return map.navigateToRoute(route);
         },
-        update(nextOptions) {
-            return map.update(nextOptions);
+        async update(nextOptions, signal) {
+            if (signal?.aborted) return;
+            const cancel = () => map.clearRouteMotion();
+            signal?.addEventListener('abort', cancel, { once: true });
+            try {
+                await map.update(nextOptions);
+            } finally {
+                signal?.removeEventListener('abort', cancel);
+            }
         },
         destroy() {
             cleanup();

@@ -59,3 +59,7 @@ ideographs from the Unicode Basic Multilingual Plane.
 `QuanHengDuLiang-Amber.woff2` contains only the Chinese characters used by
 the Version A - Amber presentation. Regenerate the subset when its displayed
 copy introduces new characters.
+
+`QuanHengDuLiang-Name.woff2` contains the letters in the About credit, subset
+from the same v0.2 OTF. The separate `SeeChen Amber Name` face preserves the
+Latin font choices on the rest of the site.

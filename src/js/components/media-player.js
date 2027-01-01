@@ -139,6 +139,9 @@ function getRequiredElement(root, selector) {
  * @return {!Object}
  */
 function normalizeAutoPlayConfig(autoPlayConfig) {
+    if (autoPlayConfig?.ENABLED === false) {
+        return Object.freeze({enabled: false, muted: autoPlayConfig.MUTED === true});
+    }
     if (
         !isPlainObject(autoPlayConfig) ||
         typeof autoPlayConfig.ENABLED !== 'boolean' ||
@@ -193,6 +196,7 @@ function normalizeControlsConfig(controlsConfig) {
  * @return {!Object}
  */
 function normalizePreviewConfig(previewConfig) {
+    if (previewConfig?.ENABLED === false) return Object.freeze({enabled: false});
     if (
         !isPlainObject(previewConfig) ||
         typeof previewConfig.ENABLED !== 'boolean' ||
@@ -220,7 +224,7 @@ function normalizePreviewConfig(previewConfig) {
  * @param {*} config
  * @return {!Object}
  */
-function normalizePlayerConfig(config) {
+export function normalizePlayerConfig(config) {
     if (
         !isPlainObject(config) ||
         !isNonEmptyString(config.WATERMARK) ||
@@ -1098,7 +1102,7 @@ function attachPlayer(root, config, options = {}) {
     function handlePictureInPictureChange() {
         refreshControlState();
 
-        if (!state.isPictureInPicture && !state.isVisible) {
+        if (autoPlay.enabled && !state.isPictureInPicture && !state.isVisible) {
             video.pause();
         }
     }
@@ -1107,7 +1111,7 @@ function attachPlayer(root, config, options = {}) {
     function handleVisibility(entries) {
         const entry = entries[0];
 
-        if (!entry || !autoPlay.enabled) {
+        if (!entry) {
             return;
         }
 
@@ -1311,10 +1315,12 @@ function attachPlayer(root, config, options = {}) {
             statusElement,
         },
     );
-    visibilityObserver = new IntersectionObserver(handleVisibility, {
-        threshold: [autoPlay.pauseRatio, autoPlay.startRatio],
-    });
-    visibilityObserver.observe(root);
+    if (autoPlay.enabled) {
+        visibilityObserver = new IntersectionObserver(handleVisibility, {
+            threshold: [autoPlay.pauseRatio, autoPlay.startRatio],
+        });
+        visibilityObserver.observe(root);
+    }
     refreshControlState();
     refreshTimeline();
     applyTransportState(PLAYBACK_STATE.IDLE);
