@@ -1,8 +1,18 @@
+<!--
+seechen.github.io
+https://github.com/SeeChen/seechen.github.io
+
+Copyright (C) 2024-2026 LEE SEE CHEN.
+
+SPDX-License-Identifier: LicenseRef-MITNC-1.1
+Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+-->
+
 # Font Assets
 
 This directory contains the self-hosted web fonts used by SeeChen Website.
 The font binaries retain their upstream licenses and are not relicensed under
-the website's GPL-3.0-only license.
+the website's MIT + No Capture License (MITNC-1.1).
 
 ## Font Roles
 

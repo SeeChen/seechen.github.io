@@ -4,11 +4,10 @@
  *
  * Copyright (C) 2024-2026 LEE SEE CHEN.
  *
- * This file is licensed under the GNU General Public License v3.0 (GPLv3).
- * You can redistribute it and/or modify it under the terms of the GPLv3.
- * For more details, see <https://www.gnu.org/licenses/>.
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
  *
- * SPDX-License-Identifier: GPL-3.0-only
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
  */
 
 /** @fileoverview Route-aware Travel photo detail presentation. */

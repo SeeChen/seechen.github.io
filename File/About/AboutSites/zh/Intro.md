@@ -2,7 +2,7 @@
 
 ---
 
-> 您可以在我的 [GitHub 仓库](https://github.com/SeeChen/seechen.github.io/) 上访问我的开源代码。</br></br>有关此网站的所有代码已推送到此存储库。如果您有任何问题，可以通过我的邮箱地址 [leeseechen@gmail.com](mailto:leeseechen@gmail.com) 与我联系，也可以创建 [Issue](https://github.com/SeeChen/seechen.github.io/issues)。
+> 您可以在我的 [GitHub 仓库](https://github.com/SeeChen/seechen.github.io/) 上访问本站源代码。</br></br>有关此网站的所有代码已推送到此存储库。如果您有任何问题，可以通过我的邮箱地址 [leeseechen@gmail.com](mailto:leeseechen@gmail.com) 与我联系，也可以创建 [Issue](https://github.com/SeeChen/seechen.github.io/issues)。
 
 ## 关于此网站的所有信息
 

@@ -4,25 +4,24 @@
  *
  * Copyright (C) 2024-2026 LEE SEE CHEN.
  *
- * This file is licensed under the GNU General Public License v3.0 (GPLv3).
- * You can redistribute it and/or modify it under the terms of the GPLv3.
- * For more details, see <https://www.gnu.org/licenses/>.
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
  *
- * SPDX-License-Identifier: GPL-3.0-only
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
  */
 
 #PAGE_LOADING {
-    position  : fixed                  ;
-    inset     : 0                      ;
+    position  : fixed                   ;
+    inset     : 0                       ;
     z-index   : var(--seechen-z-loading);
-    width     : 100%                   ;
-    min-height: 100dvh                 ;
-    overflow  : hidden                 ;
+    width     : 100%                    ;
+    min-height: 100dvh                  ;
+    overflow  : hidden                  ;
     background: radial-gradient(
         circle at center,
         var(--seechen-loading-bg-start) 0%,
         var(--seechen-loading-bg-end) 100%
-    );
+    )                                   ;
 }
 
 #PAGE_LOADING::before {
@@ -34,13 +33,13 @@
         circle at center,
         var(--seechen-loading-bg-pulse-start) 0%,
         var(--seechen-loading-bg-pulse-end) 100%
-    );
+    )                   ;
     opacity   : 0       ;
     animation : seechen-loading-gradient-pulse
         var(--seechen-motion-slow)
         ease-in-out
         infinite
-        alternate;
+        alternate       ;
 }
 
 @keyframes seechen-loading-gradient-pulse {
@@ -78,15 +77,15 @@
 }
 
 #loading_bar {
-    position  : fixed                                ;
+    position  : fixed                                 ;
     top       : var(--seechen-loading-status-offset-y);
-    left      : 0                                    ;
-    right     : 0                                    ;
-    bottom    : 0                                    ;
+    left      : 0                                     ;
+    right     : 0                                     ;
+    bottom    : 0                                     ;
     height    : var(--seechen-loading-status-height)  ;
-    margin    : auto                                 ;
+    margin    : auto                                  ;
     font-size : var(--seechen-loading-status-size)    ;
-    text-align: center                               ;
+    text-align: center                                ;
 }
 
 .loading-dot {

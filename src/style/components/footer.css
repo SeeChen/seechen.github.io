@@ -4,11 +4,10 @@
  *
  * Copyright (C) 2024-2026 LEE SEE CHEN.
  *
- * This file is licensed under the GNU General Public License v3.0 (GPLv3).
- * You can redistribute it and/or modify it under the terms of the GPLv3.
- * For more details, see <https://www.gnu.org/licenses/>.
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
  *
- * SPDX-License-Identifier: GPL-3.0-only
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
  */
 
 #componentFooter {
@@ -19,26 +18,26 @@
 }
 
 .seechen-footer {
-    min-height      : 100dvh                                        ;
+    min-height      : 100dvh                                                    ;
     padding         : var(--seechen-space-xl) var(--seechen-layout-page-padding);
-    background-color: var(--seechen-color-primary-soft)             ;
-    color           : var(--seechen-color-text)                     ;
+    background-color: var(--seechen-color-primary-soft)                         ;
+    color           : var(--seechen-color-text)                                 ;
 }
 
 .seechen-footer__inner {
-    display       : flex                                             ;
-    flex-direction: column                                           ;
-    gap           : var(--seechen-space-2xl)                         ;
+    display       : flex                                               ;
+    flex-direction: column                                             ;
+    gap           : var(--seechen-space-2xl)                           ;
     width         : min(100%, var(--seechen-layout-wide-content-width));
-    min-height    : calc(100dvh - (2 * var(--seechen-space-xl)))     ;
-    margin-inline : auto                                             ;
+    min-height    : calc(100dvh - (2 * var(--seechen-space-xl)))       ;
+    margin-inline : auto                                               ;
 }
 
 .seechen-footer__masthead {
-    display              : grid                               ;
-    grid-template-columns: minmax(0, 1fr)                     ;
-    gap                  : var(--seechen-space-xl)            ;
-    padding-block        : var(--seechen-space-lg)            ;
+    display              : grid                                  ;
+    grid-template-columns: minmax(0, 1fr)                        ;
+    gap                  : var(--seechen-space-xl)               ;
+    padding-block        : var(--seechen-space-lg)               ;
     border-block         : 1px solid var(--seechen-color-primary);
 }
 
@@ -62,10 +61,10 @@
 .seechen-footer__section-index,
 .seechen-footer__release-meta,
 .seechen-footer__social-title {
-    color      : var(--seechen-color-primary) ;
-    font-size  : var(--seechen-font-size-xs)  ;
-    font-weight: 400                           ;
-    text-transform: uppercase                  ;
+    color         : var(--seechen-color-primary)  ;
+    font-size     : var(--seechen-font-size-xs)   ;
+    font-weight   : 400                           ;
+    text-transform: uppercase                     ;
 }
 
 .seechen-footer__brand {
@@ -88,10 +87,10 @@
 }
 
 .seechen-footer__release {
-    display            : grid                               ;
-    align-content      : end                                ;
-    padding-inline-start: var(--seechen-space-lg)           ;
-    border-inline-start: 0.25rem solid var(--seechen-color-amber);
+    display             : grid                                    ;
+    align-content       : end                                     ;
+    padding-inline-start: var(--seechen-space-lg)                 ;
+    border-inline-start : 0.25rem solid var(--seechen-color-amber);
 }
 
 .seechen-footer__release-name {
@@ -125,7 +124,7 @@
 }
 
 .seechen-footer__section {
-    padding-top     : var(--seechen-space-md)         ;
+    padding-top     : var(--seechen-space-md)              ;
     border-top      : 1px solid var(--seechen-color-border);
 }
 
@@ -183,17 +182,17 @@
 }
 
 .seechen-footer__menu-item {
-    display              : grid                                      ;
-    grid-template-columns: 2rem minmax(0, 1fr)                        ;
-    gap                  : var(--seechen-space-xs)                    ;
-    padding-block        : var(--seechen-space-xs)                    ;
-    border-bottom        : 1px solid var(--seechen-color-border)      ;
+    display              : grid                                                                  ;
+    grid-template-columns: 2rem minmax(0, 1fr)                                                   ;
+    gap                  : var(--seechen-space-xs)                                               ;
+    padding-block        : var(--seechen-space-xs)                                               ;
+    border-bottom        : 1px solid var(--seechen-color-border)                                 ;
     transition           : color var(--seechen-motion-fast), transform var(--seechen-motion-fast);
 }
 
 a.seechen-footer__menu-item:hover,
 a.seechen-footer__menu-item:focus-visible {
-    color    : var(--seechen-color-primary);
+    color    : var(--seechen-color-primary)        ;
     transform: translateX(var(--seechen-space-2xs));
 }
 
@@ -207,31 +206,31 @@ a.seechen-footer__menu-item:focus-visible {
 
 .seechen-footer__menu-number {
     padding-top: 0.2rem                           ;
-    color      : var(--seechen-color-text-muted) ;
-    font-size  : var(--seechen-font-size-xs)     ;
+    color      : var(--seechen-color-text-muted)  ;
+    font-size  : var(--seechen-font-size-xs)      ;
 }
 
 .seechen-footer__menu-label {
-    font-size  : var(--seechen-font-size-md)  ;
-    font-weight: 600                           ;
+    font-size  : var(--seechen-font-size-md)     ;
+    font-weight: 600                             ;
     line-height: var(--seechen-line-height-tight);
 }
 
 .seechen-footer__menu-description {
     display    : none                                  ;
-    margin-top : var(--seechen-space-2xs)             ;
-    color      : var(--seechen-color-text-muted)      ;
-    font-size  : var(--seechen-font-size-xs)          ;
-    line-height: var(--seechen-line-height-normal)    ;
+    margin-top : var(--seechen-space-2xs)              ;
+    color      : var(--seechen-color-text-muted)       ;
+    font-size  : var(--seechen-font-size-xs)           ;
+    line-height: var(--seechen-line-height-normal)     ;
 }
 
 .seechen-footer__inline-link,
 .seechen-footer__license-link {
-    color                  : var(--seechen-color-primary) ;
-    text-decoration        : underline                    ;
-    text-decoration-color  : var(--seechen-color-amber)   ;
-    text-decoration-thickness: 0.1rem                     ;
-    text-underline-offset  : 0.2rem                       ;
+    color                    : var(--seechen-color-primary) ;
+    text-decoration          : underline                    ;
+    text-decoration-color    : var(--seechen-color-amber)   ;
+    text-decoration-thickness: 0.1rem                       ;
+    text-underline-offset    : 0.2rem                       ;
 }
 
 .seechen-footer__inline-link:hover,
@@ -262,9 +261,9 @@ a.seechen-footer__menu-item:focus-visible {
     flex-wrap      : wrap                                      ;
     align-items    : center                                    ;
     justify-content: space-between                             ;
-    gap            : var(--seechen-space-md)                  ;
-    padding-block  : var(--seechen-space-md)                  ;
-    border-block   : 1px solid var(--seechen-color-primary)   ;
+    gap            : var(--seechen-space-md)                   ;
+    padding-block  : var(--seechen-space-md)                   ;
+    border-block   : 1px solid var(--seechen-color-primary)    ;
 }
 
 .seechen-footer__social-list {
@@ -274,20 +273,20 @@ a.seechen-footer__menu-item:focus-visible {
 }
 
 .seechen-footer__social-link {
-    display         : grid                                      ;
-    place-items     : center                                    ;
-    width           : 2.75rem                                   ;
-    height          : 2.75rem                                   ;
-    border          : 0px solid var(--seechen-color-primary)    ;
-    border-radius   : var(--seechen-radius-round)               ;
-    color           : var(--seechen-color-primary)              ;
+    display         : grid                                                                                                               ;
+    place-items     : center                                                                                                             ;
+    width           : 2.75rem                                                                                                            ;
+    height          : 2.75rem                                                                                                            ;
+    border          : 0px solid var(--seechen-color-primary)                                                                             ;
+    border-radius   : var(--seechen-radius-round)                                                                                        ;
+    color           : var(--seechen-color-primary)                                                                                       ;
     transition      : background-color var(--seechen-motion-fast), color var(--seechen-motion-fast), transform var(--seechen-motion-fast);
 }
 
 .seechen-footer__social-link:hover,
 .seechen-footer__social-link:focus-visible {
-    background-color: var(--seechen-color-primary) ;
-    color           : var(--seechen-color-surface) ;
+    background-color: var(--seechen-color-primary)  ;
+    color           : var(--seechen-color-surface)  ;
     transform       : translateY(-0.15rem)          ;
 }
 
@@ -301,7 +300,7 @@ a.seechen-footer__menu-item:focus-visible {
 }
 
 .seechen-footer__social-mark--icon {
-    background-color     : currentColor                       ;
+    background-color     : currentColor                        ;
     mask-image           : var(--seechen-social-icon)          ;
     mask-position        : center                              ;
     mask-repeat          : no-repeat                           ;
@@ -319,17 +318,17 @@ a.seechen-footer__menu-item:focus-visible {
 }
 
 .seechen-footer__signature {
-    display              : grid                                      ;
+    display              : grid                                       ;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)         ;
-    align-items          : center                                    ;
-    gap                  : var(--seechen-space-sm)                   ;
-    margin-bottom        : var(--seechen-space-sm)                   ;
+    align-items          : center                                     ;
+    gap                  : var(--seechen-space-sm)                    ;
+    margin-bottom        : var(--seechen-space-sm)                    ;
 }
 
 .seechen-footer__signature::before,
 .seechen-footer__signature::after {
     height          : 1px                         ;
-    background-color: var(--seechen-color-border);
+    background-color: var(--seechen-color-border) ;
     content         : ''                          ;
 }
 
@@ -400,7 +399,7 @@ a.seechen-footer__menu-item:focus-visible {
     }
 
     to {
-        opacity  : 1;
+        opacity  : 1   ;
         transform: none;
     }
 }
@@ -408,32 +407,32 @@ a.seechen-footer__menu-item:focus-visible {
 @supports (animation-timeline: view()) {
     .seechen-footer {
         animation         : seechen-footer-surface-reveal 1ms linear both;
-        animation-timeline: --seechen-footer                            ;
-        animation-range   : entry 0% entry 100%                         ;
+        animation-timeline: --seechen-footer                             ;
+        animation-range   : entry 0% entry 100%                          ;
     }
 
     .seechen-footer__masthead {
         animation         : seechen-footer-content-reveal 1ms linear both;
-        animation-timeline: --seechen-footer                            ;
-        animation-range   : entry 0% entry 55%                          ;
+        animation-timeline: --seechen-footer                             ;
+        animation-range   : entry 0% entry 55%                           ;
     }
 
     .seechen-footer__content {
         animation         : seechen-footer-content-reveal 1ms linear both;
-        animation-timeline: --seechen-footer                            ;
-        animation-range   : entry 20% entry 82%                         ;
+        animation-timeline: --seechen-footer                             ;
+        animation-range   : entry 20% entry 82%                          ;
     }
 
     .seechen-footer__social {
         animation         : seechen-footer-content-reveal 1ms linear both;
-        animation-timeline: --seechen-footer                            ;
-        animation-range   : entry 45% entry 92%                         ;
+        animation-timeline: --seechen-footer                             ;
+        animation-range   : entry 45% entry 92%                          ;
     }
 
     .seechen-footer__legal {
         animation         : seechen-footer-content-reveal 1ms linear both;
-        animation-timeline: --seechen-footer                            ;
-        animation-range   : entry 60% entry 100%                        ;
+        animation-timeline: --seechen-footer                             ;
+        animation-range   : entry 60% entry 100%                         ;
     }
 }
 

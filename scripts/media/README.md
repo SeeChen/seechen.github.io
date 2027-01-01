@@ -4,7 +4,8 @@ https://github.com/SeeChen/seechen.github.io
 
 Copyright (C) 2024-2026 LEE SEE CHEN.
 
-SPDX-License-Identifier: GPL-3.0-only
+SPDX-License-Identifier: LicenseRef-MITNC-1.1
+Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 -->
 
 # Media Tools
@@ -144,5 +145,5 @@ timestamps remain aligned with playback.
    website player.
 
 Generated images and video retain the copyright and licensing terms of their
-source media. Running these GPL-licensed tools does not relicense the generated
+source media. Running these MITNC-1.1 tools does not relicense the generated
 assets.

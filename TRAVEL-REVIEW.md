@@ -1,3 +1,13 @@
+<!--
+seechen.github.io
+https://github.com/SeeChen/seechen.github.io
+
+Copyright (C) 2024-2026 LEE SEE CHEN.
+
+SPDX-License-Identifier: LicenseRef-MITNC-1.1
+Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+-->
+
 # Travel 页面复核报告
 
 > 审阅范围：Travel 页面相关的 JS、CSS、JSON、i18n、数据与页面生命周期，

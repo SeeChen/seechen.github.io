@@ -4,11 +4,10 @@
  *
  * Copyright (C) 2024-2026 LEE SEE CHEN.
  *
- * This file is licensed under the GNU General Public License v3.0 (GPLv3).
- * You can redistribute it and/or modify it under the terms of the GPLv3.
- * For more details, see <https://www.gnu.org/licenses/>.
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
  *
- * SPDX-License-Identifier: GPL-3.0-only
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
  */
 
 .seechen-travel {
@@ -35,20 +34,20 @@
 }
 
 .seechen-travel__map::after {
-    position      : absolute;
-    right         : 0       ;
-    bottom        : 0       ;
-    left          : 0       ;
-    z-index       : 1       ;
-    height        : 10rem   ;
-    pointer-events: none    ;
+    position      : absolute                           ;
+    right         : 0                                  ;
+    bottom        : 0                                  ;
+    left          : 0                                  ;
+    z-index       : 1                                  ;
+    height        : 10rem                              ;
+    pointer-events: none                               ;
     background    : linear-gradient(
         to bottom,
         transparent,
         var(--seechen-color-scrim-dark-end)
-    )                       ;
-    opacity       : 1       ;
-    content       : ''      ;
+    )                                                  ;
+    opacity       : 1                                  ;
+    content       : ''                                 ;
     transition    : opacity var(--seechen-motion-panel);
 }
 
@@ -100,7 +99,7 @@
 
 .seechen-travel__map-canvas:focus-visible {
     outline       : 1px solid var(--seechen-color-primary-soft);
-    outline-offset: -3px                                     ;
+    outline-offset: -3px                                       ;
 }
 
 .seechen-travel__location {
@@ -108,10 +107,10 @@
     top           : var(--seechen-space-xl)                          ;
     right         : calc(
         var(--seechen-layout-page-padding) + 10rem
-    )                                                               ;
+    )                                                                ;
     left          : calc(
         var(--seechen-layout-page-padding) + 3.5rem
-    )                                                               ;
+    )                                                                ;
     z-index       : 2                                                ;
     pointer-events: none                                             ;
     transition    : opacity var(--seechen-motion-panel)              ;
@@ -162,12 +161,12 @@
 
 .seechen-travel__back:focus-visible {
     outline       : 2px solid var(--seechen-color-amber-soft);
-    outline-offset: 0.2rem                                  ;
+    outline-offset: 0.2rem                                   ;
 }
 
 .seechen-travel__back-icon {
-    font-family: var(--seechen-font-mono);
-    font-size  : var(--seechen-font-size-lg);
+    font-family: var(--seechen-font-mono)    ;
+    font-size  : var(--seechen-font-size-lg) ;
     line-height: 1                           ;
 }
 
@@ -182,25 +181,25 @@
 }
 
 .seechen-travel__notice {
-    position        : absolute                                      ;
-    top             : var(--seechen-space-xl)                       ;
-    right           : var(--seechen-layout-page-padding)            ;
-    z-index         : 3                                             ;
-    display         : inline-flex                                   ;
-    align-items     : center                                        ;
-    gap             : var(--seechen-space-xs)                       ;
-    min-height      : 2.5rem                                        ;
+    position        : absolute                                       ;
+    top             : var(--seechen-space-xl)                        ;
+    right           : var(--seechen-layout-page-padding)             ;
+    z-index         : 3                                              ;
+    display         : inline-flex                                    ;
+    align-items     : center                                         ;
+    gap             : var(--seechen-space-xs)                        ;
+    min-height      : 2.5rem                                         ;
     padding         : var(--seechen-space-xs) var(--seechen-space-sm);
-    border          : 1px solid var(--seechen-color-on-dark-border) ;
-    background-color: var(--seechen-color-scrim-dark-start)         ;
-    color           : var(--seechen-color-neutral)                  ;
-    font-family     : var(--seechen-font-mono)                      ;
-    font-size       : var(--seechen-font-size-xs)                   ;
-    cursor          : pointer                                       ;
+    border          : 1px solid var(--seechen-color-on-dark-border)  ;
+    background-color: var(--seechen-color-scrim-dark-start)          ;
+    color           : var(--seechen-color-neutral)                   ;
+    font-family     : var(--seechen-font-mono)                       ;
+    font-size       : var(--seechen-font-size-xs)                    ;
+    cursor          : pointer                                        ;
     transition      : opacity var(--seechen-motion-panel),
         border-color var(--seechen-motion-fast),
         background-color var(--seechen-motion-fast),
-        color var(--seechen-motion-fast)                            ;
+        color var(--seechen-motion-fast)                             ;
 }
 
 .seechen-travel__notice:hover,
@@ -213,7 +212,7 @@
 .seechen-travel__notice:focus-visible,
 .seechen-travel__trace-link:focus-visible {
     outline       : 2px solid var(--seechen-color-amber-soft);
-    outline-offset: 0.2rem                                  ;
+    outline-offset: 0.2rem                                   ;
 }
 
 .seechen-travel__notice-icon {
@@ -230,16 +229,16 @@
 }
 
 .seechen-travel__trace {
-    position : absolute                               ;
-    right    : var(--seechen-layout-page-padding)     ;
-    bottom   : var(--seechen-space-lg)                ;
-    left     : var(--seechen-layout-page-padding)     ;
-    z-index  : 2                                      ;
-    min-width: 0                                      ;
-    opacity  : 1                                      ;
-    transform: translateY(0)                          ;
+    position  : absolute                               ;
+    right     : var(--seechen-layout-page-padding)     ;
+    bottom    : var(--seechen-space-lg)                ;
+    left      : var(--seechen-layout-page-padding)     ;
+    z-index   : 2                                      ;
+    min-width : 0                                      ;
+    opacity   : 1                                      ;
+    transform : translateY(0)                          ;
     transition: opacity var(--seechen-motion-panel),
-        transform var(--seechen-motion-panel)         ;
+        transform var(--seechen-motion-panel)          ;
 }
 
 .seechen-travel__trace-title {
@@ -254,7 +253,7 @@
     position       : relative                          ;
     display        : flex                              ;
     align-items    : center                            ;
-    gap            : var(--seechen-space-xs)          ;
+    gap            : var(--seechen-space-xs)           ;
     max-width      : 100%                              ;
     overflow-x     : auto                              ;
     padding        : 0.2rem                            ;
@@ -285,19 +284,19 @@
 }
 
 .seechen-travel__trace-link {
-    position        : relative                                      ;
-    z-index         : 1                                             ;
-    flex            : 0 0 auto                                      ;
+    position        : relative                                       ;
+    z-index         : 1                                              ;
+    flex            : 0 0 auto                                       ;
     padding         : var(--seechen-space-xs) var(--seechen-space-sm);
-    border          : 1px solid var(--seechen-color-on-dark-border) ;
-    background-color: var(--seechen-color-scrim-dark-start)         ;
-    color           : var(--seechen-color-neutral)                  ;
-    font-family     : var(--seechen-font-mono)                      ;
-    font-size       : var(--seechen-font-size-xs)                   ;
-    text-transform  : uppercase                                     ;
+    border          : 1px solid var(--seechen-color-on-dark-border)  ;
+    background-color: var(--seechen-color-scrim-dark-start)          ;
+    color           : var(--seechen-color-neutral)                   ;
+    font-family     : var(--seechen-font-mono)                       ;
+    font-size       : var(--seechen-font-size-xs)                    ;
+    text-transform  : uppercase                                      ;
     transition      : border-color var(--seechen-motion-fast),
         background-color var(--seechen-motion-fast),
-        color var(--seechen-motion-fast)                            ;
+        color var(--seechen-motion-fast)                             ;
 }
 
 .seechen-travel__trace-link:hover,
@@ -314,18 +313,18 @@
 }
 
 .seechen-travel__gallery {
-    position      : absolute                                      ;
-    inset         : var(--seechen-space-lg)                       ;
-    z-index       : 6                                             ;
-    min-width     : 0                                             ;
-    color         : var(--seechen-color-neutral)                  ;
-    opacity       : 0                                             ;
+    position      : absolute                                        ;
+    inset         : var(--seechen-space-lg)                         ;
+    z-index       : 6                                               ;
+    min-width     : 0                                               ;
+    color         : var(--seechen-color-neutral)                    ;
+    opacity       : 0                                               ;
     transform     : translateY(calc(100% + var(--seechen-space-lg)));
-    pointer-events: none                                          ;
+    pointer-events: none                                            ;
     transition    : opacity var(--seechen-motion-drawer)
         var(--seechen-motion-ease-standard),
         transform var(--seechen-motion-drawer)
-        var(--seechen-motion-ease-emphasized)                     ;
+        var(--seechen-motion-ease-emphasized)                       ;
 }
 
 .seechen-travel__gallery[hidden] {
@@ -351,39 +350,39 @@
 }
 
 .seechen-travel__gallery-header {
-    display              : grid                     ;
-    grid-template-columns: minmax(0, 1fr) auto      ;
-    gap                  : var(--seechen-space-xl)  ;
+    display               : grid                     ;
+    grid-template-columns : minmax(0, 1fr) auto      ;
+    gap                   : var(--seechen-space-xl)  ;
     align-items           : start                    ;
 }
 
 .seechen-travel__gallery-identity {
-    display   : grid                        ;
-    min-width : 0                           ;
-    max-height: 9rem                        ;
-    overflow  : hidden                      ;
+    display   : grid                                 ;
+    min-width : 0                                    ;
+    max-height: 9rem                                 ;
+    overflow  : hidden                               ;
     transition: max-height var(--seechen-motion-drawer)
         var(--seechen-motion-ease-emphasized)        ;
 }
 
 .seechen-travel__gallery-back {
-    display         : inline-flex                                   ;
-    align-items     : center                                        ;
-    gap             : var(--seechen-space-xs)                       ;
-    min-height      : 2rem                                          ;
-    justify-self    : start                                         ;
-    margin-bottom   : var(--seechen-space-lg)                       ;
+    display         : inline-flex                                     ;
+    align-items     : center                                          ;
+    gap             : var(--seechen-space-xs)                         ;
+    min-height      : 2rem                                            ;
+    justify-self    : start                                           ;
+    margin-bottom   : var(--seechen-space-lg)                         ;
     padding         : var(--seechen-space-2xs) var(--seechen-space-xs);
-    border          : 0                                             ;
-    background-color: transparent                                   ;
-    color           : var(--seechen-color-neutral)                  ;
-    font-family     : var(--seechen-font-mono)                      ;
-    font-size       : var(--seechen-font-size-xs)                   ;
-    text-transform  : uppercase                                     ;
-    cursor          : pointer                                       ;
+    border          : 0                                               ;
+    background-color: transparent                                     ;
+    color           : var(--seechen-color-neutral)                    ;
+    font-family     : var(--seechen-font-mono)                        ;
+    font-size       : var(--seechen-font-size-xs)                     ;
+    text-transform  : uppercase                                       ;
+    cursor          : pointer                                         ;
     transition      : margin var(--seechen-motion-drawer)
         var(--seechen-motion-ease-emphasized),
-        color var(--seechen-motion-fast)                            ;
+        color var(--seechen-motion-fast)                              ;
 }
 
 .seechen-travel__gallery-back:hover,
@@ -394,7 +393,7 @@
 .seechen-travel__gallery-back:focus-visible,
 .seechen-travel__gallery-filter:focus-visible {
     outline       : 2px solid var(--seechen-color-amber-soft);
-    outline-offset: 0.2rem                                  ;
+    outline-offset: 0.2rem                                   ;
 }
 
 .seechen-travel__gallery-kicker,
@@ -407,31 +406,31 @@
 }
 
 .seechen-travel__gallery-kicker {
-    margin    : 0 0 var(--seechen-space-xs)     ;
-    color     : var(--seechen-color-primary-soft);
+    margin    : 0 0 var(--seechen-space-xs)       ;
+    color     : var(--seechen-color-primary-soft) ;
     transition: margin var(--seechen-motion-drawer)
         var(--seechen-motion-ease-emphasized)     ;
 }
 
 .seechen-travel__gallery-title {
-    min-width    : 0                               ;
-    overflow     : hidden                          ;
-    margin       : 0                               ;
-    color        : var(--seechen-color-surface)    ;
-    font-family  : var(--seechen-font-brand)       ;
-    font-size    : var(--seechen-font-size-2xl)    ;
-    font-weight  : 400                             ;
-    line-height  : var(--seechen-line-height-tight);
-    text-overflow: ellipsis                      ;
-    white-space  : nowrap                         ;
+    min-width    : 0                                   ;
+    overflow     : hidden                              ;
+    margin       : 0                                   ;
+    color        : var(--seechen-color-surface)        ;
+    font-family  : var(--seechen-font-brand)           ;
+    font-size    : var(--seechen-font-size-2xl)        ;
+    font-weight  : 400                                 ;
+    line-height  : var(--seechen-line-height-tight)    ;
+    text-overflow: ellipsis                            ;
+    white-space  : nowrap                              ;
     transition   : font-size var(--seechen-motion-drawer)
         var(--seechen-motion-ease-emphasized)          ;
 }
 
 .seechen-travel__gallery-summary {
-    max-width : 24rem;
-    padding-top: 0    ;
-    text-align: right ;
+    max-width  : 24rem ;
+    padding-top: 0     ;
+    text-align : right ;
 }
 
 .seechen-travel__gallery-summary-label {
@@ -485,29 +484,29 @@
 }
 
 .seechen-travel__gallery-filter-group {
-    display              : grid                    ;
-    grid-template-columns: 10rem minmax(0, 1fr)    ;
+    display               : grid                    ;
+    grid-template-columns : 10rem minmax(0, 1fr)    ;
     align-items           : center                  ;
-    min-width            : 0                       ;
+    min-width             : 0                       ;
 }
 
 .seechen-travel__gallery-filter-title {
     margin: 0                            ;
-    color : var(--seechen-color-neutral);
+    color : var(--seechen-color-neutral) ;
 }
 
 .seechen-travel__gallery-filter-options {
-    display         : flex                              ;
-    flex-wrap       : nowrap                            ;
-    align-items     : center                            ;
-    min-height      : 2rem                              ;
-    overflow-x      : auto                              ;
-    overflow-y      : hidden                            ;
-    padding-block   : var(--seechen-space-2xs)          ;
-    scrollbar-color: transparent transparent            ;
-    scrollbar-width: thin                               ;
+    display         : flex                               ;
+    flex-wrap       : nowrap                             ;
+    align-items     : center                             ;
+    min-height      : 2rem                               ;
+    overflow-x      : auto                               ;
+    overflow-y      : hidden                             ;
+    padding-block   : var(--seechen-space-2xs)           ;
+    scrollbar-color : transparent transparent            ;
+    scrollbar-width : thin                               ;
     transition      : scrollbar-color
-        var(--seechen-motion-fast)                      ;
+        var(--seechen-motion-fast)                       ;
 }
 
 .seechen-travel__gallery-filter-options:hover {
@@ -531,21 +530,21 @@
 }
 
 .seechen-travel__gallery-filter {
-    flex            : 0 0 auto                                      ;
-    max-width       : 20rem                                          ;
-    min-height      : 1.75rem                                        ;
-    overflow        : hidden                                         ;
+    flex            : 0 0 auto                                        ;
+    max-width       : 20rem                                           ;
+    min-height      : 1.75rem                                         ;
+    overflow        : hidden                                          ;
     margin-right    : var(--seechen-space-xs)                         ;
     padding         : var(--seechen-space-2xs) var(--seechen-space-xs);
-    border          : 1px solid var(--seechen-color-on-dark-border)  ;
-    background-color: transparent                                    ;
-    color           : var(--seechen-color-neutral)                   ;
-    font-family     : var(--seechen-font-mono)                       ;
-    font-size       : var(--seechen-font-size-2xs)                   ;
-    text-transform  : uppercase                                      ;
-    white-space     : nowrap                                         ;
-    opacity         : 1                                              ;
-    cursor          : pointer                                        ;
+    border          : 1px solid var(--seechen-color-on-dark-border)   ;
+    background-color: transparent                                     ;
+    color           : var(--seechen-color-neutral)                    ;
+    font-family     : var(--seechen-font-mono)                        ;
+    font-size       : var(--seechen-font-size-2xs)                    ;
+    text-transform  : uppercase                                       ;
+    white-space     : nowrap                                          ;
+    opacity         : 1                                               ;
+    cursor          : pointer                                         ;
     transition      : max-width var(--seechen-motion-normal),
         min-height var(--seechen-motion-normal),
         margin var(--seechen-motion-normal),
@@ -553,7 +552,7 @@
         border-width var(--seechen-motion-normal),
         opacity var(--seechen-motion-fast),
         background-color var(--seechen-motion-fast),
-        color var(--seechen-motion-fast)                             ;
+        color var(--seechen-motion-fast)                              ;
 }
 
 .seechen-travel__gallery-filter:hover,
@@ -569,7 +568,7 @@
 }
 
 .seechen-travel__gallery-filter.is-filter-hiding {
-    opacity       : 0;
+    opacity       : 0   ;
     pointer-events: none;
 }
 
@@ -586,13 +585,13 @@
 }
 
 .seechen-travel__gallery.is-compact .seechen-travel__gallery-identity {
-    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-columns: auto auto minmax(0, 1fr) ;
     align-items          : baseline                 ;
     max-height           : 2.5rem                   ;
 }
 
 .seechen-travel__gallery.is-compact .seechen-travel__gallery-back {
-    margin-right : var(--seechen-space-lg);
+    margin-right : var(--seechen-space-lg) ;
     margin-bottom: 0                       ;
 }
 
@@ -624,12 +623,12 @@
 }
 
 .seechen-travel__gallery-scroll {
-    min-height      : 0                         ;
-    overflow-x      : hidden                    ;
-    overflow-y      : auto                      ;
-    padding-top     : var(--seechen-space-lg)   ;
-    overscroll-behavior: contain                ;
-    scrollbar-width: none                       ;
+    min-height         : 0                          ;
+    overflow-x         : hidden                     ;
+    overflow-y         : auto                       ;
+    padding-top        : var(--seechen-space-lg)    ;
+    overscroll-behavior: contain                    ;
+    scrollbar-width    : none                       ;
 }
 
 .seechen-travel__gallery-scroll::-webkit-scrollbar {
@@ -637,10 +636,10 @@
 }
 
 .seechen-travel__gallery-columns {
-    display              : grid                                      ;
-    grid-template-columns: repeat(var(--seechen-gallery-columns, 3), minmax(0, 1fr));
-    gap                  : var(--seechen-space-lg)                   ;
-    align-items           : start                                    ;
+    display               : grid                                                     ;
+    grid-template-columns : repeat(var(--seechen-gallery-columns, 3), minmax(0, 1fr));
+    gap                   : var(--seechen-space-lg)                                  ;
+    align-items           : start                                                    ;
 }
 
 .seechen-travel__gallery-column {
@@ -664,9 +663,9 @@
 }
 
 .seechen-travel__gallery-item.is-filter-hiding {
-    opacity       : 0                ;
+    opacity       : 0                  ;
     transform     : translateY(0.75rem);
-    pointer-events: none             ;
+    pointer-events: none               ;
 }
 
 .seechen-travel__gallery-item.is-filter-collapsed {
@@ -675,16 +674,16 @@
 }
 
 .seechen-travel__gallery-media {
-    position        : relative                                     ;
-    aspect-ratio    : 4 / 3                                        ;
-    min-height      : 11rem                                        ;
-    overflow        : hidden                                       ;
-    border          : 1px solid var(--seechen-color-on-dark-border);
+    position         : relative                                     ;
+    aspect-ratio     : 4 / 3                                        ;
+    min-height       : 11rem                                        ;
+    overflow         : hidden                                       ;
+    border           : 1px solid var(--seechen-color-on-dark-border);
     background       : radial-gradient(
         circle at center,
         rgba(217, 238, 228, 0.14),
         var(--seechen-color-surface-dark) 68%
-    )                                                              ;
+    )                                                               ;
 }
 
 .seechen-travel__gallery-item[data-seechen-gallery-shape='square']
@@ -698,12 +697,12 @@
 }
 
 .seechen-travel__gallery-image {
-    display   : block                          ;
-    width     : 100%                           ;
-    height    : 100%                           ;
-    min-height: 11rem                          ;
-    object-fit: cover                          ;
-    opacity   : 1                              ;
+    display   : block                               ;
+    width     : 100%                                ;
+    height    : 100%                                ;
+    min-height: 11rem                               ;
+    object-fit: cover                               ;
+    opacity   : 1                                   ;
     transition: opacity var(--seechen-motion-normal);
 }
 
@@ -718,31 +717,31 @@
 }
 
 .seechen-travel__gallery-image-loading {
-    position      : absolute                         ;
-    inset         : 0                                ;
-    display       : grid                             ;
+    position      : absolute                          ;
+    inset         : 0                                 ;
+    display       : grid                              ;
     background    : radial-gradient(
         circle at center,
         rgba(217, 238, 228, 0.08),
         transparent 70%
-    )                                                ;
-    place-items   : center                           ;
-    pointer-events: none                             ;
-    opacity       : 0                                ;
+    )                                                 ;
+    place-items   : center                            ;
+    pointer-events: none                              ;
+    opacity       : 0                                 ;
     transition    : opacity var(--seechen-motion-fast);
 }
 
 .seechen-travel__gallery-image-loading::before,
 .seechen-travel__photo-loading::before {
-    position        : absolute                              ;
-    top             : 50%                                  ;
-    left            : 50%                                  ;
-    background-image: url('/assets/images/share/loading.png');
-    background-repeat: no-repeat                           ;
-    background-position: center                            ;
-    background-size: contain                               ;
-    content         : ''                                    ;
-    transform       : translate(-50%, -65%)                 ;
+    position           : absolute                               ;
+    top                : 50%                                    ;
+    left               : 50%                                    ;
+    background-image   : url('/assets/images/share/loading.png');
+    background-repeat  : no-repeat                              ;
+    background-position: center                                 ;
+    background-size    : contain                                ;
+    content            : ''                                     ;
+    transform          : translate(-50%, -65%)                  ;
 }
 
 .seechen-travel__gallery-image-loading::before {
@@ -766,12 +765,12 @@
 
 .seechen-travel__gallery-image-loading .loading-dot,
 .seechen-travel__photo-loading .loading-dot {
-    position : relative                         ;
-    top      : auto                             ;
-    left     : auto                             ;
-    z-index  : 1                                ;
-    gap      : var(--seechen-space-xs)          ;
-    margin   : 0                                ;
+    position : relative                           ;
+    top      : auto                               ;
+    left     : auto                               ;
+    z-index  : 1                                  ;
+    gap      : var(--seechen-space-xs)            ;
+    margin   : 0                                  ;
     transform: translateY(var(--seechen-space-xl));
 }
 
@@ -787,7 +786,7 @@
 .seechen-travel__gallery-image-loading .loading-dot span {
     background-color: var(--seechen-color-primary-soft);
     box-shadow      : 0 0 var(--seechen-space-xs)
-        var(--seechen-color-amber)                    ;
+        var(--seechen-color-amber)                     ;
 }
 
 .seechen-travel__gallery-image-loading .loading-dot {
@@ -808,16 +807,16 @@
 .seechen-travel__gallery-empty,
 .seechen-travel__gallery-loading {
     min-height    : 8rem                           ;
-    color         : var(--seechen-color-neutral)  ;
-    font-family   : var(--seechen-font-mono)      ;
-    font-size     : var(--seechen-font-size-xs)   ;
-    letter-spacing: 0                             ;
-    text-align    : center                        ;
-    text-transform: uppercase                     ;
+    color         : var(--seechen-color-neutral)   ;
+    font-family   : var(--seechen-font-mono)       ;
+    font-size     : var(--seechen-font-size-xs)    ;
+    letter-spacing: 0                              ;
+    text-align    : center                         ;
+    text-transform: uppercase                      ;
 }
 
 .seechen-travel__gallery-empty {
-    display    : grid ;
+    display    : grid  ;
     place-items: center;
 }
 
@@ -827,11 +826,11 @@
 }
 
 .seechen-travel__gallery-loading {
-    display       : flex                    ;
-    flex-direction: column                  ;
-    align-items   : center                  ;
-    justify-content: center                 ;
-    gap           : var(--seechen-space-lg) ;
+    display        : flex                    ;
+    flex-direction : column                  ;
+    align-items    : center                  ;
+    justify-content: center                  ;
+    gap            : var(--seechen-space-lg) ;
 }
 
 .seechen-travel__gallery-loading-text {
@@ -839,7 +838,7 @@
 }
 
 .seechen-travel__gallery-sentinel {
-    width : 100%;
+    width : 100% ;
     height: 1px  ;
 }
 
@@ -914,25 +913,25 @@
 }
 
 .seechen-travel__photo-toolbar {
-    position             : sticky                                         ;
-    top                  : 0                                              ;
-    z-index              : 4                                              ;
-    display              : grid                                           ;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)              ;
-    align-items           : center                                         ;
-    gap                   : var(--seechen-space-md)                        ;
-    min-height            : 5rem                                           ;
-    margin-inline         : var(--seechen-layout-page-padding)             ;
-    border-bottom         : 1px solid var(--seechen-color-on-dark-border)  ;
+    position              : sticky                                          ;
+    top                   : 0                                               ;
+    z-index               : 4                                               ;
+    display               : grid                                            ;
+    grid-template-columns : minmax(0, 1fr) auto minmax(0, 1fr)              ;
+    align-items           : center                                          ;
+    gap                   : var(--seechen-space-md)                         ;
+    min-height            : 5rem                                            ;
+    margin-inline         : var(--seechen-layout-page-padding)              ;
+    border-bottom         : 1px solid var(--seechen-color-on-dark-border)   ;
     background            : linear-gradient(
         to bottom,
         var(--seechen-color-surface-dark) 72%,
         transparent
-    )                                                                      ;
-    opacity               : 0                                              ;
-    transform             : translateY(calc(-1 * var(--seechen-space-sm))) ;
+    )                                                                       ;
+    opacity               : 0                                               ;
+    transform             : translateY(calc(-1 * var(--seechen-space-sm)))  ;
     transition            : opacity var(--seechen-motion-normal),
-        transform var(--seechen-motion-normal)                             ;
+        transform var(--seechen-motion-normal)                              ;
 }
 
 .seechen-travel__photo-viewer.is-open .seechen-travel__photo-toolbar {
@@ -941,22 +940,22 @@
 }
 
 .seechen-travel__photo-back {
-    display         : inline-flex                                   ;
-    align-items     : center                                        ;
-    gap             : var(--seechen-space-xs)                       ;
-    justify-self    : start                                         ;
-    min-height      : 2.5rem                                        ;
+    display         : inline-flex                                    ;
+    align-items     : center                                         ;
+    gap             : var(--seechen-space-xs)                        ;
+    justify-self    : start                                          ;
+    min-height      : 2.5rem                                         ;
     padding         : var(--seechen-space-xs) var(--seechen-space-sm);
-    border          : 1px solid var(--seechen-color-on-dark-border) ;
-    background-color: transparent                                   ;
-    color           : var(--seechen-color-neutral)                  ;
-    font-family     : var(--seechen-font-mono)                      ;
-    font-size       : var(--seechen-font-size-xs)                   ;
-    text-transform  : uppercase                                     ;
-    cursor          : pointer                                       ;
+    border          : 1px solid var(--seechen-color-on-dark-border)  ;
+    background-color: transparent                                    ;
+    color           : var(--seechen-color-neutral)                   ;
+    font-family     : var(--seechen-font-mono)                       ;
+    font-size       : var(--seechen-font-size-xs)                    ;
+    text-transform  : uppercase                                      ;
+    cursor          : pointer                                        ;
     transition      : border-color var(--seechen-motion-fast),
         background-color var(--seechen-motion-fast),
-        color var(--seechen-motion-fast)                            ;
+        color var(--seechen-motion-fast)                             ;
 }
 
 .seechen-travel__photo-back:hover,
@@ -974,7 +973,7 @@
 .seechen-travel__photo-direction:focus-visible,
 .seechen-travel__photo-related-item:focus-visible {
     outline       : 2px solid var(--seechen-color-amber-soft);
-    outline-offset: 0.2rem                                  ;
+    outline-offset: 0.2rem                                   ;
 }
 
 .seechen-travel__photo-position,
@@ -997,14 +996,14 @@
 }
 
 .seechen-travel__photo-figure {
-    position   : relative                                        ;
-    z-index    : 2                                               ;
-    display    : grid                                            ;
-    width      : 100%                                            ;
-    min-height : calc(100% - 5rem)                               ;
-    margin     : 0                                               ;
+    position   : relative                                         ;
+    z-index    : 2                                                ;
+    display    : grid                                             ;
+    width      : 100%                                             ;
+    min-height : calc(100% - 5rem)                                ;
+    margin     : 0                                                ;
     padding    : var(--seechen-space-lg) 0 var(--seechen-space-xl);
-    place-items: center                                          ;
+    place-items: center                                           ;
 }
 
 .seechen-travel__photo-media {
@@ -1017,18 +1016,18 @@
 }
 
 .seechen-travel__photo-image {
-    position   : relative                                   ;
-    z-index    : 1                                          ;
-    display    : block                                      ;
-    grid-area  : 1 / 1                                      ;
-    width      : auto                                       ;
-    height     : auto                                       ;
-    max-width  : 75vw                                       ;
+    position   : relative                                                  ;
+    z-index    : 1                                                         ;
+    display    : block                                                     ;
+    grid-area  : 1 / 1                                                     ;
+    width      : auto                                                      ;
+    height     : auto                                                      ;
+    max-width  : 75vw                                                      ;
     max-height : calc(100dvh - var(--seechen-layout-header-height) - 10rem);
-    object-fit : contain                                    ;
-    box-shadow : 0 1rem 3rem rgba(0, 0, 0, 0.4)             ;
-    opacity    : 1                                          ;
-    will-change: transform, opacity                         ;
+    object-fit : contain                                                   ;
+    box-shadow : 0 1rem 3rem rgba(0, 0, 0, 0.4)                            ;
+    opacity    : 1                                                         ;
+    will-change: transform, opacity                                        ;
 }
 
 .seechen-travel__photo-image--outgoing {
@@ -1046,18 +1045,18 @@
 }
 
 .seechen-travel__photo-loading {
-    position      : absolute                         ;
-    inset         : 0                                ;
-    z-index       : 3                                ;
-    display       : grid                             ;
+    position      : absolute                          ;
+    inset         : 0                                 ;
+    z-index       : 3                                 ;
+    display       : grid                              ;
     background    : radial-gradient(
         circle at center,
         rgba(217, 238, 228, 0.1),
         transparent 64%
-    )                                                ;
-    opacity       : 0                                ;
-    pointer-events: none                             ;
-    place-items   : center                           ;
+    )                                                 ;
+    opacity       : 0                                 ;
+    pointer-events: none                              ;
+    place-items   : center                            ;
     transition    : opacity var(--seechen-motion-fast);
 }
 
@@ -1071,11 +1070,11 @@
 }
 
 .seechen-travel__photo-loading .loading-dot span {
-    width           : var(--seechen-space-sm)         ;
-    height          : var(--seechen-space-sm)         ;
+    width           : var(--seechen-space-sm)          ;
+    height          : var(--seechen-space-sm)          ;
     background-color: var(--seechen-color-primary-soft);
     box-shadow      : 0 0 var(--seechen-space-sm)
-        var(--seechen-color-amber)                    ;
+        var(--seechen-color-amber)                     ;
 }
 
 .seechen-travel__photo-viewer.is-loading .seechen-travel__photo-loading {
@@ -1098,7 +1097,7 @@
 
 .seechen-travel__photo-direction {
     position        : absolute                                      ;
-    top             : 50%                                          ;
+    top             : 50%                                           ;
     z-index         : 2                                             ;
     display         : grid                                          ;
     width           : 3rem                                          ;
@@ -1131,16 +1130,16 @@
 }
 
 .seechen-travel__photo-content {
-    position              : relative                                   ;
-    z-index               : 3                                          ;
-    display               : grid                                       ;
-    grid-template-columns : minmax(0, 2fr) minmax(15rem, 1fr)           ;
-    gap                   : var(--seechen-space-2xl)                    ;
-    max-width             : var(--seechen-layout-wide-content-width)   ;
-    margin                : 0 auto                                     ;
-    padding               : var(--seechen-space-2xl)                   ;
+    position              : relative                                     ;
+    z-index               : 3                                            ;
+    display               : grid                                         ;
+    grid-template-columns : minmax(0, 2fr) minmax(15rem, 1fr)            ;
+    gap                   : var(--seechen-space-2xl)                     ;
+    max-width             : var(--seechen-layout-wide-content-width)     ;
+    margin                : 0 auto                                       ;
+    padding               : var(--seechen-space-2xl)                     ;
     border-top            : 1px solid var(--seechen-color-on-dark-border);
-    background-color      : var(--seechen-color-surface-dark)          ;
+    background-color      : var(--seechen-color-surface-dark)            ;
 }
 
 .seechen-travel__photo-title {
@@ -1183,7 +1182,7 @@
 
 .seechen-travel__photo-specs {
     padding-left: var(--seechen-space-xl)                        ;
-    border-left : 1px solid var(--seechen-color-on-dark-border) ;
+    border-left : 1px solid var(--seechen-color-on-dark-border)  ;
 }
 
 .seechen-travel__photo-specs[hidden] {
@@ -1200,10 +1199,10 @@
 }
 
 .seechen-travel__photo-specs dl {
-    display              : grid                          ;
-    grid-template-columns: minmax(7rem, auto) minmax(0, 1fr);
+    display              : grid                                           ;
+    grid-template-columns: minmax(7rem, auto) minmax(0, 1fr)              ;
     gap                  : var(--seechen-space-xs) var(--seechen-space-md);
-    margin               : var(--seechen-space-md) 0 0  ;
+    margin               : var(--seechen-space-md) 0 0                    ;
 }
 
 .seechen-travel__photo-specs dt,
@@ -1214,7 +1213,7 @@
 }
 
 .seechen-travel__photo-specs dt {
-    color         : var(--seechen-color-neutral);
+    color         : var(--seechen-color-neutral) ;
     text-transform: uppercase                    ;
 }
 
@@ -1240,15 +1239,15 @@
 }
 
 .seechen-travel__photo-related-list {
-    display              : grid                    ;
+    display              : grid                     ;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap                  : var(--seechen-space-md) ;
-    margin-top           : var(--seechen-space-md) ;
+    gap                  : var(--seechen-space-md)  ;
+    margin-top           : var(--seechen-space-md)  ;
 }
 
 .seechen-travel__photo-related-item {
-    display              : grid                                          ;
-    grid-template-columns: 6rem minmax(0, 1fr)                           ;
+    display               : grid                                          ;
+    grid-template-columns : 6rem minmax(0, 1fr)                           ;
     align-items           : center                                        ;
     gap                   : var(--seechen-space-sm)                       ;
     min-width             : 0                                             ;
@@ -1281,7 +1280,7 @@
 
 @media (max-width: 767px) {
     .seechen-travel__location {
-        top  : var(--seechen-space-lg)                         ;
+        top  : var(--seechen-space-lg)                          ;
         right: calc(var(--seechen-layout-page-padding) + 3.5rem);
     }
 
@@ -1295,10 +1294,10 @@
     }
 
     .seechen-travel__notice-label {
-        position: absolute;
-        width   : 1px     ;
-        height  : 1px     ;
-        overflow: hidden  ;
+        position: absolute     ;
+        width   : 1px          ;
+        height  : 1px          ;
+        overflow: hidden       ;
         clip    : rect(0 0 0 0);
     }
 
@@ -1310,12 +1309,12 @@
     }
 
     .seechen-travel__trace-title {
-        margin-bottom: var(--seechen-space-xs);
+        margin-bottom: var(--seechen-space-xs)    ;
         font-size    : var(--seechen-font-size-md);
     }
 
     .seechen-travel__back {
-        top : var(--seechen-space-lg)                               ;
+        top : var(--seechen-space-lg)                                ;
         left: var(--seechen-layout-page-padding)                     ;
     }
 
@@ -1328,13 +1327,13 @@
     }
 
     .seechen-travel__gallery-header {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr)         ;
         gap                  : var(--seechen-space-sm);
     }
 
     .seechen-travel__gallery.is-compact
         .seechen-travel__gallery-header {
-        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr) auto ;
         align-items          : baseline            ;
     }
 
@@ -1347,7 +1346,7 @@
     }
 
     .seechen-travel__gallery.is-compact .seechen-travel__gallery-back {
-        margin-right : var(--seechen-space-sm);
+        margin-right : var(--seechen-space-sm) ;
         margin-bottom: 0                       ;
     }
 
@@ -1377,13 +1376,13 @@
     }
 
     .seechen-travel__gallery-filter-group {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr)          ;
         gap                  : var(--seechen-space-2xs);
     }
 
     .seechen-travel__gallery-filter-options {
         padding-block   : var(--seechen-space-2xs);
-        scrollbar-width: none;
+        scrollbar-width : none                    ;
     }
 
     .seechen-travel__gallery-filter-options::-webkit-scrollbar {
@@ -1400,7 +1399,7 @@
     }
 
     .seechen-travel__photo-toolbar {
-        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr) auto    ;
         gap                  : var(--seechen-space-sm);
         min-height           : 6rem                   ;
         margin-inline        : var(--seechen-space-md);
@@ -1439,10 +1438,10 @@
     }
 
     .seechen-travel__photo-content {
-        grid-template-columns: minmax(0, 1fr)        ;
+        grid-template-columns: minmax(0, 1fr)         ;
         gap                  : var(--seechen-space-xl);
         padding              : var(--seechen-space-xl)
-            var(--seechen-space-md)                  ;
+            var(--seechen-space-md)                   ;
     }
 
     .seechen-travel__photo-title {
@@ -1454,10 +1453,10 @@
     }
 
     .seechen-travel__photo-specs {
-        padding-top : var(--seechen-space-lg)                 ;
-        padding-left: 0                                       ;
+        padding-top : var(--seechen-space-lg)                      ;
+        padding-left: 0                                            ;
         border-top  : 1px solid var(--seechen-color-on-dark-border);
-        border-left : 0                                       ;
+        border-left : 0                                            ;
     }
 
     .seechen-travel__photo-related {
@@ -1476,7 +1475,7 @@
     }
 
     .seechen-travel__photo-related-item {
-        grid-template-columns: 5rem minmax(0, 1fr);
+        grid-template-columns: 5rem minmax(0, 1fr)    ;
         flex                 : 0 0 15rem              ;
     }
 

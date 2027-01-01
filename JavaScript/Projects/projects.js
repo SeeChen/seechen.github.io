@@ -4,9 +4,9 @@
 
     Copyright (C) 2024 LEE SEE CHEN.
 
-    This file is licensed under the GNU General Public License v3.0 (GPLv3).
-    You can redistribute it and/or modify it under the terms of the GPLv3.
-    For more details, see <https://www.gnu.org/licenses/>. 
+    This file is licensed under the MIT + No Capture License (MITNC-1.1).
+    SPDX-License-Identifier: LicenseRef-MITNC-1.1
+    Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 */
 
 
@@ -349,6 +349,11 @@ const SeeChen_ProjectsMouseEvent = {
             if (targetGeneralContent["License"] !== "--" && targetGeneralContent["License"] !== "") {
 
                 const licenseValues = {
+                    "MITNC-1.1": {
+                        "name": "MITNC-1.1",
+                        "link": "/LICENSE",
+                        "oriTxt": "/LICENSE"
+                    },
                     "GNU_GPL-3.0": {
                         "name": "GNU GPL-3.0",
                         "link": "https://www.gnu.org/licenses/",
@@ -373,7 +378,7 @@ const SeeChen_ProjectsMouseEvent = {
                 temp_License.children[2].children[1].children = [licenseValues[targetGeneralContent["License"]]["link"]];
 
                 window.myData.projects.currentDetails.children[1].children[1].children[5].children.push(temp_License);
-                if (window.globalValues.language !== "en") {
+                if (window.globalValues.language !== "en" && targetGeneralContent["License"] !== "MITNC-1.1") {
                     var temp_License_Translate = window.myTools.deepCopy(Template_License[1]);
 
                     temp_License_Translate.children[1].children[1].props["href"] = licenseValues[targetGeneralContent["License"]]["oriTxt"];
@@ -384,7 +389,9 @@ const SeeChen_ProjectsMouseEvent = {
                     window.myData.projects.currentDetails.children[1].children[1].children[5].children.push(temp_License_Translate);
                 }
 
-                var License_Original = await window.myTools.getTxt(`/File/Projects/License/${targetGeneralContent["License"]}-en.txt`);
+                var License_Original = await window.myTools.getTxt(targetGeneralContent["License"] === "MITNC-1.1"
+                    ? licenseValues[targetGeneralContent["License"]]["oriTxt"]
+                    : `/File/Projects/License/${targetGeneralContent["License"]}-en.txt`);
                 temp_License_Original.children[1].children = [License_Original];
                 
                 window.myData.projects.currentDetails.children[1].children[1].children[5].children.push(temp_License_Original);

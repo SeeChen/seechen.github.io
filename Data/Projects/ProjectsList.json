@@ -7,7 +7,7 @@
         "gitlab": "none",
         "gitee": "none"
     },
-    "project_license": "GNU GPL-3.0",
+    "project_license": "MITNC-1.1",
     "project_Img": "/File/Projects/default-bg.jpg"
 }, {
     "id": "multi-level_traffic_routing",

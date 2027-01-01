@@ -1,3 +1,13 @@
+<!--
+seechen.github.io
+https://github.com/SeeChen/seechen.github.io
+
+Copyright (C) 2024-2026 LEE SEE CHEN.
+
+SPDX-License-Identifier: LicenseRef-MITNC-1.1
+Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+-->
+
 <div align=center>
 <kbd>
 <img src="/File/icon.png" height="125px"/>
@@ -225,7 +235,7 @@ seechen.github.io
 
 
 ## 7. License
-[GNU GPL-3.0 License](./LICENSE) &copy; 2024 [LEE SEE CHEN](https://github.com/SeeChen)
+The site's code, interface configuration and documentation use the [MIT + No Capture License (MITNC-1.1)](./LICENSE) &copy; 2024–2026 [LEE SEE CHEN](https://github.com/SeeChen). Third-party assets retain their own licenses.
 
 ---
 <div align="right">

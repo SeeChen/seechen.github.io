@@ -25,8 +25,8 @@
     "ABOUT_EASTER_EGG": "欢迎提出建议（建议我换框架除外 🌚）。谢谢你来到这里，爱你哟~ 😘",
 
     "LICENSE_TITLE": "许可证",
-    "LICENSE_CODE_DESCRIPTION": "HTML、CSS、JavaScript 与界面配置采用 GNU GPL v3.0 许可证发布。",
-    "LICENSE_MEDIA_DESCRIPTION": "原创照片、视频、文字与个人数据由 LEE SEE CHEN 保留版权；第三方素材遵循各自许可证。",
+    "LICENSE_CODE_DESCRIPTION": "本站代码与界面配置采用 MIT + No Capture License (MITNC-1.1)。",
+    "LICENSE_MEDIA_DESCRIPTION": "原创照片、视频、文字与个人数据由 LEE SEE CHEN 保留版权。文章、配图和第三方素材的许可请参阅各自声明。",
     "LICENSE_ACTION": "阅读完整许可证",
 
     "SOCIAL_TITLE": "05 / 我的其他社交平台",

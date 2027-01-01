@@ -3,7 +3,7 @@
 
 ---
 
-> You can visit my open source code on my [GitHub Repositories](https://github.com/SeeChen/seechen.github.io/).</br></br>All code about this sites is already push to this repostiories. If you have any question, you can contact me with [leeseechen@gmail.com](mailto:leeseechen@gmail.com) or you can Create an [Issue](https://github.com/SeeChen/seechen.github.io/issues).
+> You can visit the source code for this site on my [GitHub Repositories](https://github.com/SeeChen/seechen.github.io/).</br></br>All code about this sites is already push to this repostiories. If you have any question, you can contact me with [leeseechen@gmail.com](mailto:leeseechen@gmail.com) or you can Create an [Issue](https://github.com/SeeChen/seechen.github.io/issues).
 
 ## All about this sites
 
