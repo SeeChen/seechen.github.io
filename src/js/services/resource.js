@@ -75,16 +75,15 @@ function createResourceUrl(path, query = {}, baseUrl = '') {
     validatePath(path);
 
     const trimmedPath = path.trim();
-    const resolvedBaseUrl = baseUrl || '';
-    const urlBase = resolvedBaseUrl || window.location.origin;
-    const url = new URL(
-        trimmedPath,
-        isAbsoluteUrl(trimmedPath) ? window.location.href : urlBase,
-    );
+    // Treat the API base as a directory, even for root-relative content paths.
+    const useBase = baseUrl && !isAbsoluteUrl(trimmedPath);
+    const origin = window.location.origin;
+    const base = useBase ? new URL(baseUrl.replace(/\/?$/, '/'), origin) : origin;
+    const url = new URL(useBase ? trimmedPath.replace(/^\/+/, '') : trimmedPath, base);
 
     appendQuery(url, query);
 
-    if (resolvedBaseUrl || isAbsoluteUrl(trimmedPath)) {
+    if (useBase || isAbsoluteUrl(trimmedPath)) {
         return url.href;
     }
 
@@ -92,53 +91,18 @@ function createResourceUrl(path, query = {}, baseUrl = '') {
 }
 
 /**
- * Creates an abort signal for request timeout and caller cancellation.
- * @param {?AbortSignal=} signal
- * @param {number=} timeoutMs
- * @return {{signal: ?AbortSignal, cleanup: function(): void}}
+ * Keep cancellation attached to the response stream after fetch resolves.
+ * @param {?AbortSignal} signal
+ * @param {number} timeoutMs
+ * @return {?AbortSignal}
  */
-function createRequestSignal(
-    signal = null,
-    timeoutMs = SEECHEN_WEBPAGE_CONFIG.API.TIMEOUT_MS,
-) {
-    if (!signal && !timeoutMs) {
-        return {
-            signal: null,
-            cleanup() {},
-        };
+function createRequestSignal(signal, timeoutMs) {
+    if (timeoutMs <= 0) {
+        return signal;
     }
 
-    const controller = new AbortController();
-    let timeoutId = null;
-
-    const abortRequest = () => {
-        controller.abort();
-    };
-
-    if (signal) {
-        if (signal.aborted) {
-            controller.abort();
-        } else {
-            signal.addEventListener('abort', abortRequest, { once: true });
-        }
-    }
-
-    if (timeoutMs > 0) {
-        timeoutId = window.setTimeout(abortRequest, timeoutMs);
-    }
-
-    return {
-        signal: controller.signal,
-        cleanup() {
-            if (timeoutId !== null) {
-                window.clearTimeout(timeoutId);
-            }
-
-            if (signal) {
-                signal.removeEventListener('abort', abortRequest);
-            }
-        },
-    };
+    const timeout = AbortSignal.timeout(timeoutMs);
+    return signal ? AbortSignal.any([signal, timeout]) : timeout;
 }
 
 /**
@@ -179,25 +143,19 @@ async function fetchResource(path, options = {}) {
         ...fetchOptions
     } = options;
     const url = createResourceUrl(path, query, baseUrl);
-    const requestSignal = createRequestSignal(fetchOptions.signal || null, timeoutMs);
     const normalizedOptions = createFetchOptions({
         ...fetchOptions,
-        signal: requestSignal.signal || undefined,
+        signal: createRequestSignal(fetchOptions.signal ?? null, timeoutMs),
     });
 
     logger.debug(`Fetching resource: ${url}`);
 
-    try {
-        const response = await fetch(url, normalizedOptions);
-
-        if (!response.ok) {
-            throw new Error(`Failed to fetch ${url}. HTTP status: ${response.status}`);
-        }
-
-        return response;
-    } finally {
-        requestSignal.cleanup();
+    const response = await fetch(url, normalizedOptions);
+    if (!response.ok) {
+        throw new Error(`Failed to fetch ${url}. HTTP status: ${response.status}`);
     }
+
+    return response;
 }
 
 export const SEECHEN_RESOURCE = {
@@ -211,6 +169,27 @@ export const SEECHEN_RESOURCE = {
         return fetchResource(path, options);
     },
 
+    /** Only business data follows API.BASE_URL. Layouts and dictionaries stay local. */
+    getContentJson(path, options = {}) {
+        return SEECHEN_RESOURCE.getJson(path, {
+            baseUrl: SEECHEN_WEBPAGE_CONFIG.API.BASE_URL,
+            ...options,
+        });
+    },
+
+    /** Relative references in a document follow the URL used to request it. */
+    getContentUrl(path, baseUrl = SEECHEN_WEBPAGE_CONFIG.API.BASE_URL) {
+        return createResourceUrl(path, {}, baseUrl);
+    },
+
+    /** Markdown bodies use the same API prefix and cancellation as their catalogs. */
+    getContentText(path, options = {}) {
+        return SEECHEN_RESOURCE.getText(path, {
+            baseUrl: SEECHEN_WEBPAGE_CONFIG.API.BASE_URL,
+            ...options,
+        });
+    },
+
     /**
      * Loads a JSON resource.
      * @param {string} path
@@ -222,7 +201,9 @@ export const SEECHEN_RESOURCE = {
             const response = await fetchResource(path, options);
             return await response.json();
         } catch (error) {
-            logger.error(`Failed to load JSON resource: ${path}`, error);
+            if (!options.signal?.aborted) {
+                logger.error(`Failed to load JSON resource: ${path}`, error);
+            }
             throw error;
         }
     },
@@ -238,7 +219,9 @@ export const SEECHEN_RESOURCE = {
             const response = await fetchResource(path, options);
             return await response.text();
         } catch (error) {
-            logger.error(`Failed to load text resource: ${path}`, error);
+            if (!options.signal?.aborted) {
+                logger.error(`Failed to load text resource: ${path}`, error);
+            }
             throw error;
         }
     },

@@ -14,10 +14,12 @@
  * @fileoverview Persistent application Shell lifecycle manager.
  */
 
-import { SEECHEN_FOOTER } from '../components/footer.js';
-import { SEECHEN_NAVIGATION } from '../components/navigation.js';
-import { SEECHEN_LANGUAGE } from '../services/language-service.js';
-import { logger } from '../util/logger.js';
+import { SEECHEN_FOOTER } from './components/footer.js';
+import { SEECHEN_NAVIGATION } from './components/navigation.js';
+import { SEECHEN_WEBPAGE_CONFIG } from './config/app-config.js';
+import { SEECHEN_I18N } from './services/i18n-service.js';
+import { SEECHEN_LANGUAGE } from './services/language-service.js';
+import { logger } from './util/logger.js';
 
 let languageCleanup = null;
 
@@ -34,6 +36,7 @@ export const SEECHEN_SHELL_MANAGER = {
      * @return {!Promise<void>}
      */
     async render(initialRoute) {
+        await SEECHEN_I18N.loadNamespaces(SEECHEN_WEBPAGE_CONFIG.APP_SHELL.I18N);
         await Promise.all([
             SEECHEN_NAVIGATION.render(initialRoute),
             SEECHEN_FOOTER.render(initialRoute),

@@ -14,6 +14,7 @@
  * @fileoverview Lightweight Virtual DOM for SeeChen Website.
  */
 
+import { SEECHEN_COMPONENTS } from './component-registry.js';
 import { SEECHEN_I18N } from '../services/i18n-service.js';
 
 /**
@@ -33,8 +34,8 @@ import { SEECHEN_I18N } from '../services/i18n-service.js';
  * @property {!Array<VNode|string>} children
  */
 
-const COMPONENTS = {};
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
+const MATH_NAMESPACE = 'http://www.w3.org/1998/Math/MathML';
 
 /**
  * Checks whether a value is a plain object.
@@ -61,6 +62,7 @@ function isVNode(value) {
  * @return {string}
  */
 function resolveDomNamespace(tag, currentNamespace = '') {
+    if (tag === 'math' || currentNamespace === MATH_NAMESPACE) return MATH_NAMESPACE;
     if (tag === 'svg') {
         return SVG_NAMESPACE;
     }
@@ -92,7 +94,7 @@ function createDomElement(tag, namespace = '') {
  * @return {string}
  */
 function getParentDomNamespace(parent) {
-    return parent.namespaceURI === SVG_NAMESPACE ? SVG_NAMESPACE : '';
+    return [SVG_NAMESPACE, MATH_NAMESPACE].includes(parent.namespaceURI) ? parent.namespaceURI : '';
 }
 
 /**
@@ -202,17 +204,6 @@ function diffProps(oldProps, newProps) {
 }
 
 export const vDom = {
-    components: COMPONENTS,
-
-    /**
-     * Registers a component layout.
-     * @param {string} name
-     * @param {!LayoutConfig} layout
-     */
-    registerComponent(name, layout) {
-        COMPONENTS[name] = layout;
-    },
-
     /**
      * Creates a virtual DOM tree from layout config.
      * @param {!LayoutConfig|string} layoutConfig
@@ -236,8 +227,8 @@ export const vDom = {
             throw new TypeError('Layout config must include a tag.');
         }
 
-        if (component && COMPONENTS[component]) {
-            const componentLayout = COMPONENTS[component];
+        const componentLayout = component && SEECHEN_COMPONENTS.get(component);
+        if (componentLayout) {
             const mergedProps = mergeProps(componentLayout.props || {}, props);
             const componentTextNamespace =
                 lang || componentLayout.lang || textNamespace;
@@ -274,7 +265,7 @@ export const vDom = {
     createElement(tag, props = {}, lang = '', children = []) {
         return {
             tag,
-            props,
+            props: { ...props },
             lang,
             children,
         };
@@ -324,11 +315,11 @@ export const vDom = {
             return patches;
         }
 
-        if (typeof oldNode === 'string' || typeof newNode === 'string') {
+        if (typeof oldNode === 'string' && typeof newNode === 'string') {
             if (oldNode !== newNode) {
                 patches.push({
                     type: 'TEXT',
-                    text: String(newNode),
+                    text: newNode,
                 });
             }
 

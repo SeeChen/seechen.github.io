@@ -14,83 +14,45 @@
  * @fileoverview Language preference detection and persistence utility.
  */
 
+import { SEECHEN_WEBPAGE_CONFIG } from '../config/app-config.js';
 import { logger } from './logger.js';
 
-export const SEECHEN_DEFAULT_LOCALE = 'en_US';
-export const SEECHEN_SUPPORTED_LOCALES = Object.freeze(['zh_CN', 'en_US']);
+const config = SEECHEN_WEBPAGE_CONFIG.LANGUAGE;
+export const SEECHEN_DEFAULT_LOCALE = config.DEFAULT;
+export const SEECHEN_SUPPORTED_LOCALES = config.SUPPORTED;
 
-const LANGUAGE_COOKIE_NAME = 'userLanguage';
-const COOKIE_MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
+const LANGUAGE_COOKIE_NAME = config.COOKIE;
+const COOKIE_MAX_AGE_SECONDS = config.COOKIE_DAYS * 24 * 60 * 60;
+
+const localeKey = value => value.replaceAll('_', '-').toLowerCase();
+const locales = new Map(SEECHEN_SUPPORTED_LOCALES.map(locale => [localeKey(locale), locale]));
+for (const [alias, locale] of Object.entries(config.ALIASES)) {
+    if (SEECHEN_SUPPORTED_LOCALES.includes(locale)) locales.set(localeKey(alias), locale);
+}
+
+function knownLocale(language) {
+    return typeof language === 'string' && locales.get(localeKey(language.trim()));
+}
+
+export function languageName(locale, displayLocale = locale) {
+    return new Intl.DisplayNames([displayLocale.replaceAll('_', '-')], {type: 'language'})
+        .of(locale.split('_')[0]);
+}
 
 export class UserLanguage {
-    /**
-     * Formats a language identifier as a supported locale.
-     * @param {string} language
-     * @return {string}
-     */
-    #formatLocale(language) {
-        let locale = language.replaceAll('-', '_');
-        logger.debug(`Language input: ${language} | Locale: ${locale}`);
-
-        const parts = locale.split('_');
-        if (parts.length === 2) {
-            locale = `${parts[0]}_${parts[1].toUpperCase()}`;
-        }
-
-        const supported = this.#isSupportedLocale(locale) ?
-            locale :
-            SEECHEN_DEFAULT_LOCALE;
-        logger.debug(`Formatted locale: ${supported}`);
-        return supported;
-    }
-
-    /**
-     * Checks whether a locale is supported.
-     * @param {string} locale
-     * @return {boolean}
-     */
-    #isSupportedLocale(locale) {
-        return SEECHEN_SUPPORTED_LOCALES.includes(locale);
-    }
-
-    /**
-     * Normalizes a language value to a supported locale.
-     * @param {*} language
-     * @return {string}
-     */
     normalizeLocale(language) {
-        if (typeof language !== 'string' || !language.trim()) {
-            return SEECHEN_DEFAULT_LOCALE;
-        }
-
-        return this.#formatLocale(language.trim());
+        return knownLocale(language) || SEECHEN_DEFAULT_LOCALE;
     }
 
-    /**
-     * Gets the user language from the cookie or browser settings.
-     * @return {string}
-     */
     getLanguage() {
-        const cookieMatch = document.cookie.match(
-            new RegExp(`${LANGUAGE_COOKIE_NAME}=([^;]+)`),
-        );
-
-        let detected;
-        if (cookieMatch) {
-            logger.info(`User language from cookie: ${cookieMatch[1]}`);
-            if (this.#isSupportedLocale(cookieMatch[1])) {
-                logger.debug(`User language is supported: ${cookieMatch[1]}`);
-                return cookieMatch[1];
-            }
-            logger.warn(`User language is not supported: ${cookieMatch[1]}`);
-            detected = SEECHEN_DEFAULT_LOCALE;
-        } else {
-            detected = this.#formatLocale(navigator.language);
-            logger.info(`User language from browser: ${detected}`);
-        }
-
-        this.setLanguage(detected);
-        return detected;
+        const cookies = document.cookie.split(';').map(part => part.trim());
+        const read = name => cookies.find(part => part.startsWith(name + '='))?.slice(name.length + 1);
+        const cookie = read(LANGUAGE_COOKIE_NAME);
+        // The previous site indexes its dictionaries with the unchanged two-letter cookie.
+        const locale = knownLocale(cookie) || knownLocale(read(config.LEGACY_COOKIE)) ||
+            this.normalizeLocale(navigator.language);
+        if (locale !== cookie) this.setLanguage(locale);
+        return locale;
     }
 
     /**

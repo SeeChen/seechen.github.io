@@ -72,16 +72,17 @@ function getComponentConfig(name) {
  * Loads and caches a layout JSON file.
  * @param {string} cacheKey
  * @param {string} path
+ * @param {AbortSignal=} signal
  * @return {!Promise<!Object>}
  */
-async function loadLayout(cacheKey, path) {
+async function loadLayout(cacheKey, path, signal) {
     if (LAYOUT_CACHE.has(cacheKey)) {
         logger.debug(`Layout already loaded: ${cacheKey}`);
         return LAYOUT_CACHE.get(cacheKey);
     }
 
     logger.debug(`Loading layout: ${cacheKey} (${path})`);
-    const layout = await SEECHEN_RESOURCE.getJson(path);
+    const layout = await SEECHEN_RESOURCE.getJson(path, {signal});
     LAYOUT_CACHE.set(cacheKey, layout);
     return layout;
 }
@@ -90,9 +91,10 @@ export const SEECHEN_LAYOUT = {
     /**
      * Loads a page or global layout.
      * @param {string} name
+     * @param {AbortSignal=} signal
      * @return {!Promise<!Object>}
      */
-    async getPageLayout(name) {
+    async getPageLayout(name, signal) {
         const layoutName = normalizeLayoutName(name);
         const path = getLayoutPath(
             SEECHEN_WEBPAGE_CONFIG.REGISTRY.PAGES_LAYOUT,
@@ -100,7 +102,7 @@ export const SEECHEN_LAYOUT = {
             'page',
         );
 
-        return loadLayout(`page:${layoutName}`, path);
+        return loadLayout(`page:${layoutName}`, path, signal);
     },
 
     /**
@@ -128,13 +130,6 @@ export const SEECHEN_LAYOUT = {
      * Clears the in-memory layout cache.
      */
     clearCache() {
-        // AI always Suggestion me to intergate
-        // I don't think this is a good idea
-        // because it will clear all the cache
-        // which may cause performance issues.
-        
-        // This is intentionally kept for debugging and controlled resets only.
-        // Clearing all layout cache during normal navigation can hurt performance.
         LAYOUT_CACHE.clear();
     },
 };

@@ -137,6 +137,10 @@ function normalizeArea(area) {
         );
     }
 
+    const {LEGACY_SUBDIVISIONS: legacy = []} = area;
+    if (!Array.isArray(legacy) || legacy.some(name => !isNonEmptyString(name) || !/^[a-z]+$/i.test(name))) {
+        throw new TypeError(`Travel area ${area.ID} has invalid LEGACY_SUBDIVISIONS.`);
+    }
     const subdivisions = area.SUBDIVISIONS.map((subdivision) => {
         return normalizeSubdivision(subdivision, area.ID);
     });
@@ -162,6 +166,7 @@ function normalizeArea(area) {
             NUMERIC_CODE: area.NUMERIC_CODE,
             SLUG: area.SLUG,
             ALIASES: [...area.ALIASES],
+            LEGACY_SUBDIVISIONS: legacy.map(name => name.toLowerCase()),
             NAME_KEY: area.NAME_KEY,
             BOUNDARY: area.BOUNDARY,
             INDEX: area.INDEX,
@@ -240,6 +245,7 @@ function normalizeWorldCatalog(config, geography) {
     return freezeSeeChenObject({
         areas,
         areasById,
+        availableAreaIds: new Set(areas.filter(area => area.PHOTO_COUNT > 0).map(area => area.ID)),
         availableSubdivisionIds,
     });
 }
@@ -300,6 +306,9 @@ function normalizeAreaCatalog(config, area) {
             return total + subdivision.PHOTO_COUNT;
         }, 0),
         subdivisions,
+        availableSubdivisionIds: new Set(subdivisions
+            .filter(item => item.PHOTO_COUNT > 0)
+            .map(item => item.ID)),
         subdivisionsById: new Map(
             subdivisions.map((subdivision) => {
                 return [subdivision.ID, subdivision];
@@ -485,12 +494,11 @@ function normalizePhotoDetail(config, photoId) {
         !isPlainObject(config) ||
         config.ID !== photoId ||
         !isNonEmptyString(config.TITLE_KEY) ||
-        !isNonEmptyString(config.DESCRIPTION_KEY) ||
+        (config.DESCRIPTION_KEY != null && !isNonEmptyString(config.DESCRIPTION_KEY)) ||
         !isNonEmptyString(config.IMAGE) ||
         typeof config.CAPTURED_AT !== 'string' ||
-        !isPlainObject(location) ||
-        !Number.isFinite(location.LATITUDE) ||
-        !Number.isFinite(location.LONGITUDE) ||
+        (location != null && (!isPlainObject(location) ||
+            !Number.isFinite(location.LATITUDE) || !Number.isFinite(location.LONGITUDE))) ||
         !isPlainObject(camera) ||
         ['MODEL', 'LENS', 'FOCAL_LENGTH', 'APERTURE', 'SHUTTER_SPEED']
             .some((key) => typeof camera[key] !== 'string') ||
@@ -510,10 +518,10 @@ function normalizePhotoDetail(config, photoId) {
         descriptionKey: config.DESCRIPTION_KEY,
         image: config.IMAGE,
         capturedAt: config.CAPTURED_AT,
-        location: {
+        location: location ? {
             latitude: location.LATITUDE,
             longitude: location.LONGITUDE,
-        },
+        } : null,
         camera: {
             model: camera.MODEL,
             lens: camera.LENS,
@@ -630,7 +638,7 @@ function normalizeMapGroups(groups, areasById) {
  * @param {*} config
  * @return {!Object}
  */
-function normalizeGeography(config) {
+export function normalizeGeography(config) {
     if (
         !isPlainObject(config) ||
         !isPlainObject(config.STANDARD) ||
@@ -687,9 +695,10 @@ function normalizeGeography(config) {
  * Resolves URL aliases to canonical Travel page state.
  * @param {!Object} geography
  * @param {!Object=} params
+ * @param {!Set<string>=} availableSubdivisionIds Published albums, once the catalog is loaded.
  * @return {!Object}
  */
-export function resolveTravelRoute(geography, params = {}) {
+export function resolveTravelRoute(geography, params = {}, availableSubdivisionIds) {
     const rawAreaId = params.areaId || '';
     const rawSubdivisionId = params.subdivisionId || '';
 
@@ -714,7 +723,14 @@ export function resolveTravelRoute(geography, params = {}) {
         });
     }
 
-    if (!rawSubdivisionId) {
+    const aliases = geography.subdivisionAliases.get(area.ID);
+    const subdivision = aliases.get(normalizeAlias(rawSubdivisionId));
+    // A published album always wins. Only the former site's country/name pairs
+    // can fall back to the parent map, never a photo or an arbitrary unknown name.
+    const legacyParent = !params.photoId && rawAreaId.toUpperCase() === area.ID &&
+        isNonEmptyString(rawSubdivisionId) && area.LEGACY_SUBDIVISIONS.includes(rawSubdivisionId.toLowerCase()) &&
+        (!subdivision || (availableSubdivisionIds && !availableSubdivisionIds.has(subdivision.ID)));
+    if (!rawSubdivisionId || legacyParent) {
         return freezeSeeChenObject({
             valid: true,
             view: SEECHEN_TRAVEL_VIEW.AREA,
@@ -722,9 +738,6 @@ export function resolveTravelRoute(geography, params = {}) {
             subdivision: null,
         });
     }
-
-    const aliases = geography.subdivisionAliases.get(area.ID);
-    const subdivision = aliases.get(normalizeAlias(rawSubdivisionId)) || null;
 
     if (!subdivision) {
         return freezeSeeChenObject({
@@ -780,7 +793,7 @@ export class SeeChenTravelRepository {
     async load(options = {}) {
         logger.debug(`Loading Travel geography: ${this.geographyPath}`);
 
-        const config = await SEECHEN_RESOURCE.getJson(this.geographyPath, {
+        const config = await SEECHEN_RESOURCE.getContentJson(this.geographyPath, {
             signal: options.signal || null,
         });
         const geography = normalizeGeography(config);
@@ -811,7 +824,7 @@ export class SeeChenTravelAreaRepository {
         }
 
         logger.debug(`Loading Travel world catalog: ${geography.areaIndex}`);
-        const config = await SEECHEN_RESOURCE.getJson(geography.areaIndex, {
+        const config = await SEECHEN_RESOURCE.getContentJson(geography.areaIndex, {
             signal: options.signal || null,
         });
         return normalizeWorldCatalog(config, geography);
@@ -829,7 +842,7 @@ export class SeeChenTravelAreaRepository {
         }
 
         logger.debug(`Loading Travel area catalog: ${area.INDEX}`);
-        const config = await SEECHEN_RESOURCE.getJson(area.INDEX, {
+        const config = await SEECHEN_RESOURCE.getContentJson(area.INDEX, {
             signal: options.signal || null,
         });
         return normalizeAreaCatalog(config, area);
@@ -850,7 +863,7 @@ export class SeeChenTravelAreaRepository {
         }
 
         logger.debug(`Loading Travel gallery index: ${catalogEntry.INDEX}`);
-        const config = await SEECHEN_RESOURCE.getJson(catalogEntry.INDEX, {
+        const config = await SEECHEN_RESOURCE.getContentJson(catalogEntry.INDEX, {
             signal: options.signal || null,
         });
         return normalizeGalleryIndex(config, subdivision.ID);
@@ -876,7 +889,7 @@ export class SeeChenTravelAreaRepository {
         const path = gallery.pages[pageNumber - 1];
 
         logger.debug(`Loading Travel gallery page: ${path}`);
-        const config = await SEECHEN_RESOURCE.getJson(path, {
+        const config = await SEECHEN_RESOURCE.getContentJson(path, {
             signal: options.signal || null,
         });
         return normalizeGalleryPage(config, pageNumber);
@@ -898,7 +911,7 @@ export class SeeChenTravelAreaRepository {
         logger.debug(
             `Loading Travel gallery filters: ${gallery.filtersPath}`,
         );
-        const config = await SEECHEN_RESOURCE.getJson(gallery.filtersPath, {
+        const config = await SEECHEN_RESOURCE.getContentJson(gallery.filtersPath, {
             signal: options.signal || null,
         });
         return normalizeGalleryFilters(config, gallery);
@@ -921,7 +934,7 @@ export class SeeChenTravelAreaRepository {
         }
 
         logger.debug(`Loading Travel photo detail: ${path}`);
-        const config = await SEECHEN_RESOURCE.getJson(path, {
+        const config = await SEECHEN_RESOURCE.getContentJson(path, {
             signal: options.signal || null,
         });
 

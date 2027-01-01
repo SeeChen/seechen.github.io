@@ -361,6 +361,10 @@ function attachPlayer(video, config, options = {}) {
 
     /** Updates visible and machine-readable player state. */
     function setState(state, message = null) {
+        if (isDetached) {
+            return;
+        }
+
         const resolvedMessage = message ?? playerConfig.resolveText(state);
         const previousState = currentState || null;
         video.dataset.seechenMediaState = state;
@@ -593,9 +597,9 @@ function attachPlayer(video, config, options = {}) {
             });
 
         } catch (error) {
+            // A timeout while reading the response body can also be an AbortError.
             const wasCancelled = controller.signal.aborted ||
-                pendingSegmentIndex !== null ||
-                error?.name === 'AbortError';
+                pendingSegmentIndex !== null;
 
             if (!wasCancelled) {
                 setState('error');
@@ -710,6 +714,14 @@ function attachPlayer(video, config, options = {}) {
         video.load();
     }
 
+    /** Releases the temporary MediaSource URL once the video has taken it. */
+    function releaseObjectUrl() {
+        if (objectUrl) {
+            URL.revokeObjectURL(objectUrl);
+            objectUrl = '';
+        }
+    }
+
     /** Initializes the constrained MSE playback path. */
     async function initializeMse() {
         if (
@@ -733,6 +745,7 @@ function attachPlayer(video, config, options = {}) {
             { signal: controller.signal },
         );
         const source = await response.text();
+        controller.signal.throwIfAborted();
 
         playlist = parsePlaylist(source, response.url);
         logger.info('fMP4 VOD playlist loaded.', {
@@ -744,10 +757,14 @@ function attachPlayer(video, config, options = {}) {
         mediaSource = new MediaSource();
         objectUrl = URL.createObjectURL(mediaSource);
 
-        video.src = objectUrl;
-        video.load();
-
-        await waitForEvent(mediaSource, 'sourceopen', controller.signal);
+        try {
+            video.src = objectUrl;
+            video.load();
+            await waitForEvent(mediaSource, 'sourceopen', controller.signal);
+        } finally {
+            releaseObjectUrl();
+        }
+        controller.signal.throwIfAborted();
         logger.debug('fMP4 VOD MediaSource opened.', {
             readyState: mediaSource.readyState,
         });
@@ -777,6 +794,7 @@ function attachPlayer(video, config, options = {}) {
         setState('loading');
         initializePromise = Promise.resolve()
             .then(() => {
+                controller.signal.throwIfAborted();
                 if (video.canPlayType(HLS_MIME_TYPE)) {
                     initializeNativeHls();
                     return;
@@ -832,11 +850,7 @@ function attachPlayer(video, config, options = {}) {
 
         video.removeAttribute('src');
         video.load();
-
-        if (objectUrl) {
-            URL.revokeObjectURL(objectUrl);
-            objectUrl = '';
-        }
+        releaseObjectUrl();
     }
 
     video.poster = playerConfig.poster;

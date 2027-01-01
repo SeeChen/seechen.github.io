@@ -15,6 +15,7 @@
  */
 
 import { SEECHEN_WEBPAGE_CONTEXT } from '../core/app-context.js';
+import { SEECHEN_WEBPAGE_CONFIG } from '../config/app-config.js';
 import { EventAgent } from '../middleware/eventAgent.js';
 import {
     SEECHEN_DEFAULT_LOCALE,
@@ -40,16 +41,6 @@ function updateRuntimeLocale(locale) {
 }
 
 /**
- * Gets namespaces already used by the active locale.
- * @param {string} locale
- * @return {!Array<string>}
- */
-function getLoadedNamespaces(locale) {
-    const translations = SEECHEN_WEBPAGE_CONTEXT.LANGUAGE.TRANSLATIONS;
-    return Object.keys(translations[locale] || {});
-}
-
-/**
  * Applies one queued language change after its resources are ready.
  * @param {string} nextLocale
  * @return {!Promise<!Object>}
@@ -68,10 +59,20 @@ async function applyLocale(nextLocale) {
         });
     }
 
-    const namespaces = getLoadedNamespaces(previousLocale);
-    await Promise.all(namespaces.map((namespace) => {
-        return SEECHEN_I18N.loadNamespace(namespace, nextLocale);
-    }));
+    // A navigation can finish while the requested language is loading.
+    const page = SEECHEN_WEBPAGE_CONTEXT.PAGE;
+    for (;;) {
+        const namespaces = page.I18N;
+        try {
+            await SEECHEN_I18N.loadNamespaces([
+                ...SEECHEN_WEBPAGE_CONFIG.APP_SHELL.I18N,
+                ...namespaces,
+            ], nextLocale);
+        } catch (error) {
+            if (namespaces === page.I18N) throw error;
+        }
+        if (namespaces === page.I18N) break;
+    }
 
     updateRuntimeLocale(nextLocale);
     userLanguage.setLanguage(nextLocale);

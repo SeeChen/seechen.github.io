@@ -201,7 +201,7 @@ export class SeeChenTravelMapRepository {
 
         logger.debug(`Loading Travel map boundaries: ${path}`);
 
-        const collection = await SEECHEN_RESOURCE.getJson(path, {
+        const collection = await SEECHEN_RESOURCE.getContentJson(path, {
             signal: options.signal || null,
         });
         const mapData = normalizeCollection(collection);

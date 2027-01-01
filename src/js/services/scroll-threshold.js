@@ -142,20 +142,10 @@ function stopListeningWhenIdle() {
 
 export const SEECHEN_SCROLL_THRESHOLD = {
     /**
-     * Gets the current initial state for threshold options.
-     * @param {!Object} options
-     * @return {string}
-     */
-    getPosition(options) {
-        validateOptions(options);
-        return resolveInitialPosition(options);
-    },
-
-    /**
      * Subscribes to discrete threshold state changes.
      * @param {!Object} options
      * @param {Function} listener
-     * @return {Function}
+     * @return {{position: string, unsubscribe: Function}}
      */
     subscribe(options, listener) {
         validateOptions(options);
@@ -174,9 +164,12 @@ export const SEECHEN_SCROLL_THRESHOLD = {
         SUBSCRIPTIONS.add(subscription);
         startListening();
 
-        return () => {
-            SUBSCRIPTIONS.delete(subscription);
-            stopListeningWhenIdle();
+        return {
+            position: subscription.position,
+            unsubscribe() {
+                SUBSCRIPTIONS.delete(subscription);
+                stopListeningWhenIdle();
+            },
         };
     },
 };

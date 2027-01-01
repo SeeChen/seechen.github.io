@@ -17,7 +17,33 @@
 import { freezeSeeChenObject } from '../util/type.js';
 
 export const SEECHEN_WEBPAGE_CONFIG = freezeSeeChenObject({
+    LANGUAGE: {
+        DEFAULT: 'en_US',
+        SUPPORTED: ['zh_CN', 'en_US'],
+        ALIASES: {
+            en: 'en_US',
+            zh: 'zh_CN',
+            'zh-SG': 'zh_CN',
+            'zh-MY': 'zh_CN',
+            'zh-Hans': 'zh_CN',
+            'zh-Hans-CN': 'zh_CN',
+            'zh-Hans-SG': 'zh_CN',
+            'zh-Hans-MY': 'zh_CN',
+        },
+        COOKIE: 'amberLanguage',
+        LEGACY_COOKIE: 'userLanguage',
+        COOKIE_DAYS: 30,
+    },
+
+    MARKDOWN: {
+        GFM: true,
+        MATH: true,
+        HIGHLIGHT: true,
+    },
+
     API: {
+        // Empty serves the configured content paths locally. An API prefix may
+        // include a version directory. Absolute endpoint URLs take precedence.
         BASE_URL: '',
         TIMEOUT_MS: 15000,
     },
@@ -27,6 +53,11 @@ export const SEECHEN_WEBPAGE_CONFIG = freezeSeeChenObject({
     },
 
     RESPONSIVE: {
+        VIEWPORT: {
+            MOBILE: 'MOBILE',
+            TABLET: 'TABLET',
+            DESKTOP: 'DESKTOP',
+        },
         BREAKPOINTS: {
             TABLET_MIN_WIDTH: 768,
             DESKTOP_MIN_WIDTH: 1200,
@@ -39,6 +70,11 @@ export const SEECHEN_WEBPAGE_CONFIG = freezeSeeChenObject({
         PAGES_LAYOUT: {
             LOADING: '/public/layouts/global/loading.json',
             HOME: '/public/layouts/pages/home.json',
+            PROJECTS: '/public/layouts/pages/projects.json',
+            PROJECT_STORY: '/public/layouts/pages/project-story.json',
+            ARTICLES: '/public/layouts/pages/articles.json',
+            ARTICLE: '/public/layouts/pages/article.json',
+            ABOUT: '/public/layouts/pages/about.json',
             TRAVEL: '/public/layouts/pages/travel.json',
             NOT_FOUND: '/public/layouts/pages/not-found.json',
         },
@@ -67,10 +103,14 @@ export const SEECHEN_WEBPAGE_CONFIG = freezeSeeChenObject({
             ROOT: '/public/i18n',
             LOADING: 'general/loading',
             SHELL: 'general/shell',
+            MARKDOWN: 'general/markdown',
             FOOTER: 'general/footer',
             MEDIA_PLAYER: 'general/media-player',
             HOME: 'pages/home',
             HOME_TRAVEL: 'pages/home/travel',
+            PROJECTS: 'pages/projects',
+            ARTICLES: 'pages/articles',
+            ABOUT: 'pages/about',
             TRAVEL: 'pages/travel',
         },
 
@@ -81,7 +121,14 @@ export const SEECHEN_WEBPAGE_CONFIG = freezeSeeChenObject({
         },
     },
 
+    NAVIGATION_VARIANTS: {
+        EDITORIAL: 'EDITORIAL',
+        GLOBE: 'GLOBE',
+        DEFAULT: 'DEFAULT',
+    },
+
     APP_SHELL: {
+        I18N: ['LOADING', 'SHELL', 'FOOTER'],
         REGIONS: {
             LOADING: {
                 SELECTOR: '#componentLoading',
@@ -111,9 +158,36 @@ export const SEECHEN_WEBPAGE_CONFIG = freezeSeeChenObject({
             LAYOUT: 'HOME',
             STYLE: '/src/style/pages/home.css',
             SCRIPT: '/src/js/pages/home.js',
-            COMPONENTS: ['MEDIA_PLAYER'],
-            I18N: ['HOME', 'HOME_TRAVEL'],
+            I18N: ['HOME'],
             EVENT_SCOPE: 'PAGE:HOME',
+        },
+
+        PROJECTS: {
+            REGION: 'BODY',
+            LAYOUT: 'PROJECTS',
+            STYLE: '/src/style/pages/projects.css',
+            SCRIPT: '/src/js/pages/projects.js',
+            I18N: ['PROJECTS'],
+            EVENT_SCOPE: 'PAGE:PROJECTS',
+            SWIPE_THRESHOLD_PX: 48,
+        },
+
+        ARTICLES: {
+            REGION: 'BODY',
+            LAYOUT: 'ARTICLES',
+            STYLE: '/src/style/pages/articles.css',
+            SCRIPT: '/src/js/pages/articles.js',
+            I18N: ['ARTICLES', 'MARKDOWN'],
+            EVENT_SCOPE: 'PAGE:ARTICLES',
+        },
+
+        ABOUT: {
+            REGION: 'BODY',
+            LAYOUT: 'ABOUT',
+            STYLE: '/src/style/pages/about.css',
+            SCRIPT: '/src/js/pages/about.js',
+            I18N: ['ABOUT', 'MARKDOWN'],
+            EVENT_SCOPE: 'PAGE:ABOUT',
         },
 
         LOADING: {
@@ -121,6 +195,7 @@ export const SEECHEN_WEBPAGE_CONFIG = freezeSeeChenObject({
             LAYOUT: 'LOADING',
             STYLE: '/src/style/pages/loading.css',
             SCRIPT: '',
+            COMPONENTS: ['LOADING_DOT'],
             I18N: ['LOADING'],
             EVENT_SCOPE: 'PAGE:LOADING',
         },
@@ -138,8 +213,8 @@ export const SEECHEN_WEBPAGE_CONFIG = freezeSeeChenObject({
         NOT_FOUND: {
             REGION: 'BODY',
             LAYOUT: 'NOT_FOUND',
-            STYLE: '',
-            SCRIPT: '',
+            STYLE: '/src/style/pages/not-found.css',
+            SCRIPT: '/src/js/pages/not-found.js',
             I18N: [],
             EVENT_SCOPE: 'PAGE:NOT_FOUND',
         },

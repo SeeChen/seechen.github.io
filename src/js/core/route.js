@@ -17,10 +17,12 @@
 import { SEECHEN_WEBPAGE_CONFIG } from '../config/app-config.js';
 import { logger } from '../util/logger.js';
 
+const ROUTE_PARAMETER = /:([a-zA-Z][a-zA-Z0-9_]*)/g;
 const OPTIONAL_TRAILING_SLASH = '/?$';
 const SEECHEN_HISTORY_STATE_KEY = 'seechenRouteHistory';
 let routerConfig = null;
 let routeHandler = null;
+let historyPath = '';
 
 /**
  * Gets the initialized Router configuration.
@@ -39,7 +41,7 @@ function getRouterConfig() {
  * @param {string} path
  * @return {string}
  */
-function decodePath(path) {
+export function decodePath(path) {
     try {
         return decodeURIComponent(path);
     } catch (error) {
@@ -49,13 +51,22 @@ function decodePath(path) {
 }
 
 /**
- * Removes query strings and hash fragments from a path.
+ * Keep query strings for page state, outside the route pattern and its parameters.
  * @param {string} path
- * @return {string}
+ * @return {{originalPath: string, search: string}}
  */
-function cleanPath(path) {
-    const clean = String(path || '/').split(/[?#]/)[0] || '/';
-    return clean.startsWith('/') ? clean : `/${clean}`;
+function splitPath(path) {
+    const [value] = String(path || '/').split('#');
+    const index = value.indexOf('?');
+    const pathname = index < 0 ? value : value.slice(0, index);
+    return {
+        originalPath: pathname.startsWith('/') ? pathname : '/' + pathname,
+        search: index < 0 ? '' : value.slice(index),
+    };
+}
+
+function currentPath() {
+    return window.location.pathname + (window.location.search || '');
 }
 
 /**
@@ -94,14 +105,13 @@ function getHistoryMetadata() {
  */
 function createHistoryState(path, routePath, replace) {
     const currentMetadata = getHistoryMetadata();
-    const currentPath = cleanPath(window.location.pathname);
-    const currentRoutePath = router.matchRoute(currentPath).normalizedPath;
+    const current = router.matchRoute(currentPath());
     const previousPath = replace ?
         currentMetadata?.previousPath || '' :
-        currentPath;
+        current.originalPath + current.search;
     const previousRoutePath = replace ?
         currentMetadata?.previousRoutePath || '' :
-        currentRoutePath;
+        current.normalizedPath + current.search;
 
     return {
         ...(replace ? window.history.state || {} : {}),
@@ -122,8 +132,9 @@ function initializeHistoryState() {
         return;
     }
 
-    const path = cleanPath(window.location.pathname);
-    const routePath = router.matchRoute(path).normalizedPath;
+    const path = currentPath();
+    const current = router.matchRoute(path);
+    const routePath = current.normalizedPath + current.search;
 
     window.history.replaceState(
         {
@@ -198,7 +209,7 @@ function pathToRegex(routePath) {
 
     const pattern = routePath
         .replace(/\/+$/, '')
-        .replace(/:[a-zA-Z][a-zA-Z0-9_]*/g, '([^/]+)');
+        .replace(ROUTE_PARAMETER, '([^/]+)');
 
     return new RegExp(`^${pattern || '/'}${OPTIONAL_TRAILING_SLASH}`);
 }
@@ -209,7 +220,7 @@ function pathToRegex(routePath) {
  * @return {!Array<string>}
  */
 function getParamNames(routePath) {
-    return [...routePath.matchAll(/:([a-zA-Z][a-zA-Z0-9_]*)/g)].map((match) => match[1]);
+    return [...routePath.matchAll(ROUTE_PARAMETER)].map((match) => match[1]);
 }
 
 /**
@@ -248,7 +259,6 @@ function createRouteResult(route, params, originalPath, normalizedPath, isFallba
         activeMenu: route.ACTIVE_MENU || route.NAME,
         navigation: route.NAVIGATION || null,
         shell: route.SHELL || {},
-        data: route.DATA || {},
         params,
         originalPath,
         normalizedPath,
@@ -283,6 +293,8 @@ function getNotFoundRoute(originalPath, normalizedPath) {
 }
 
 export const router = {
+    currentPath,
+
     /**
      * Initializes the Router with manifest-provided route data.
      * @param {!Object} manifestRouterConfig
@@ -296,8 +308,26 @@ export const router = {
             ...SEECHEN_WEBPAGE_CONFIG.ROUTER,
             ...manifestRouterConfig,
         };
+        historyPath = currentPath();
         initializeHistoryState();
+        if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
         logger.info(`Router initialized with ${routerConfig.ROUTES.length} routes.`);
+    },
+
+    /** Builds a link from the same manifest pattern used to match it. */
+    pathFor(routeName, params = {}) {
+        const route = findRouteByName(routeName);
+        if (!route || route.PATH === '*') {
+            throw new Error(`Missing route path: ${routeName}`);
+        }
+
+        return route.PATH.replace(ROUTE_PARAMETER, (token, name) => {
+            const value = params[name];
+            if (value == null || value === '') {
+                throw new Error(`Missing route parameter: ${routeName}.${name}`);
+            }
+            return encodeURIComponent(value);
+        });
     },
 
     /**
@@ -318,7 +348,7 @@ export const router = {
     },
 
     /**
-     * Registers a route result handler.
+     * Registers a handler that commits history when the destination is visible.
      * @param {Function} handler
      */
     setRouteHandler(handler) {
@@ -335,27 +365,39 @@ export const router = {
         const config = getRouterConfig();
         const replace = options.replace || false;
         const executed = options.executed !== false;
-        const originalPath = cleanPath(path);
-        const routeResult = router.matchRoute(originalPath);
+        const routeResult = router.matchRoute(path);
+        const routePath = routeResult.normalizedPath + routeResult.search;
         const targetPath = config.PRESERVE_ORIGINAL_URL ?
-            originalPath :
-            routeResult.normalizedPath;
+            routeResult.originalPath + routeResult.search : routePath;
+        // Fragments belong to the address, outside the route's history identity.
+        const fragment = String(path).match(/#.*$/)?.[0] || '';
         const historyMethod = replace ? 'replaceState' : 'pushState';
 
-        window.history[historyMethod](
-            createHistoryState(
-                targetPath,
-                routeResult.normalizedPath,
-                replace,
-            ),
-            '',
-            targetPath,
-        );
+        const restore = {scrollY: window.scrollY || 0};
+        if (routeResult.params.slug) restore.detailPath = routeResult.normalizedPath;
+        const commitHistory = () => {
+            if (!replace && (restore.scrollY || restore.detailPath || getHistoryMetadata()?.restore)) {
+                // Native fragment jumps may have created an entry without router metadata.
+                initializeHistoryState();
+                window.history.replaceState({
+                    ...window.history.state,
+                    [SEECHEN_HISTORY_STATE_KEY]: {...getHistoryMetadata(), restore},
+                }, '');
+            }
+            window.history[historyMethod](
+                createHistoryState(targetPath, routePath, replace),
+                '',
+                targetPath + fragment,
+            );
+            historyPath = currentPath();
+        };
 
         if (executed && routeHandler) {
-            await routeHandler(routeResult);
+            const status = await routeHandler(routeResult, commitHistory);
+            return {...routeResult, status};
         }
 
+        commitHistory();
         return routeResult;
     },
 
@@ -369,7 +411,7 @@ export const router = {
         const fallbackRoute = router.matchRoute(fallbackPath);
 
         if (
-            metadata?.previousRoutePath === fallbackRoute.normalizedPath
+            metadata?.previousRoutePath === fallbackRoute.normalizedPath + fallbackRoute.search
         ) {
             logger.debug(
                 `Router returned through browser history: ${fallbackPath}`,
@@ -393,10 +435,13 @@ export const router = {
      */
     async route(path, executed = true) {
         const routeResult = router.matchRoute(path);
+        const entry = getHistoryMetadata();
+        if (entry?.path === path && entry.restore) routeResult.restore = entry.restore;
         logger.debug(`Route matched: ${routeResult.name} | ${routeResult.originalPath}`);
 
         if (executed && routeHandler) {
-            await routeHandler(routeResult);
+            const status = await routeHandler(routeResult);
+            return {...routeResult, status};
         }
 
         return routeResult;
@@ -409,8 +454,9 @@ export const router = {
      */
     matchRoute(path) {
         const config = getRouterConfig();
-        const originalPath = cleanPath(path);
-        const normalizedPath = applyPathAliases(originalPath);
+        const {originalPath, search} = splitPath(path);
+        // Directory hosts append a slash. History identity must still match links from pathFor().
+        const normalizedPath = applyPathAliases(originalPath).replace(/\/$/, '') || '/';
         const routes = config.ROUTES.filter((route) => {
             return route.PATH !== '*' && route.ENABLED !== false;
         });
@@ -419,17 +465,18 @@ export const router = {
             const match = normalizedPath.match(pathToRegex(route.PATH));
 
             if (match) {
-                return createRouteResult(
+                const result = createRouteResult(
                     route,
                     extractParams(route, match),
                     originalPath,
                     normalizedPath,
                     false,
                 );
+                return {...result, search};
             }
         }
 
-        return getNotFoundRoute(originalPath, normalizedPath);
+        return {...getNotFoundRoute(originalPath, normalizedPath), search};
     },
 };
 
@@ -438,7 +485,11 @@ window.addEventListener('popstate', () => {
         return;
     }
 
-    router.route(window.location.pathname).catch((error) => {
+    // Native fragment jumps fire popstate too. Remounting would undo the scroll.
+    const path = currentPath();
+    if (historyPath === path) return;
+    historyPath = path;
+    router.route(path).catch((error) => {
         logger.error('Failed to route browser history change.', error);
     });
 });

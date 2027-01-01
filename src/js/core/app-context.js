@@ -15,27 +15,21 @@
  */
 
 export const SEECHEN_WEBPAGE_CONTEXT = {
+    SITE: null,
+
     LANGUAGE: {
         CURRENT: '',
         TRANSLATIONS: {},
     },
 
+    // Only the committed route and its active dictionaries are shared.
     PAGE: {
-        CURRENT: null,
         CURRENT_ROUTE: null,
-        CURRENT_VDOM: null,
-        CURRENT_REGION: '',
-        STATE: null,
-        ABORT_CONTROLLER: null,
-        EVENT_SCOPE: '',
+        I18N: [],
     },
 
     REGIONS: {
         ELEMENTS: {},
         CURRENT_VDOM: {},
-    },
-
-    COMPONENTS: {
-        REGISTERED: {},
     },
 };

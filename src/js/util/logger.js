@@ -12,9 +12,7 @@
 
 /**
  * @fileoverview Core Logging Utility.
- * Environment-aware logger that suppresses debug logs in production
- * (seechen.com), but allows them in local development and GitHub Pages
- * (seechen.github.io).
+ * Debug output is disabled on the site's configured domain.
  */
 
 const LOG_LEVEL = Object.freeze({
@@ -23,13 +21,12 @@ const LOG_LEVEL = Object.freeze({
 });
 
 class Logger {
-    constructor() {
+    level = LOG_LEVEL.DEBUG;
+
+    setSiteDomain(domain) {
         const hostname = window.location.hostname;
-
-        this.isProduction =
-            hostname === 'seechen.com' || hostname === 'www.seechen.com';
-
-        this.level = this.isProduction ? LOG_LEVEL.INFO : LOG_LEVEL.DEBUG;
+        this.level = hostname === domain || hostname === 'www.' + domain ?
+            LOG_LEVEL.INFO : LOG_LEVEL.DEBUG;
     }
 
     /**

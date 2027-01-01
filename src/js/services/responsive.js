@@ -16,11 +16,7 @@
 
 import { SEECHEN_WEBPAGE_CONFIG } from '../config/app-config.js';
 
-export const SEECHEN_VIEWPORT = Object.freeze({
-    MOBILE: 'MOBILE',
-    TABLET: 'TABLET',
-    DESKTOP: 'DESKTOP',
-});
+export const SEECHEN_VIEWPORT = SEECHEN_WEBPAGE_CONFIG.RESPONSIVE.VIEWPORT;
 
 const BREAKPOINTS = SEECHEN_WEBPAGE_CONFIG.RESPONSIVE.BREAKPOINTS;
 const TABLET_QUERY = window.matchMedia(

@@ -15,15 +15,13 @@
  */
 
 import { SEECHEN_WEBPAGE_CONFIG } from '../config/app-config.js';
-import { SEECHEN_WEBPAGE_CONTEXT } from './app-context.js';
 import { SEECHEN_LAYOUT } from '../repositories/layout-repository.js';
-import { SEECHEN_I18N } from '../services/i18n-service.js';
 import { SEECHEN_RESOURCE } from '../services/resource.js';
 import { logger } from '../util/logger.js';
 import { isNonEmptyString } from '../util/type.js';
-import { vDom } from './vDom.js';
 
-const COMPONENT_LOADERS = new Map();
+const layouts = new Map();
+const pending = new Map();
 
 /**
  * Normalizes a component name.
@@ -38,81 +36,41 @@ function normalizeComponentName(name) {
     return name.trim().toUpperCase();
 }
 
-/**
- * Gets the runtime component store.
- * @return {!Object}
- */
-function getComponentStore() {
-    return SEECHEN_WEBPAGE_CONTEXT.COMPONENTS.REGISTERED;
-}
-
-/**
- * Gets and validates translation dependencies owned by a component.
- * @param {string} name
- * @return {!Array<string>}
- */
-function getComponentI18nNamespaces(name) {
-    const config =
-        SEECHEN_WEBPAGE_CONFIG.REGISTRY.COMPONENTS_LAYOUT[name] || {};
-    const namespaces = config.I18N || [];
-
-    if (
-        !Array.isArray(namespaces) ||
-        namespaces.some((namespace) => !isNonEmptyString(namespace)) ||
-        new Set(namespaces).size !== namespaces.length
-    ) {
-        throw new TypeError(
-            `Component I18N must contain unique namespace names: ${name}`,
-        );
-    }
-
-    return namespaces;
-}
-
 export const SEECHEN_COMPONENTS = {
+    /** The page loads these even when the component layout is cached. */
+    getNamespaces(name) {
+        const key = normalizeComponentName(name);
+        return SEECHEN_WEBPAGE_CONFIG.REGISTRY.COMPONENTS_LAYOUT[key].I18N || [];
+    },
+
     /**
      * Registers a configured component.
      * @param {string} name
      * @return {!Promise<!Object>}
      */
     async register(name) {
-        const componentName = normalizeComponentName(name);
-        const componentStore = getComponentStore();
+        const key = normalizeComponentName(name);
+        if (layouts.has(key)) return layouts.get(key);
+        if (pending.has(key)) return pending.get(key);
 
-        if (componentStore[componentName]) {
-            logger.debug(`Component already registered: ${componentName}`);
-            return componentStore[componentName];
-        }
+        const style = SEECHEN_LAYOUT.getComponentStylePath(key);
+        const loader = Promise.all([
+            SEECHEN_LAYOUT.getComponentLayout(key),
+            style && SEECHEN_RESOURCE.loadStyle(style),
+        ]).then(([layout]) => layout);
+        pending.set(key, loader);
 
-        if (COMPONENT_LOADERS.has(componentName)) {
-            logger.debug(`Component is already registering: ${componentName}`);
-            return COMPONENT_LOADERS.get(componentName);
-        }
-
-        logger.debug(`Registering component: ${componentName}`);
-        const loader = (async () => {
-            const namespaces = getComponentI18nNamespaces(componentName);
-            const stylePath = SEECHEN_LAYOUT.getComponentStylePath(componentName);
-            const [layout] = await Promise.all([
-                SEECHEN_LAYOUT.getComponentLayout(componentName),
-                ...(stylePath ? [SEECHEN_RESOURCE.loadStyle(stylePath)] : []),
-                ...namespaces.map((namespace) => {
-                    return SEECHEN_I18N.loadNamespace(namespace);
-                }),
-            ]);
-
-            vDom.registerComponent(componentName, layout);
-            componentStore[componentName] = layout;
-            COMPONENT_LOADERS.delete(componentName);
+        try {
+            const layout = await loader;
+            // A reset can invalidate this request while the next one is loading.
+            if (pending.get(key) === loader) layouts.set(key, layout);
             return layout;
-        })().catch((error) => {
-            COMPONENT_LOADERS.delete(componentName);
-            logger.error(`Failed to register component: ${componentName}`, error);
+        } catch (error) {
+            logger.error(`Failed to register component: ${key}`, error);
             throw error;
-        });
-
-        COMPONENT_LOADERS.set(componentName, loader);
-        return loader;
+        } finally {
+            if (pending.get(key) === loader) pending.delete(key);
+        }
     },
 
     /**
@@ -121,8 +79,7 @@ export const SEECHEN_COMPONENTS = {
      * @return {boolean}
      */
     has(name) {
-        const componentName = normalizeComponentName(name);
-        return Boolean(getComponentStore()[componentName]);
+        return layouts.has(normalizeComponentName(name));
     },
 
     /**
@@ -131,21 +88,14 @@ export const SEECHEN_COMPONENTS = {
      * @return {?Object}
      */
     get(name) {
-        const componentName = normalizeComponentName(name);
-        return getComponentStore()[componentName] || null;
+        return layouts.get(normalizeComponentName(name)) || null;
     },
 
     /**
      * Clears registered component state.
      */
     clear() {
-        Object.keys(getComponentStore()).forEach((name) => {
-            delete getComponentStore()[name];
-        });
-
-        COMPONENT_LOADERS.clear();
-        Object.keys(vDom.components).forEach((name) => {
-            delete vDom.components[name];
-        });
+        layouts.clear();
+        pending.clear();
     },
 };

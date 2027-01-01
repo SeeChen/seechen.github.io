@@ -19,429 +19,126 @@ import { logger } from '../util/logger.js';
 const DEFAULT_SENDER = 'Unknown';
 const DEFAULT_SCOPE = 'GLOBAL';
 
+/** Each registration owns its cancellation, including all scheduled calls. */
 class ClassEventAgent {
-    /** @type {Map<string, Array<!Object>>} */
     #events = new Map();
 
-    /** @type {number} */
-    #nextSubscriptionId = 1;
-
-    constructor() {
-        logger.info('EventAgent initialized');
+    #subscribe(eventName, listener, options, mode, wait) {
+        const sender = typeof options === 'string' ? options : options?.sender;
+        const scope = options?.scope || DEFAULT_SCOPE;
+        const listeners = this.#events.get(eventName) || new Set();
+        const subscription = {listener, scope, mode, wait, timers: new Set(), lastRun: null};
+        listeners.add(subscription);
+        this.#events.set(eventName, listeners);
+        logger.debug(`Event ${eventName} registered by ${sender || DEFAULT_SENDER}`);
+        return () => this.#remove(eventName, subscription);
     }
 
-    /**
-     * Formats a debug log message.
-     * @param {string} message
-     * @return {string}
-     */
-    #formatEventAgentLog(message) {
-        const callerInfo = logger.isDebugEnabled() ? this.#getCallerInfo() : '';
-        return `[EVENT AGENT] ${message}${callerInfo ? ` | ${callerInfo}` : ''}`;
-    }
-
-    /**
-     * Gets caller information for debug logs.
-     * @return {string}
-     */
-    #getCallerInfo() {
-        const err = new Error();
-        const stack = (err.stack || '').split('\n');
-        // stack[0] Error
-        // stack[1] #getCallerInfo
-        // stack[2] #formatEventAgentLog
-        // stack[3] real EventAgent method, such as emit/on/off
-        // stack[4] external caller
-        const callerLine = stack[3] || '';
-        const match = callerLine.match(/at\s+(.*)\s+\((.*):(\d+):(\d+)\)/) ||
-            callerLine.match(/at\s+(.*):(\d+):(\d+)/);
-
-        if (match) {
-            return match[1] || match[2];
-        }
-
-        return 'SeeChen'; // See Chen is the BEST!!!!
-    }
-
-    /**
-     * Normalizes subscription options.
-     * @param {string|!Object=} options
-     * @return {{sender: string, scope: string}}
-     */
-    #normalizeOptions(options = {}) {
-        if (typeof options === 'string') {
-            return {
-                sender: options,
-                scope: DEFAULT_SCOPE,
-            };
-        }
-
-        if (!options) {
-            return {
-                sender: DEFAULT_SENDER,
-                scope: DEFAULT_SCOPE,
-            };
-        }
-
-        return {
-            sender: options.sender || DEFAULT_SENDER,
-            scope: options.scope || DEFAULT_SCOPE,
-        };
-    }
-
-    /**
-     * Creates a subscription record.
-     * @param {string} eventName
-     * @param {Function} listener
-     * @param {Function} runner
-     * @param {{sender: string, scope: string}} options
-     * @return {!Object}
-     */
-    #createSubscription(eventName, listener, runner, options) {
-        return {
-            id: this.#nextSubscriptionId++,
-            eventName,
-            listener,
-            runner,
-            sender: options.sender,
-            scope: options.scope,
-            timers: new Set(),
-            active: true,
-        };
-    }
-
-    /**
-     * Adds a subscription to the event registry.
-     * @param {!Object} subscription
-     */
-    #addSubscription(subscription) {
-        if (!this.#events.has(subscription.eventName)) {
-            logger.debug(
-                this.#formatEventAgentLog(
-                    `Event ${subscription.eventName} not found, initializing...`,
-                ),
-            );
-            this.#events.set(subscription.eventName, []);
-        }
-
-        this.#events.get(subscription.eventName).push(subscription);
-        logger.info(
-            this.#formatEventAgentLog(
-                `Event ${subscription.eventName} registered by ${subscription.sender}`,
-            ),
-        );
-    }
-
-    /**
-     * Clears timers owned by a subscription.
-     * @param {!Object} subscription
-     */
-    #clearSubscriptionTimers(subscription) {
-        subscription.timers.forEach((timerId) => clearTimeout(timerId));
+    #cancelTimers(subscription) {
+        for (const timer of subscription.timers) clearTimeout(timer);
         subscription.timers.clear();
     }
 
-    /**
-     * Removes a subscription.
-     * @param {!Object} subscription
-     * @param {string=} sender
-     */
-    #removeSubscription(subscription, sender = DEFAULT_SENDER) {
-        if (!subscription.active) {
+    #remove(eventName, subscription) {
+        const listeners = this.#events.get(eventName);
+        if (!listeners?.delete(subscription)) return;
+        this.#cancelTimers(subscription);
+        if (!listeners.size) this.#events.delete(eventName);
+    }
+
+    on(eventName, listener, options) {
+        return this.#subscribe(eventName, listener, options, 'on');
+    }
+
+    once(eventName, listener, options) {
+        return this.#subscribe(eventName, listener, options, 'once');
+    }
+
+    delay(eventName, listener, wait = 1000, options) {
+        return this.#subscribe(eventName, listener, options, 'delay', wait);
+    }
+
+    throttle(eventName, listener, wait = 300, options) {
+        return this.#subscribe(eventName, listener, options, 'throttle', wait);
+    }
+
+    debounce(eventName, listener, wait = 300, options) {
+        return this.#subscribe(eventName, listener, options, 'debounce', wait);
+    }
+
+    /** New subscriptions wait for the next emission. Removed ones stop immediately. */
+    emit(eventName, data, sender = DEFAULT_SENDER) {
+        const listeners = this.#events.get(eventName);
+        if (!listeners) return;
+
+        for (const subscription of [...listeners]) {
+            if (!listeners.has(subscription)) continue;
+            // Remove first so a reentrant emit cannot deliver this listener twice.
+            if (subscription.mode === 'once') this.#remove(eventName, subscription);
+            const invoke = () => {
+                try {
+                    subscription.listener(data);
+                } catch (error) {
+                    logger.error(`Error in listener for ${eventName} emitted by ${sender}`, error);
+                }
+            };
+            this.#dispatch(subscription, invoke);
+        }
+    }
+
+    #dispatch(subscription, invoke) {
+        const {mode, timers, wait, lastRun} = subscription;
+        if (mode === 'on' || mode === 'once') {
+            invoke();
             return;
         }
 
-        const subscriptions = this.#events.get(subscription.eventName);
-        if (!subscriptions) {
-            return;
-        }
-
-        this.#clearSubscriptionTimers(subscription);
-        subscription.active = false;
-
-        const nextSubscriptions = subscriptions.filter((item) => {
-            return item.id !== subscription.id;
-        });
-
-        if (nextSubscriptions.length > 0) {
-            this.#events.set(subscription.eventName, nextSubscriptions);
-        } else {
-            this.#events.delete(subscription.eventName);
-        }
-
-        logger.info(
-            this.#formatEventAgentLog(
-                `Event ${subscription.eventName} subscription removed by ${sender}`,
-            ),
-        );
-    }
-
-    /**
-     * Creates an unsubscribe callback.
-     * @param {!Object} subscription
-     * @return {Function}
-     */
-    #createUnsubscribe(subscription) {
-        return () => {
-            this.#removeSubscription(subscription, subscription.sender);
-        };
-    }
-
-    /**
-     * Registers an event listener.
-     * @param {string} eventName
-     * @param {Function} listener
-     * @param {string|!Object=} options
-     * @return {Function}
-     */
-    on(eventName, listener, options = {}) {
-        const normalizedOptions = this.#normalizeOptions(options);
-        const subscription = this.#createSubscription(
-            eventName,
-            listener,
-            listener,
-            normalizedOptions,
-        );
-
-        this.#addSubscription(subscription);
-        return this.#createUnsubscribe(subscription);
-    }
-
-    /**
-     * Removes event listeners that match the original listener.
-     * @param {string} eventName
-     * @param {Function} listener
-     * @param {string=} sender
-     */
-    off(eventName, listener, sender = DEFAULT_SENDER) {
-        const subscriptions = this.#events.get(eventName);
-        if (!subscriptions) {
-            logger.debug(this.#formatEventAgentLog(`Event ${eventName} not found to remove.`));
-            return;
-        }
-
-        subscriptions
-            .filter((subscription) => subscription.listener === listener)
-            .forEach((subscription) => {
-                this.#removeSubscription(subscription, sender);
-            });
-    }
-
-    /**
-     * Emits an event.
-     * @param {string} eventName
-     * @param {*=} data
-     * @param {string=} sender
-     */
-    emit(eventName, data = undefined, sender = DEFAULT_SENDER) {
-        const subscriptions = this.#events.get(eventName);
-        if (!subscriptions) {
-            logger.debug(this.#formatEventAgentLog(`Event ${eventName} not found, cannot emit.`));
-            return;
-        }
-
-        [...subscriptions].forEach((subscription) => {
-            if (!subscription.active) {
-                return;
-            }
-
-            try {
-                subscription.runner(data);
-            } catch (error) {
-                logger.error(
-                    this.#formatEventAgentLog(
-                        `Error in listener for event ${eventName} emitted by ${sender}`,
-                    ),
-                    error,
-                );
-            }
-        });
-    }
-
-    /**
-     * Registers an event listener that runs once.
-     * @param {string} eventName
-     * @param {Function} listener
-     * @param {string|!Object=} options
-     * @return {Function}
-     */
-    once(eventName, listener, options = {}) {
-        const normalizedOptions = this.#normalizeOptions(options);
-        let subscription;
-
-        const runner = (data) => {
-            listener(data);
-            this.#removeSubscription(subscription, 'EventAgent.once');
-        };
-
-        subscription = this.#createSubscription(
-            eventName,
-            listener,
-            runner,
-            normalizedOptions,
-        );
-
-        this.#addSubscription(subscription);
-        return this.#createUnsubscribe(subscription);
-    }
-
-    /**
-     * Registers an event listener that runs after a delay.
-     * @param {string} eventName
-     * @param {Function} listener
-     * @param {number=} wait
-     * @param {string|!Object=} options
-     * @return {Function}
-     */
-    delay(eventName, listener, wait = 1000, options = {}) {
-        const normalizedOptions = this.#normalizeOptions(options);
-        let subscription;
-
-        const runner = (data) => {
-            const timerId = setTimeout(() => {
-                subscription.timers.delete(timerId);
-                listener(data);
-            }, wait);
-
-            subscription.timers.add(timerId);
-        };
-
-        subscription = this.#createSubscription(
-            eventName,
-            listener,
-            runner,
-            normalizedOptions,
-        );
-
-        this.#addSubscription(subscription);
-        return this.#createUnsubscribe(subscription);
-    }
-
-    /**
-     * Cancels active delayed executions for an event.
-     * @param {string} eventName
-     * @param {string=} sender
-     */
-    cancelDelay(eventName, sender = DEFAULT_SENDER) {
-        const subscriptions = this.#events.get(eventName) || [];
-
-        subscriptions.forEach((subscription) => {
-            this.#clearSubscriptionTimers(subscription);
-        });
-
-        logger.info(this.#formatEventAgentLog(`Event ${eventName} delays cancelled by ${sender}`));
-    }
-
-    /**
-     * Registers a throttled event listener.
-     * @param {string} eventName
-     * @param {Function} listener
-     * @param {number=} wait
-     * @param {string|!Object=} options
-     * @return {Function}
-     */
-    throttle(eventName, listener, wait = 300, options = {}) {
-        const normalizedOptions = this.#normalizeOptions(options);
-        let subscription;
-        let lastTime = 0;
-
-        const runner = (data) => {
+        let delay = wait;
+        if (mode === 'debounce') this.#cancelTimers(subscription);
+        if (mode === 'throttle') {
             const now = Date.now();
-            const remaining = wait - (now - lastTime);
-
-            if (remaining <= 0) {
-                this.#clearSubscriptionTimers(subscription);
-                lastTime = now;
-                listener(data);
+            if (lastRun === null || now - lastRun >= wait) {
+                this.#cancelTimers(subscription);
+                subscription.lastRun = now;
+                invoke();
                 return;
             }
+            if (timers.size) return;
+            delay = wait - (now - lastRun);
+        }
 
-            if (subscription.timers.size > 0) {
-                return;
+        const timer = setTimeout(() => {
+            timers.delete(timer);
+            if (mode === 'throttle') subscription.lastRun = Date.now();
+            invoke();
+        }, delay);
+        timers.add(timer);
+    }
+
+    off(eventName, listener) {
+        for (const subscription of this.#events.get(eventName) || []) {
+            if (subscription.listener === listener) this.#remove(eventName, subscription);
+        }
+    }
+
+    cancelDelay(eventName) {
+        for (const subscription of this.#events.get(eventName) || []) {
+            this.#cancelTimers(subscription);
+        }
+    }
+
+    clear(eventName) {
+        for (const subscription of this.#events.get(eventName) || []) {
+            this.#remove(eventName, subscription);
+        }
+    }
+
+    clearScope(scope) {
+        for (const [name, listeners] of this.#events) {
+            for (const subscription of listeners) {
+                if (subscription.scope === scope) this.#remove(name, subscription);
             }
-
-            const timerId = setTimeout(() => {
-                subscription.timers.delete(timerId);
-                lastTime = Date.now();
-                listener(data);
-            }, remaining);
-
-            subscription.timers.add(timerId);
-        };
-
-        subscription = this.#createSubscription(
-            eventName,
-            listener,
-            runner,
-            normalizedOptions,
-        );
-
-        this.#addSubscription(subscription);
-        return this.#createUnsubscribe(subscription);
-    }
-
-    /**
-     * Registers a debounced event listener.
-     * @param {string} eventName
-     * @param {Function} listener
-     * @param {number=} wait
-     * @param {string|!Object=} options
-     * @return {Function}
-     */
-    debounce(eventName, listener, wait = 300, options = {}) {
-        const normalizedOptions = this.#normalizeOptions(options);
-        let subscription;
-
-        const runner = (data) => {
-            this.#clearSubscriptionTimers(subscription);
-
-            const timerId = setTimeout(() => {
-                subscription.timers.delete(timerId);
-                listener(data);
-            }, wait);
-
-            subscription.timers.add(timerId);
-        };
-
-        subscription = this.#createSubscription(
-            eventName,
-            listener,
-            runner,
-            normalizedOptions,
-        );
-
-        this.#addSubscription(subscription);
-        return this.#createUnsubscribe(subscription);
-    }
-
-    /**
-     * Removes all listeners for an event.
-     * @param {string} eventName
-     * @param {string=} sender
-     */
-    clear(eventName, sender = DEFAULT_SENDER) {
-        const subscriptions = [...(this.#events.get(eventName) || [])];
-
-        subscriptions.forEach((subscription) => {
-            this.#removeSubscription(subscription, sender);
-        });
-
-        logger.info(this.#formatEventAgentLog(`Event ${eventName} cleared by ${sender}`));
-    }
-
-    /**
-     * Removes all listeners registered under a scope.
-     * @param {string} scope
-     * @param {string=} sender
-     */
-    clearScope(scope, sender = DEFAULT_SENDER) {
-        [...this.#events.values()].flat().forEach((subscription) => {
-            if (subscription.scope === scope) {
-                this.#removeSubscription(subscription, sender);
-            }
-        });
-
-        logger.info(this.#formatEventAgentLog(`Scope ${scope} cleared by ${sender}`));
+        }
     }
 }
 

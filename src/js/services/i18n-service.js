@@ -59,7 +59,6 @@ function getNamespacePath(namespace) {
 function buildResourcePath(namespace, locale) {
     const root = SEECHEN_WEBPAGE_CONFIG.REGISTRY.LANGUAGE_PATH.ROOT;
 
-    // The return will be like: '/public/i18n/general/home/en_US.json'
     return `${root}/${getNamespacePath(namespace)}/${locale}.json`;
 }
 
@@ -79,6 +78,13 @@ function getLocaleStore(locale) {
 }
 
 export const SEECHEN_I18N = {
+    /** Ensures a set of dictionaries for one locale, sharing in-flight requests. */
+    loadNamespaces(namespaces, locale = '') {
+        return Promise.all([...new Set(namespaces)].map((namespace) =>
+            SEECHEN_I18N.loadNamespace(namespace, locale),
+        ));
+    },
+
     /**
      * Loads a translation namespace for a locale.
      * @param {string} namespace
@@ -160,6 +166,14 @@ export const SEECHEN_I18N = {
         }
 
         return namespaceStore[key];
+    },
+
+    /** Lets each dictionary control word order, punctuation and spacing. */
+    format(namespace, key, values) {
+        return SEECHEN_I18N.t(namespace, key).replace(
+            /\{(\w+)\}/g,
+            (token, name) => hasOwn(values, name) ? String(values[name]) : token,
+        );
     },
 
     /**

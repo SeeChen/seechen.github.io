@@ -23,113 +23,57 @@ import {
     isPlainObject,
 } from '../util/type.js';
 
-const EDITORIAL_NAVIGATION_VARIANT = 'EDITORIAL';
-
 let manifestLoader = null;
 
-/**
- * Validates the route section of a site manifest.
- * @param {!Object} routerConfig
- */
-function validateRouterConfig(routerConfig) {
+/** Apply shared page presentation before routes reach the shell and router. */
+function normalizeRouter(routerConfig) {
     if (!isPlainObject(routerConfig) || !Array.isArray(routerConfig.ROUTES)) {
         throw new TypeError('Site manifest must include ROUTER.ROUTES.');
     }
 
-    routerConfig.ROUTES.forEach((route) => {
-        if (
-            !isPlainObject(route) ||
-            !isNonEmptyString(route.NAME) ||
-            !isNonEmptyString(route.PATH) ||
-            !isNonEmptyString(route.PAGE)
-        ) {
-            throw new TypeError('Each manifest route requires NAME, PATH, and PAGE.');
+    const {NAVIGATION_VARIANTS, PAGES, REGISTRY} = SEECHEN_WEBPAGE_CONFIG;
+    const variants = Object.values(NAVIGATION_VARIANTS);
+    const names = new Set();
+    const routes = routerConfig.ROUTES.map(entry => {
+        if (!isNonEmptyString(entry?.NAME) || !isNonEmptyString(entry.PATH) ||
+            !isNonEmptyString(entry.PAGE) || names.has(entry.NAME)) {
+            throw new TypeError('Each route requires a unique NAME, PATH, and PAGE.');
         }
-
-        if (route.NAVIGATION !== undefined) {
-            const navigation = route.NAVIGATION;
-
-            if (
-                !isPlainObject(navigation) ||
-                !isNonEmptyString(navigation.VARIANT)
-            ) {
-                throw new TypeError(
-                    'Route NAVIGATION requires a valid variant.',
-                );
-            }
-
-            if (
-                navigation.VARIANT === EDITORIAL_NAVIGATION_VARIANT &&
-                (
-                    !Number.isFinite(navigation.COLLAPSE_AT) ||
-                    !Number.isFinite(navigation.EXPAND_AT) ||
-                    navigation.EXPAND_AT < 0 ||
-                    navigation.COLLAPSE_AT <= navigation.EXPAND_AT
-                )
-            ) {
-                throw new TypeError(
-                    'Editorial NAVIGATION requires valid scroll thresholds.',
-                );
-            }
+        names.add(entry.NAME);
+        const route = {...routerConfig.PAGE_DEFAULTS?.[entry.PAGE], ...entry};
+        if (!PAGES[route.PAGE] || !REGISTRY.PAGES_LAYOUT[route.LAYOUT || PAGES[route.PAGE].LAYOUT]) {
+            throw new TypeError('Unknown page or layout for route ' + route.NAME);
         }
-
-        if (
-            route.SHELL !== undefined &&
-            (
-                !isPlainObject(route.SHELL) ||
-                (
-                    route.SHELL.FOOTER !== undefined &&
-                    typeof route.SHELL.FOOTER !== 'boolean'
-                )
-            )
-        ) {
-            throw new TypeError(
-                'Route SHELL must contain a valid optional FOOTER boolean.',
-            );
+        if (route.NAVIGATION !== undefined && !variants.includes(route.NAVIGATION?.VARIANT)) {
+            throw new TypeError('Unknown navigation variant for route ' + route.NAME);
         }
-
-        if (route.DATA !== undefined && !isPlainObject(route.DATA)) {
-            throw new TypeError('Route DATA must be an object.');
+        if (route.SHELL !== undefined && (!isPlainObject(route.SHELL) ||
+            (route.SHELL.FOOTER !== undefined && typeof route.SHELL.FOOTER !== 'boolean'))) {
+            throw new TypeError('Route SHELL requires an optional FOOTER boolean.');
         }
+        return route;
     });
+    return {...routerConfig, ROUTES: routes};
 }
 
-/**
- * Validates the configurable social link section.
- * @param {!Object} socialConfig
- */
-function validateSocialConfig(socialConfig) {
-    if (!isPlainObject(socialConfig) || !Array.isArray(socialConfig.ITEMS)) {
-        throw new TypeError('Site manifest must include SOCIAL.ITEMS.');
+/** An unavailable footer link must not take down the route table. */
+function normalizeSocial(social) {
+    const items = Array.isArray(social?.ITEMS) ? social.ITEMS : [];
+    const enabled = items.filter(item => {
+        if (item?.ENABLED === false) return false;
+        if (isNonEmptyString(item?.ID) && isNonEmptyString(item.LABEL) &&
+            isNonEmptyString(item.HREF)) return true;
+
+        logger.warn('Skipping an incomplete social link.', item?.ID);
+        return false;
+    }).sort((a, b) => (b.PRIORITY || 0) - (a.PRIORITY || 0));
+
+    const limits = {};
+    for (const viewport of Object.values(SEECHEN_WEBPAGE_CONFIG.RESPONSIVE.VIEWPORT)) {
+        const limit = social?.MAX_VISIBLE?.[viewport];
+        limits[viewport] = Number.isInteger(limit) && limit >= 0 ? limit : enabled.length;
     }
-
-    const maxVisible = socialConfig.MAX_VISIBLE;
-    const viewportNames = ['MOBILE', 'TABLET', 'DESKTOP'];
-
-    if (
-        !isPlainObject(maxVisible) ||
-        viewportNames.some((name) => {
-            return !Number.isInteger(maxVisible[name]) || maxVisible[name] < 0;
-        })
-    ) {
-        throw new TypeError(
-            'SOCIAL.MAX_VISIBLE requires non-negative MOBILE, TABLET, and DESKTOP integers.',
-        );
-    }
-
-    socialConfig.ITEMS.forEach((item) => {
-        if (
-            !isPlainObject(item) ||
-            !isNonEmptyString(item.ID) ||
-            !isNonEmptyString(item.LABEL) ||
-            !isNonEmptyString(item.HREF) ||
-            (item.ICON !== undefined && !isNonEmptyString(item.ICON))
-        ) {
-            throw new TypeError(
-                'Each social item requires ID, LABEL, HREF, and a valid optional ICON.',
-            );
-        }
-    });
+    return {ITEMS: enabled, MAX_VISIBLE: limits};
 }
 
 /**
@@ -142,13 +86,18 @@ function normalizeManifest(manifest) {
         throw new TypeError('Site manifest must be a JSON object.');
     }
 
-    if (!isPlainObject(manifest.SITE) || !isPlainObject(manifest.RELEASE)) {
-        throw new TypeError('Site manifest must include SITE and RELEASE.');
+    if (!isPlainObject(manifest.SITE) || !isPlainObject(manifest.DATA)) {
+        throw new TypeError('Site manifest must include SITE and DATA.');
     }
+    const release = manifest.RELEASES?.find(item => item.ID === manifest.CURRENT_RELEASE);
+    if (!release) throw new TypeError('CURRENT_RELEASE must reference a configured release.');
 
-    validateRouterConfig(manifest.ROUTER);
-    validateSocialConfig(manifest.SOCIAL);
-    return freezeSeeChenObject(manifest);
+    return freezeSeeChenObject({
+        ...manifest,
+        RELEASE: release,
+        ROUTER: normalizeRouter(manifest.ROUTER),
+        SOCIAL: normalizeSocial(manifest.SOCIAL),
+    });
 }
 
 /**
@@ -193,20 +142,6 @@ export const SEECHEN_SITE_MANIFEST = {
             .filter((route) => route.MENU?.VISIBLE)
             .sort((first, second) => {
                 return (first.MENU.ORDER || 0) - (second.MENU.ORDER || 0);
-            });
-    },
-
-    /**
-     * Gets all enabled social links according to priority.
-     * @return {!Promise<!Array<!Object>>}
-     */
-    async getSocialItems() {
-        const manifest = await loadManifest();
-
-        return manifest.SOCIAL.ITEMS
-            .filter((item) => item.ENABLED !== false)
-            .sort((first, second) => {
-                return (second.PRIORITY || 0) - (first.PRIORITY || 0);
             });
     },
 };
