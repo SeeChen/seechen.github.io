@@ -23,11 +23,12 @@
         gtag('config', 'G-C522VVXBTT');
     </script>
 
-    <title>SEECHEN's Website</title>
-
     <meta charset="UTF-8" />
     <meta name="author" content="LEE SEE CHEN" />
+    <!-- page-metadata -->
+    <title>SEECHEN's Website</title>
     <meta name="description" content="SEECHEN's personal website." />
+    <!-- /page-metadata -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-status-bar-style" content="black-translucent" />
@@ -41,6 +42,12 @@
 </head>
 
 <body>
+    <template id="seechenLoadError">
+        <section class="seechen-load-error" data-seechen-page="error">
+            <h1 role="alert" data-seechen-message="LOAD_ERROR">⚠</h1>
+            <button type="button" data-seechen-retry data-seechen-message="RETRY">↻</button>
+        </section>
+    </template>
     <div id="seechenApp" class="seechen-app">
         <div
             id="componentLoading"

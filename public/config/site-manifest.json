@@ -2,16 +2,86 @@
     "SITE": {
         "NAME": "SEECHEN",
         "EDITORIAL_NAME": "SEECHEN LEE",
-        "DOMAIN": "seechen.com"
+        "DOMAIN": "seechen.com",
+        "HOME_SECTIONS": {
+            "TRAVEL_HIGHLIGHTS": false,
+            "YEAR_CHRONICLE": false,
+            "CURRENT_STATE": false
+        },
+        "IMAGES": {
+            "PORTRAIT": "/assets/images/pages/home/hero.avif",
+            "SHARE": "/assets/images/pages/about/amber-en.png",
+            "WORKSPACE": "/assets/images/pages/home/workspace.png"
+        },
+        "LINKS": {
+            "HOSTING": {
+                "HREF": "https://pages.github.com/",
+                "LABEL": "GitHub Pages"
+            },
+            "ISSUES": {
+                "HREF": "https://github.com/SeeChen/seechen.github.io/issues",
+                "LABEL": "GitHub Issues"
+            }
+        }
     },
-    "RELEASE": {
-        "VERSION": "A",
-        "NAME": "Amber",
-        "YEAR": "2026.07",
-        "LOCALIZED_NAME_KEY": "RELEASE_LOCALIZED_NAME",
-        "DESCRIPTION_KEY": "RELEASE_DESCRIPTION"
+    "CURRENT_RELEASE": "amber",
+    "RELEASES": [
+        {
+            "ID": "amber",
+            "VERSION": "A",
+            "NAME": "Amber",
+            "YEAR": "2026.07",
+            "LOCALIZED_NAME_KEY": "RELEASE_AMBER_NAME",
+            "DESCRIPTION_KEY": "RELEASE_AMBER_DESCRIPTION"
+        }
+    ],
+    "DATA": {
+        "HOME": {
+            "WORK_PROJECTS": "/public/data/pages/home/work-projects.json",
+            "TRAVEL_HIGHLIGHTS": "/public/data/pages/home/travel-highlights.json",
+            "YEAR_CHRONICLE": "/public/data/pages/home/year-chronicle.json",
+            "CURRENT_STATE": "/public/data/pages/home/current-state.json"
+        },
+        "TRAVEL": {
+            "GEOGRAPHY": "/public/data/pages/travel/geography.json"
+        },
+        "PROJECTS": {
+            "CATALOG": "/public/data/pages/projects/catalog.json"
+        },
+        "ARTICLES": {
+            "CATALOG": "/public/data/pages/articles/catalog.json"
+        },
+        "ABOUT": {
+            "CONTENT": "/public/data/pages/about/sections.json"
+        }
     },
     "ROUTER": {
+        "PAGE_DEFAULTS": {
+            "TRAVEL": {
+                "NAVIGATION": {
+                    "VARIANT": "GLOBE"
+                },
+                "SHELL": {
+                    "FOOTER": false
+                },
+                "TITLE": {
+                    "NAMESPACE": "SHELL",
+                    "KEY": "MENU_TRAVEL"
+                }
+            },
+            "PROJECTS": {
+                "TITLE": {
+                    "NAMESPACE": "SHELL",
+                    "KEY": "MENU_PROJECTS"
+                }
+            },
+            "ARTICLES": {
+                "TITLE": {
+                    "NAMESPACE": "SHELL",
+                    "KEY": "MENU_ARTICLES"
+                }
+            }
+        },
         "ROUTES": [
             {
                 "NAME": "HOME",
@@ -23,12 +93,6 @@
                     "VARIANT": "EDITORIAL",
                     "COLLAPSE_AT": 160,
                     "EXPAND_AT": 16
-                },
-                "DATA": {
-                    "WORK_PROJECTS": "/public/data/pages/home/work-projects.json",
-                    "TRAVEL_HIGHLIGHTS": "/public/data/pages/home/travel-highlights.json",
-                    "YEAR_CHRONICLE": "/public/data/pages/home/year-chronicle.json",
-                    "CURRENT_STATE": "/public/data/pages/home/current-state.json"
                 },
                 "TITLE": {
                     "NAMESPACE": "SHELL",
@@ -47,19 +111,6 @@
                 "PAGE": "TRAVEL",
                 "LAYOUT": "TRAVEL",
                 "ENABLED": true,
-                "NAVIGATION": {
-                    "VARIANT": "GLOBE"
-                },
-                "SHELL": {
-                    "FOOTER": false
-                },
-                "DATA": {
-                    "GEOGRAPHY": "/public/data/pages/travel/geography.json"
-                },
-                "TITLE": {
-                    "NAMESPACE": "SHELL",
-                    "KEY": "MENU_TRAVEL"
-                },
                 "MENU": {
                     "VISIBLE": true,
                     "ORDER": 20,
@@ -72,88 +123,28 @@
                 "PATH": "/travel/:areaId",
                 "PAGE": "TRAVEL",
                 "LAYOUT": "TRAVEL",
-                "ACTIVE_MENU": "TRAVEL",
-                "NAVIGATION": {
-                    "VARIANT": "GLOBE"
-                },
-                "SHELL": {
-                    "FOOTER": false
-                },
-                "DATA": {
-                    "GEOGRAPHY": "/public/data/pages/travel/geography.json"
-                },
-                "TITLE": {
-                    "NAMESPACE": "SHELL",
-                    "KEY": "MENU_TRAVEL"
-                }
+                "ACTIVE_MENU": "TRAVEL"
             },
             {
                 "NAME": "TRAVEL_SUBDIVISION",
                 "PATH": "/travel/:areaId/:subdivisionId",
                 "PAGE": "TRAVEL",
                 "LAYOUT": "TRAVEL",
-                "ACTIVE_MENU": "TRAVEL",
-                "NAVIGATION": {
-                    "VARIANT": "GLOBE"
-                },
-                "SHELL": {
-                    "FOOTER": false
-                },
-                "DATA": {
-                    "GEOGRAPHY": "/public/data/pages/travel/geography.json"
-                },
-                "TITLE": {
-                    "NAMESPACE": "SHELL",
-                    "KEY": "MENU_TRAVEL"
-                }
+                "ACTIVE_MENU": "TRAVEL"
             },
             {
                 "NAME": "TRAVEL_PHOTO",
                 "PATH": "/travel/:areaId/:subdivisionId/photo/:photoId",
                 "PAGE": "TRAVEL",
                 "LAYOUT": "TRAVEL",
-                "ACTIVE_MENU": "TRAVEL",
-                "NAVIGATION": {
-                    "VARIANT": "GLOBE"
-                },
-                "SHELL": {
-                    "FOOTER": false
-                },
-                "DATA": {
-                    "GEOGRAPHY": "/public/data/pages/travel/geography.json"
-                },
-                "TITLE": {
-                    "NAMESPACE": "SHELL",
-                    "KEY": "MENU_TRAVEL"
-                }
-            },
-            {
-                "NAME": "NOTES",
-                "PATH": "/notes",
-                "PAGE": "NOTES",
-                "LAYOUT": "NOTES",
-                "ENABLED": false,
-                "TITLE": {
-                    "NAMESPACE": "SHELL",
-                    "KEY": "MENU_NOTES"
-                },
-                "MENU": {
-                    "VISIBLE": true,
-                    "ORDER": 40,
-                    "LABEL_KEY": "MENU_NOTES",
-                    "DESCRIPTION_KEY": "MENU_NOTES_DESCRIPTION"
-                }
+                "ACTIVE_MENU": "TRAVEL"
             },
             {
                 "NAME": "PROJECTS",
                 "PATH": "/projects",
                 "PAGE": "PROJECTS",
                 "LAYOUT": "PROJECTS",
-                "ENABLED": false,
-                "TITLE": {
-                    "NAMESPACE": "SHELL",
-                    "KEY": "MENU_PROJECTS"
-                },
+                "ENABLED": true,
                 "MENU": {
                     "VISIBLE": true,
                     "ORDER": 30,
@@ -162,11 +153,38 @@
                 }
             },
             {
+                "NAME": "PROJECT_STORY",
+                "PATH": "/projects/:slug",
+                "PAGE": "PROJECTS",
+                "LAYOUT": "PROJECT_STORY",
+                "ACTIVE_MENU": "PROJECTS"
+            },
+            {
+                "NAME": "ARTICLES",
+                "PATH": "/articles",
+                "PAGE": "ARTICLES",
+                "LAYOUT": "ARTICLES",
+                "ENABLED": true,
+                "MENU": {
+                    "VISIBLE": true,
+                    "ORDER": 40,
+                    "LABEL_KEY": "MENU_ARTICLES",
+                    "DESCRIPTION_KEY": "MENU_ARTICLES_DESCRIPTION"
+                }
+            },
+            {
+                "NAME": "ARTICLE",
+                "PATH": "/articles/:slug",
+                "PAGE": "ARTICLES",
+                "LAYOUT": "ARTICLE",
+                "ACTIVE_MENU": "ARTICLES"
+            },
+            {
                 "NAME": "ABOUT",
                 "PATH": "/about",
                 "PAGE": "ABOUT",
                 "LAYOUT": "ABOUT",
-                "ENABLED": false,
+                "ENABLED": true,
                 "TITLE": {
                     "NAMESPACE": "SHELL",
                     "KEY": "MENU_ABOUT"
@@ -201,7 +219,35 @@
             "/traveling": "/travel",
             "/旅行": "/travel",
             "/旅游": "/travel",
-            "/我的旅行": "/travel"
+            "/我的旅行": "/travel",
+            "/spa": "/",
+            "/spa.htm": "/",
+            "/spa.html": "/",
+            "/index.htm": "/",
+            "/home.htm": "/",
+            "/home.html": "/",
+            "/李思净的主页": "/",
+            "/travel.htm": "/travel",
+            "/travel.html": "/travel",
+            "/我的旅游": "/travel",
+            "/lens": "/travel",
+            "/lens.htm": "/travel",
+            "/lens.html": "/travel",
+            "/services": "/projects",
+            "/services.htm": "/projects",
+            "/services.html": "/projects",
+            "/projects": "/projects",
+            "/projects.htm": "/projects",
+            "/projects.html": "/projects",
+            "/project": "/projects",
+            "/project.htm": "/projects",
+            "/project.html": "/projects",
+            "/项目": "/projects",
+            "/我的项目": "/projects",
+            "/about": "/about",
+            "/about.htm": "/about",
+            "/about.html": "/about",
+            "/关于": "/about"
         }
     },
     "SOCIAL": {
