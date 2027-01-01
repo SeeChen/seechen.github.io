@@ -1,0 +1,507 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+:root {
+    --paper   : #f5f7f8                                          ;
+    --ink     : #182b25                                          ;
+    --forest  : #235d47                                          ;
+    --light   : #e0eee7                                          ;
+    --line    : #cfdcd7                                          ;
+    --muted   : #546962                                          ;
+    --mono    : "JetBrains Mono", Consolas, monospace            ;
+    color     : var(--ink)                                       ;
+    background: var(--paper)                                     ;
+    font      : 15px/1.6 system-ui, "Microsoft YaHei", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body, h1, h2, p {
+    margin: 0;
+}
+
+a {
+    text-decoration: none   ;
+    color          : inherit;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button, select, input, textarea {
+    border       : 1px solid var(--line);
+    border-radius: 4px                  ;
+    padding      : .65rem .85rem        ;
+    font         : inherit              ;
+    color        : inherit              ;
+    background   : white                ;
+    min-width    : 0                    ;
+    max-width    : 100%                 ;
+}
+
+input:not([type="checkbox"]), textarea, .field select {
+    width: 100%;
+}
+
+textarea {
+    resize : vertical;
+    display: block   ;
+}
+
+button, select, summary {
+    cursor: pointer;
+}
+
+button {
+    font-size: .92rem       ;
+    color    : var(--forest);
+}
+
+button:disabled {
+    opacity: .4     ;
+    cursor : default;
+}
+
+button:hover:not(:disabled) {
+    background: var(--light);
+}
+
+button.primary {
+    background  : var(--forest);
+    color       : white        ;
+    border-color: var(--forest);
+}
+
+button.primary:hover:not(:disabled) {
+    background: #123e2c;
+}
+
+:focus-visible {
+    outline       : 2px solid #6e8d30;
+    outline-offset: 3px              ;
+}
+
+input[type=checkbox] {
+    accent-color: var(--forest);
+    width       : 1.12rem      ;
+    height      : 1.12rem      ;
+}
+
+header {
+    height         : 5rem                 ;
+    padding        : 0 3.5vw              ;
+    border-bottom  : 1px solid var(--line);
+    display        : flex                 ;
+    align-items    : center               ;
+    justify-content: space-between        ;
+    gap            : 1rem                 ;
+}
+
+.brand {
+    font          : 700 1.8rem Georgia, serif;
+    letter-spacing: -.045em                  ;
+    color         : var(--forest)            ;
+}
+
+.brand span {
+    font       : italic 400 1.45rem Georgia, serif;
+    margin-left: .3rem                            ;
+}
+
+#tools, .row, .bar, .heading, .record, .pair, .link, .tick {
+    display    : flex  ;
+    align-items: center;
+    gap        : .85rem;
+    flex-wrap  : wrap  ;
+}
+
+.language-switch:not([hidden]) {
+    display    : grid         ;
+    place-items: center       ;
+    position   : relative     ;
+    width      : 2.75rem      ;
+    height     : 2.75rem      ;
+    color      : var(--forest);
+}
+
+.language-switch select {
+    position: absolute;
+    inset   : 0       ;
+    width   : 100%    ;
+    height  : 100%    ;
+    opacity : 0       ;
+}
+
+.language-switch:has(:focus-visible) {
+    outline: 2px solid var(--forest);
+}
+
+.link {
+    font-weight: 500          ;
+    color      : var(--forest);
+    min-height : 2.7rem       ;
+}
+
+.shell {
+    display              : grid                ;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    max-width            : 88rem               ;
+    margin               : auto                ;
+}
+
+nav {
+    padding     : 0 1.5rem 3rem 1.5rem ;
+    border-right: 1px solid var(--line);
+    min-height  : calc(100vh - 5rem)   ;
+}
+
+nav small {
+    display: block                ;
+    margin : 1.65rem 0 .5rem .9rem;
+}
+
+small, time {
+    font          : .8rem/1.5 var(--mono);
+    letter-spacing: .035em               ;
+    color         : var(--muted)         ;
+}
+
+nav button {
+    background: transparent ;
+    color     : inherit     ;
+    border    : 0           ;
+    display   : block       ;
+    text-align: left        ;
+    padding   : .45rem .9rem;
+    width     : 100%        ;
+}
+
+nav .current {
+    color      : var(--forest);
+    background : var(--light) ;
+    font-weight: 600          ;
+}
+
+nav button.danger {
+    margin-top: .8rem;
+}
+
+main {
+    padding  : 3rem clamp(1.5rem, 5vw, 5.5rem) 6rem;
+    min-width: 0                                   ;
+}
+
+#content[inert] {
+    opacity: .65;
+}
+
+#status {
+    position     : sticky                 ;
+    top          : .7rem                  ;
+    z-index      : 2                      ;
+    background   : var(--light)           ;
+    border-left  : 3px solid var(--forest);
+    padding      : 1rem                   ;
+    margin-bottom: 1rem                   ;
+    white-space  : pre-wrap               ;
+    max-height   : 38vh                   ;
+    overflow     : auto                   ;
+    overflow-wrap: anywhere               ;
+}
+
+.error, button.danger {
+    color: #9d3822;
+}
+
+#status.error {
+    background  : #ffe9db     ;
+    border-color: currentColor;
+}
+
+.heading {
+    justify-content: space-between;
+    margin-bottom  : 1.6rem       ;
+}
+
+.heading small {
+    color: var(--forest);
+}
+
+h1 {
+    font : 500 clamp(2.4rem, 4vw, 3.65rem)/1.2 Georgia, STKaiti, KaiTi, serif;
+    color: var(--forest)                                                     ;
+}
+
+h2 {
+    font-size  : 1.25rem      ;
+    margin     : 2.4rem 0 1rem;
+    font-weight: 550          ;
+}
+
+.hint {
+    color      : var(--muted);
+    line-height: 1.8         ;
+    max-width  : 47rem       ;
+    margin     : .7rem 0     ;
+    font-size  : .95rem      ;
+}
+
+.metrics {
+    display              : grid                 ;
+    grid-template-columns: repeat(4, 1fr)       ;
+    margin               : 2.15rem 0            ;
+    border-block         : 1px solid var(--line);
+}
+
+.metric {
+    display: grid        ;
+    gap    : .4rem       ;
+    padding: 1.35rem 0   ;
+    color  : var(--muted);
+}
+
+.metric strong {
+    font : 400 2.8rem/1.1 Georgia, serif;
+    color: var(--forest)                ;
+}
+
+.record {
+    border-bottom: 1px solid var(--line);
+    padding      : .65rem 0             ;
+}
+
+.record > :first-child {
+    min-width: 7rem;
+}
+
+.record > span, .record > code {
+    flex         : 1       ;
+    overflow-wrap: anywhere;
+    min-width    : 5rem    ;
+}
+
+.record > :last-child {
+    margin-left: auto;
+}
+
+.record .link:first-child {
+    min-width: 1rem;
+}
+
+.plain, .icon {
+    background: transparent;
+    border    : 0          ;
+    text-align: left       ;
+    padding   : .25rem     ;
+}
+
+.plain {
+    font-size: 1rem;
+}
+
+.icon {
+    color: var(--muted);
+}
+
+.grid {
+    display              : grid                     ;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap                  : 1.2rem                   ;
+}
+
+.editor {
+    display              : grid          ;
+    gap                  : 1.15rem       ;
+    margin-top           : 1.4rem        ;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.field {
+    min-width    : 0    ;
+    display      : grid ;
+    gap          : .4rem;
+    align-content: start;
+}
+
+.field > span {
+    color        : var(--muted);
+    font-size    : .9rem       ;
+    overflow-wrap: anywhere    ;
+}
+
+.field .row {
+    padding: .5rem 0;
+}
+
+.tick {
+    flex-wrap: nowrap ;
+    gap      : .45rem ;
+    cursor   : pointer;
+}
+
+.bar {
+    margin-top     : 1.8rem               ;
+    padding-top    : 1rem                 ;
+    border-top     : 1px solid var(--line);
+    justify-content: flex-end             ;
+}
+
+.bar button {
+    padding: .8rem 1.3rem;
+}
+
+.translation {
+    display: grid;
+    gap    : 1rem;
+}
+
+details {
+    border-top: 1px solid var(--line);
+    margin    : .35rem 0             ;
+}
+
+summary {
+    padding      : .75rem .25rem;
+    color        : var(--forest);
+    overflow-wrap: anywhere     ;
+}
+
+summary small {
+    margin-left: 1rem;
+}
+
+details .tree {
+    padding-left: clamp(.6rem, 2vw, 1.6rem);
+    border-left : 2px solid var(--light)   ;
+}
+
+.tree button {
+    padding: .27rem .55rem;
+}
+
+.pair {
+    margin     : .75rem 0;
+    align-items: flex-end;
+}
+
+.pair .field {
+    flex: 1;
+}
+
+.pair .row {
+    gap: .35rem;
+}
+
+code, .source, pre {
+    font: .9rem/1.65 var(--mono);
+}
+
+pre {
+    overflow     : auto    ;
+    white-space  : pre-wrap;
+    overflow-wrap: anywhere;
+    max-height   : 55vh    ;
+}
+
+dialog {
+    border    : 1px solid var(--line);
+    padding   : 1.5rem               ;
+    width     : min(92%, 64rem)      ;
+    background: var(--paper)         ;
+    color     : var(--ink)           ;
+}
+
+dialog form {
+    text-align: right;
+}
+
+dialog::backdrop {
+    background: #0b241f8c;
+}
+
+@media (max-width: 760px) {
+    .shell {
+        display: block;
+    }
+
+    header {
+        height   : auto       ;
+        flex-wrap: wrap       ;
+        padding  : 1rem 1.1rem;
+    }
+
+    .brand {
+        font-size: 1.5rem;
+    }
+
+    #tools {
+        gap: .5rem;
+    }
+
+    #tools button {
+        padding: .5rem .6rem;
+    }
+
+    nav {
+        display      : flex                 ;
+        gap          : .2rem                ;
+        overflow     : auto                 ;
+        padding      : .65rem 1rem          ;
+        min-height   : 0                    ;
+        border       : 0                    ;
+        border-bottom: 1px solid var(--line);
+    }
+
+    nav button {
+        width: auto;
+        flex : none;
+    }
+
+    nav button.danger {
+        margin-top: 0;
+    }
+
+    nav small {
+        display: none;
+    }
+
+    main {
+        padding: 2rem 1.15rem 3rem;
+    }
+
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .metrics {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .record {
+        gap: .5rem;
+    }
+
+    .record time {
+        flex-basis: 100%;
+    }
+
+    .record button.plain {
+        flex: 1;
+    }
+
+    .pair .field {
+        flex-basis: 100%;
+    }
+}

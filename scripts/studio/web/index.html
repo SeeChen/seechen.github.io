@@ -1,0 +1,43 @@
+<!--
+  ~ seechen.github.io
+  ~ https://github.com/SeeChen/seechen.github.io
+  ~
+  ~ Copyright (C) 2024-2026 LEE SEE CHEN.
+  ~
+  ~ This file is licensed under the MIT + No Capture License (MITNC-1.1).
+  ~
+  ~ SPDX-License-Identifier: LicenseRef-MITNC-1.1
+  ~ Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+  -->
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Studio</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/app.js"></script>
+</head>
+<body>
+    <header>
+        <a class="brand" href="/"><span>Studio</span></a>
+        <div id="tools"></div>
+    </header>
+    <template id="languageIcon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.25"/>
+            <ellipse cx="12" cy="12" rx="4" ry="9.25"/>
+            <path d="M2.75 12h18.5"/>
+        </svg>
+    </template>
+    <div class="shell">
+        <nav></nav>
+        <main>
+            <div id="status" role="status" hidden></div>
+            <div id="content"></div>
+        </main>
+    </div>
+    <dialog><form method="dialog"><button>×</button></form><pre></pre></dialog>
+</body>
+</html>

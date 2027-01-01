@@ -64,7 +64,7 @@ def create_command(arguments: argparse.Namespace) -> list[str]:
     """
     output_pattern = arguments.output / '%03d.jpg'
     video_filter = (
-        f'fps=1/{arguments.interval},'
+        f'fps=1/{arguments.interval}:round=up,'
         f'scale={arguments.width}:-2:flags=lanczos'
     )
 
@@ -76,6 +76,10 @@ def create_command(arguments: argparse.Namespace) -> list[str]:
         '-an',
         '-vf',
         video_filter,
+        '-pix_fmt',
+        'yuvj420p',
+        '-threads',
+        '1',
         '-q:v',
         '5',
         '-start_number',

@@ -142,9 +142,11 @@ def main() -> None:
     subprocess.run(
         create_command(
             arguments.ffmpeg,
-            arguments.source,
-            arguments.output,
+            arguments.source.resolve(),
+            pathlib.Path('.'),
         ),
+        # Keep the init fragment and relative playlist entries together on Windows too.
+        cwd=arguments.output,
         check=True,
     )
 
