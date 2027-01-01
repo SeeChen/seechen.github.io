@@ -1,0 +1,253 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+:root {
+    color-scheme: light;
+
+    /* Color tokens */
+    --seechen-color-canvas             : #f5f7f8                  ;
+    --seechen-color-surface            : #ffffff                  ;
+    --seechen-color-surface-muted      : #e8edf0                  ;
+    --seechen-color-surface-dark       : #080c0b                  ;
+    --seechen-color-surface-translucent: rgba(245, 247, 248, 0.86);
+    --seechen-color-dark-translucent   : rgba(8, 12, 11, 0.92)    ;
+    --seechen-color-text               : #182026                  ;
+    --seechen-color-text-muted         : #5f6b73                  ;
+    --seechen-color-border             : #d2d9dd                  ;
+    --seechen-color-primary            : #2d6a4f                  ;
+    --seechen-color-primary-soft       : #d9eee4                  ;
+    --seechen-color-accent             : #38a3a5                  ;
+    --seechen-color-accent-soft        : #d7f1ef                  ;
+    --seechen-color-amber              : #6f8f2f                  ;
+    --seechen-color-amber-soft         : #e6edbf                  ;
+    --seechen-color-amber-deep         : #3f531c                  ;
+    --seechen-color-warm               : #e88d67                  ;
+    --seechen-color-highlight          : #fff3c4                  ;
+    --seechen-color-neutral            : #cfd8dc                  ;
+    --seechen-color-rose               : #d96c75                  ;
+    --seechen-color-scrim-dark-start   : rgba(15, 17, 16, 0.85)   ;
+    --seechen-color-scrim-dark-end     : rgba(10, 12, 11, 0.95)   ;
+    --seechen-color-on-dark-border     : rgba(217, 238, 228, 0.18);
+    --seechen-color-on-dark-hover      : rgba(217, 238, 228, 0.06);
+
+    /* Travel map tokens */
+    --seechen-travel-map-space         : #030706                  ;
+    --seechen-travel-map-ocean         : #071514                  ;
+    --seechen-travel-map-ocean-light   : #173936                  ;
+    --seechen-travel-map-atmosphere    : rgba(89, 171, 147, 0.32) ;
+    --seechen-travel-map-land          : rgba(207, 216, 220, 0.13);
+    --seechen-travel-map-border        : rgba(217, 238, 228, 0.3) ;
+    --seechen-travel-map-visited       : #39745a                  ;
+    --seechen-travel-map-visited-border: #a5d0bd                  ;
+    --seechen-travel-map-hover         : #8aa542                  ;
+    --seechen-travel-map-current       : #d3ad55                  ;
+    --seechen-travel-map-grid          : rgba(217, 238, 228, 0.08);
+    --seechen-travel-map-star          : #f5f7f8                  ;
+
+    /* Typography tokens */
+    --seechen-font-body         : system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --seechen-font-title        : var(--seechen-font-brand)                                                                             ;
+    --seechen-font-brand        : 'SeeChen Brand', Georgia, serif                                                                       ;
+    --seechen-font-mono         : 'SeeChen Mono', 'SFMono-Regular', Consolas, monospace                                                 ;
+    --seechen-font-pixel        : 'SeeChen Pixel', 'SeeChen Mono', monospace                                                            ;
+    --seechen-font-accent       : 'SeeChen Amber', 'STKaiti', 'KaiTi', serif                                                            ;
+    --seechen-font-size-2xs     : 0.625rem                                                                                              ;
+    --seechen-font-size-xs      : 0.75rem                                                                                               ;
+    --seechen-font-size-sm      : 0.875rem                                                                                              ;
+    --seechen-font-size-md      : 1rem                                                                                                  ;
+    --seechen-font-size-lg      : 1.125rem                                                                                              ;
+    --seechen-font-size-xl      : 1.5rem                                                                                                ;
+    --seechen-font-size-2xl     : 2rem                                                                                                  ;
+    --seechen-font-size-display : 3rem                                                                                                  ;
+    --seechen-line-height-tight : 1.15                                                                                                  ;
+    --seechen-line-height-normal: 1.6                                                                                                   ;
+
+    /* Spacing tokens */
+    --seechen-space-2xs: 0.25rem;
+    --seechen-space-xs : 0.5rem ;
+    --seechen-space-sm : 0.75rem;
+    --seechen-space-md : 1rem   ;
+    --seechen-space-lg : 1.5rem ;
+    --seechen-space-xl : 2rem   ;
+    --seechen-space-2xl: 3rem   ;
+
+    /* Layout tokens */
+    --seechen-layout-page-padding          : 1rem ;
+    --seechen-layout-content-width         : 100% ;
+    --seechen-layout-wide-content-width    : 90rem;
+    --seechen-layout-header-height         : 4rem ;
+    --seechen-layout-header-expanded-height: 8rem ;
+    --seechen-layout-footer-height         : 4rem ;
+
+    /* Shape and elevation tokens */
+    --seechen-radius-xs   : 0.125rem                                      ;
+    --seechen-radius-sm   : 0.25rem                                       ;
+    --seechen-radius-md   : 0.5rem                                        ;
+    --seechen-radius-lg   : 0.75rem                                       ;
+    --seechen-radius-xl   : 1rem                                          ;
+    --seechen-radius-round: 999px                                         ;
+    --seechen-shadow-soft : 0 0.5rem 1.5rem rgba(66, 132, 255, 0.16)      ;
+    --seechen-shadow-title: 0 0.125rem 0.25rem rgba(59, 130, 246, 0.3)    ;
+
+    /* Motion tokens */
+    --seechen-motion-fast            : 160ms                           ;
+    --seechen-motion-normal          : 240ms                           ;
+    --seechen-motion-panel           : 360ms                           ;
+    --seechen-motion-drawer          : 680ms                           ;
+    --seechen-motion-slow            : 3s                              ;
+    --seechen-motion-ease-standard   : cubic-bezier(0.2, 0, 0, 1)      ;
+    --seechen-motion-ease-emphasized : cubic-bezier(0.4, 0, 0.2, 1)    ;
+
+    /* Layer tokens */
+    --seechen-z-base           : 0   ;
+    --seechen-z-navigation     : 100 ;
+    --seechen-z-overlay        : 900 ;
+    --seechen-z-loading        : 1000;
+    --seechen-z-loading-content: 1001;
+
+    /* Loading page tokens */
+    --seechen-loading-logo-size       : 10dvh                              ;
+    --seechen-loading-logo-offset-y   : 30dvh                              ;
+    --seechen-loading-title-size      : 8dvh                               ;
+    --seechen-loading-title-height    : 10dvh                              ;
+    --seechen-loading-status-size     : 3dvh                               ;
+    --seechen-loading-status-height   : 10dvh                              ;
+    --seechen-loading-status-offset-y : 20dvh                              ;
+    --seechen-loading-dot-top         : 70dvh                              ;
+    --seechen-loading-dot-size        : 1.25rem                            ;
+    --seechen-loading-dot-gap         : 1.25rem                            ;
+    --seechen-loading-dot-jump        : 1.25rem                            ;
+    --seechen-loading-dot-color       : var(--seechen-color-amber)         ;
+    --seechen-loading-bg-start        : var(--seechen-color-primary-soft)  ;
+    --seechen-loading-bg-end          : var(--seechen-color-canvas)        ;
+    --seechen-loading-bg-pulse-start  : var(--seechen-color-accent-soft)   ;
+    --seechen-loading-bg-pulse-end    : var(--seechen-color-amber-soft)    ;
+
+    /* Media player tokens */
+    --seechen-media-control-height          : 4rem      ;
+    --seechen-media-center-control-size     : 5.5rem    ;
+    --seechen-media-preview-width           : 12rem     ;
+    --seechen-media-passive-progress-height : 0.1875rem ;
+    --seechen-media-seek-thumb-size         : 1rem      ;
+    --seechen-media-volume-safe-zone-height : 1rem      ;
+}
+
+@media (min-width: 768px) {
+    :root {
+        --seechen-layout-page-padding : 2rem ;
+        --seechen-layout-content-width: 45rem;
+        --seechen-font-size-display   : 4rem ;
+    }
+}
+
+@media (min-width: 1200px) {
+    :root {
+        --seechen-layout-page-padding          : 3rem   ;
+        --seechen-layout-content-width         : 67.5rem;
+        --seechen-layout-header-expanded-height: 11rem  ;
+        --seechen-font-size-display            : 5rem   ;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-height      : 100%                       ;
+    background-color: var(--seechen-color-canvas);
+    font-size       : 100%                       ;
+    scrollbar-width : none                       ;
+    text-size-adjust: 100%                       ;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    min-height      : 100%                             ;
+    margin          : 0                                ;
+    background-color: var(--seechen-color-canvas)      ;
+    color           : var(--seechen-color-text)        ;
+    font-family     : var(--seechen-font-body)         ;
+    font-size       : var(--seechen-font-size-md)      ;
+    line-height     : var(--seechen-line-height-normal);
+    text-rendering  : optimizeLegibility               ;
+}
+
+img,
+svg {
+    display  : block;
+    max-width: 100% ;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+a {
+    color          : inherit;
+    text-decoration: none   ;
+}
+
+p {
+    margin-block: 0;
+}
+
+.context-normal {
+    color      : var(--seechen-color-text);
+    font-family: var(--seechen-font-body) ;
+}
+
+.title-normal {
+    background             : linear-gradient(
+        90deg,
+        var(--seechen-color-primary) 0%,
+        var(--seechen-color-accent) 100%
+    )                                                                ;
+    background-clip        : text                                    ;
+    color                  : transparent                             ;
+    filter                 : drop-shadow(var(--seechen-shadow-title));
+    font-family            : var(--seechen-font-title)               ;
+    line-height            : var(--seechen-line-height-tight)        ;
+    -webkit-background-clip: text                                    ;
+    -webkit-text-fill-color: transparent                             ;
+}
+
+.notInDisplay {
+    display: none !important;
+}
+
+.scrollBarNotDisplay {
+    scrollbar-width: none;
+}
+
+.scrollBarNotDisplay::-webkit-scrollbar {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration       : 1ms !important ;
+        animation-iteration-count: 1 !important   ;
+        scroll-behavior          : auto !important;
+        transition-duration      : 1ms !important ;
+    }
+}

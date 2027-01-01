@@ -1,0 +1,32 @@
+{
+    "server": {
+        "port": 8710,
+        "previewPort": 0,
+        "uploadMiB": 512,
+        "formMiB": 16
+    },
+    "media": {
+        "image": {"directory": "/assets/images/pages", "size": 2560},
+        "cover": {"directory": "/assets/images/pages/articles", "size": 2000},
+        "photo": {"directory": "/assets/images/travel", "size": 2560, "thumbnail": 760},
+        "video": {"directory": "/assets/videos/pages/home", "poster": 1440, "preview": 320}
+    },
+    "album": {"pageSize": 24, "maxPageSize": 500},
+    "interface": {
+        "navigation": {
+            "start": ["overview"],
+            "create": ["article", "photos", "video", "asset", "maps"],
+            "edit": ["home", "album", "travel", "projects", "articles", "about", "translations", "site", "documents"],
+            "tools": ["changes"]
+        },
+        "shortcuts": ["article", "photos", "video", "projects"],
+        "recent": 6,
+        "initialDocument": {
+            "home": "CURRENT_STATE",
+            "travel": "GEOGRAPHY",
+            "projects": "CATALOG",
+            "articles": "CATALOG",
+            "about": "CONTENT"
+        }
+    }
+}

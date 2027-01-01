@@ -1,0 +1,20 @@
+{
+    "MAX_VISIBLE": {
+        "MOBILE": 3,
+        "TABLET": 3,
+        "DESKTOP": 3
+    },
+    "ITEMS": [
+        {
+            "ID": "seechen-amber",
+            "CATEGORY_KEY": "WORK_PROJECT_AMBER_CATEGORY",
+            "TITLE_KEY": "WORK_PROJECT_AMBER_TITLE",
+            "DESCRIPTION_KEY": "WORK_PROJECT_AMBER_DESCRIPTION",
+            "LINK_TEXT_KEY": "WORK_PROJECT_VIEW_PROJECT",
+            "WEIGHT": 100,
+            "ENABLED": true,
+            "FROM_CATALOG": true,
+            "HREF": "/projects/seechen-amber"
+        }
+    ]
+}

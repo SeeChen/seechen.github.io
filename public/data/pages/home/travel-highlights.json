@@ -1,0 +1,8 @@
+{
+    "MAX_VISIBLE": {
+        "MOBILE": 10,
+        "TABLET": 20,
+        "DESKTOP": 20
+    },
+    "ITEMS": []
+}

@@ -1,0 +1,307 @@
+{
+    "SITE": {
+        "NAME": "SEECHEN",
+        "EDITORIAL_NAME": "SEECHEN LEE",
+        "DOMAIN": "seechen.com",
+        "HOME_SECTIONS": {
+            "TRAVEL_HIGHLIGHTS": false,
+            "YEAR_CHRONICLE": false,
+            "CURRENT_STATE": false
+        },
+        "IMAGES": {
+            "PORTRAIT": "/assets/images/pages/home/hero.avif",
+            "SHARE": "/assets/images/pages/about/amber-en.png",
+            "WORKSPACE": "/assets/images/pages/home/workspace.png"
+        },
+        "LINKS": {
+            "HOSTING": {
+                "HREF": "https://pages.github.com/",
+                "LABEL": "GitHub Pages"
+            },
+            "ISSUES": {
+                "HREF": "https://github.com/SeeChen/seechen.github.io/issues",
+                "LABEL": "GitHub Issues"
+            }
+        }
+    },
+    "CURRENT_RELEASE": "amber",
+    "RELEASES": [
+        {
+            "ID": "amber",
+            "VERSION": "A",
+            "NAME": "Amber",
+            "YEAR": "2026.07",
+            "LOCALIZED_NAME_KEY": "RELEASE_AMBER_NAME",
+            "DESCRIPTION_KEY": "RELEASE_AMBER_DESCRIPTION"
+        }
+    ],
+    "DATA": {
+        "HOME": {
+            "WORK_PROJECTS": "/public/data/pages/home/work-projects.json",
+            "TRAVEL_HIGHLIGHTS": "/public/data/pages/home/travel-highlights.json",
+            "YEAR_CHRONICLE": "/public/data/pages/home/year-chronicle.json",
+            "CURRENT_STATE": "/public/data/pages/home/current-state.json"
+        },
+        "TRAVEL": {
+            "GEOGRAPHY": "/public/data/pages/travel/geography.json"
+        },
+        "PROJECTS": {
+            "CATALOG": "/public/data/pages/projects/catalog.json"
+        },
+        "ARTICLES": {
+            "CATALOG": "/public/data/pages/articles/catalog.json"
+        },
+        "ABOUT": {
+            "CONTENT": "/public/data/pages/about/sections.json"
+        }
+    },
+    "ROUTER": {
+        "PAGE_DEFAULTS": {
+            "TRAVEL": {
+                "NAVIGATION": {
+                    "VARIANT": "GLOBE"
+                },
+                "SHELL": {
+                    "FOOTER": false
+                },
+                "TITLE": {
+                    "NAMESPACE": "SHELL",
+                    "KEY": "MENU_TRAVEL"
+                }
+            },
+            "PROJECTS": {
+                "TITLE": {
+                    "NAMESPACE": "SHELL",
+                    "KEY": "MENU_PROJECTS"
+                }
+            },
+            "ARTICLES": {
+                "TITLE": {
+                    "NAMESPACE": "SHELL",
+                    "KEY": "MENU_ARTICLES"
+                }
+            }
+        },
+        "ROUTES": [
+            {
+                "NAME": "HOME",
+                "PATH": "/",
+                "PAGE": "HOME",
+                "LAYOUT": "HOME",
+                "ENABLED": true,
+                "NAVIGATION": {
+                    "VARIANT": "EDITORIAL",
+                    "COLLAPSE_AT": 160,
+                    "EXPAND_AT": 16
+                },
+                "TITLE": {
+                    "NAMESPACE": "SHELL",
+                    "KEY": "MENU_HOME"
+                },
+                "MENU": {
+                    "VISIBLE": true,
+                    "ORDER": 10,
+                    "LABEL_KEY": "MENU_HOME",
+                    "DESCRIPTION_KEY": "MENU_HOME_DESCRIPTION"
+                }
+            },
+            {
+                "NAME": "TRAVEL",
+                "PATH": "/travel",
+                "PAGE": "TRAVEL",
+                "LAYOUT": "TRAVEL",
+                "ENABLED": true,
+                "MENU": {
+                    "VISIBLE": true,
+                    "ORDER": 20,
+                    "LABEL_KEY": "MENU_TRAVEL",
+                    "DESCRIPTION_KEY": "MENU_TRAVEL_DESCRIPTION"
+                }
+            },
+            {
+                "NAME": "TRAVEL_AREA",
+                "PATH": "/travel/:areaId",
+                "PAGE": "TRAVEL",
+                "LAYOUT": "TRAVEL",
+                "ACTIVE_MENU": "TRAVEL"
+            },
+            {
+                "NAME": "TRAVEL_SUBDIVISION",
+                "PATH": "/travel/:areaId/:subdivisionId",
+                "PAGE": "TRAVEL",
+                "LAYOUT": "TRAVEL",
+                "ACTIVE_MENU": "TRAVEL"
+            },
+            {
+                "NAME": "TRAVEL_PHOTO",
+                "PATH": "/travel/:areaId/:subdivisionId/photo/:photoId",
+                "PAGE": "TRAVEL",
+                "LAYOUT": "TRAVEL",
+                "ACTIVE_MENU": "TRAVEL"
+            },
+            {
+                "NAME": "PROJECTS",
+                "PATH": "/projects",
+                "PAGE": "PROJECTS",
+                "LAYOUT": "PROJECTS",
+                "ENABLED": true,
+                "MENU": {
+                    "VISIBLE": true,
+                    "ORDER": 30,
+                    "LABEL_KEY": "MENU_PROJECTS",
+                    "DESCRIPTION_KEY": "MENU_PROJECTS_DESCRIPTION"
+                }
+            },
+            {
+                "NAME": "PROJECT_STORY",
+                "PATH": "/projects/:slug",
+                "PAGE": "PROJECTS",
+                "LAYOUT": "PROJECT_STORY",
+                "ACTIVE_MENU": "PROJECTS"
+            },
+            {
+                "NAME": "ARTICLES",
+                "PATH": "/articles",
+                "PAGE": "ARTICLES",
+                "LAYOUT": "ARTICLES",
+                "ENABLED": true,
+                "MENU": {
+                    "VISIBLE": true,
+                    "ORDER": 40,
+                    "LABEL_KEY": "MENU_ARTICLES",
+                    "DESCRIPTION_KEY": "MENU_ARTICLES_DESCRIPTION"
+                }
+            },
+            {
+                "NAME": "ARTICLE",
+                "PATH": "/articles/:slug",
+                "PAGE": "ARTICLES",
+                "LAYOUT": "ARTICLE",
+                "ACTIVE_MENU": "ARTICLES"
+            },
+            {
+                "NAME": "ABOUT",
+                "PATH": "/about",
+                "PAGE": "ABOUT",
+                "LAYOUT": "ABOUT",
+                "ENABLED": true,
+                "TITLE": {
+                    "NAMESPACE": "SHELL",
+                    "KEY": "MENU_ABOUT"
+                },
+                "MENU": {
+                    "VISIBLE": true,
+                    "ORDER": 50,
+                    "LABEL_KEY": "MENU_ABOUT",
+                    "DESCRIPTION_KEY": "MENU_ABOUT_DESCRIPTION"
+                }
+            },
+            {
+                "NAME": "NOT_FOUND",
+                "PATH": "*",
+                "PAGE": "NOT_FOUND",
+                "LAYOUT": "NOT_FOUND",
+                "TITLE": {
+                    "NAMESPACE": "SHELL",
+                    "KEY": "NOT_FOUND"
+                }
+            }
+        ],
+        "PATH_ALIASES": {
+            "/home": "/",
+            "/index": "/",
+            "/index.html": "/",
+            "/主页": "/",
+            "/我的主页": "/",
+            "/travel": "/travel",
+            "/trip": "/travel",
+            "/journey": "/travel",
+            "/traveling": "/travel",
+            "/旅行": "/travel",
+            "/旅游": "/travel",
+            "/我的旅行": "/travel",
+            "/spa": "/",
+            "/spa.htm": "/",
+            "/spa.html": "/",
+            "/index.htm": "/",
+            "/home.htm": "/",
+            "/home.html": "/",
+            "/李思净的主页": "/",
+            "/travel.htm": "/travel",
+            "/travel.html": "/travel",
+            "/我的旅游": "/travel",
+            "/lens": "/travel",
+            "/lens.htm": "/travel",
+            "/lens.html": "/travel",
+            "/services": "/projects",
+            "/services.htm": "/projects",
+            "/services.html": "/projects",
+            "/projects": "/projects",
+            "/projects.htm": "/projects",
+            "/projects.html": "/projects",
+            "/project": "/projects",
+            "/project.htm": "/projects",
+            "/project.html": "/projects",
+            "/项目": "/projects",
+            "/我的项目": "/projects",
+            "/about": "/about",
+            "/about.htm": "/about",
+            "/about.html": "/about",
+            "/关于": "/about"
+        }
+    },
+    "SOCIAL": {
+        "MAX_VISIBLE": {
+            "MOBILE": 3,
+            "TABLET": 4,
+            "DESKTOP": 5
+        },
+        "ITEMS": [
+            {
+                "ID": "github",
+                "LABEL": "GitHub",
+                "SHORT_LABEL": "GH",
+                "ICON": "/assets/images/icons/ico_github.png",
+                "HREF": "https://github.com/SeeChen",
+                "PRIORITY": 100,
+                "ENABLED": true
+            },
+            {
+                "ID": "instagram",
+                "LABEL": "Instagram",
+                "SHORT_LABEL": "IG",
+                "ICON": "/assets/images/icons/ico_instagram.png",
+                "HREF": "https://www.instagram.com/seechen_lee/",
+                "PRIORITY": 90,
+                "ENABLED": true
+            },
+            {
+                "ID": "facebook",
+                "LABEL": "Facebook",
+                "SHORT_LABEL": "FB",
+                "ICON": "/assets/images/icons/ico_facebook.png",
+                "HREF": "https://www.facebook.com/SeeChen00/",
+                "PRIORITY": 80,
+                "ENABLED": true
+            },
+            {
+                "ID": "email",
+                "LABEL": "Email",
+                "SHORT_LABEL": "@",
+                "ICON": "/assets/images/icons/ico_gmail.png",
+                "HREF": "mailto:leeseechen@gmail.com",
+                "PRIORITY": 70,
+                "ENABLED": true
+            },
+            {
+                "ID": "linkedin",
+                "LABEL": "LinkedIn",
+                "SHORT_LABEL": "IN",
+                "ICON": "/assets/images/icons/ico_linkedin.png",
+                "HREF": "https://www.linkedin.com/in/seechen-lee/",
+                "PRIORITY": 95,
+                "ENABLED": true
+            }
+        ]
+    }
+}

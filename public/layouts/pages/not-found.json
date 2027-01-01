@@ -1,0 +1,31 @@
+{
+    "tag": "section",
+    "props": { "class": "not-found", "data-seechen-page": "not-found", "aria-labelledby": "not-found-title" },
+    "children": [
+        {
+            "tag": "div",
+            "props": { "class": "not-found__code", "aria-hidden": "true" },
+            "children": [
+                "4",
+                { "tag": "span", "props": { "class": "not-found__compass" } },
+                "4"
+            ]
+        },
+        {
+            "tag": "div",
+            "props": { "class": "not-found__copy" },
+            "children": [
+                { "tag": "h1", "props": { "id": "not-found-title" }, "lang": "SHELL", "children": ["NOT_FOUND_TITLE"] },
+                { "tag": "p", "lang": "SHELL", "children": ["NOT_FOUND_DESCRIPTION"] },
+                {
+                    "tag": "a",
+                    "props": { "data-seechen-slot": "home" },
+                    "children": [
+                        { "tag": "span", "props": { "aria-hidden": "true" }, "children": ["←"] },
+                        { "tag": "span", "lang": "SHELL", "children": ["NOT_FOUND_HOME"] }
+                    ]
+                }
+            ]
+        }
+    ]
+}

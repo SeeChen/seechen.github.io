@@ -1,0 +1,41 @@
+{
+    "tag": "div",
+    "props": {
+        "class": "projects",
+        "data-seechen-page": "projects"
+    },
+    "children": [
+        {
+            "tag": "header",
+            "props": {
+                "class": "projects__hero"
+            },
+            "children": [
+                {
+                    "tag": "h1",
+                    "props": {
+                        "class": "projects__title"
+                    },
+                    "lang": "PROJECTS",
+                    "children": [
+                        "TITLE"
+                    ]
+                },
+                {
+                    "tag": "div",
+                    "props": {
+                        "class": "projects__controls",
+                        "data-seechen-slot": "controls"
+                    }
+                }
+            ]
+        },
+        {
+            "tag": "div",
+            "props": {
+                "class": "projects__entries",
+                "data-seechen-slot": "entries"
+            }
+        }
+    ]
+}

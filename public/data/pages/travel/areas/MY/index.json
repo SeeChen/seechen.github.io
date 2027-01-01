@@ -1,0 +1,25 @@
+{
+    "AREA_ID": "MY",
+    "SUBDIVISIONS": [
+        {
+            "ID": "MY-01",
+            "PHOTO_COUNT": 0
+        },
+        {
+            "ID": "MY-07",
+            "PHOTO_COUNT": 0
+        },
+        {
+            "ID": "MY-10",
+            "PHOTO_COUNT": 0
+        },
+        {
+            "ID": "MY-14",
+            "PHOTO_COUNT": 0
+        },
+        {
+            "ID": "MY-16",
+            "PHOTO_COUNT": 0
+        }
+    ]
+}

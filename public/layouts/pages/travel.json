@@ -1,0 +1,701 @@
+{
+    "tag": "div",
+    "props": {
+        "class": "seechen-page seechen-travel",
+        "data-seechen-page": "travel"
+    },
+    "children": [
+        {
+            "tag": "section",
+            "props": {
+                "class": "seechen-travel__stage",
+                "aria-labelledby": "seechenTravelTitle"
+            },
+            "children": [
+                {
+                    "tag": "div",
+                    "props": {
+                        "class": "seechen-travel__map",
+                        "role": "region",
+                        "data-seechen-slot": "travel-map"
+                    },
+                    "children": [
+                        {
+                            "tag": "div",
+                            "props": {
+                                "class": "seechen-travel__map-viewport",
+                                "data-seechen-travel-map": "true"
+                            },
+                            "children": [
+                                {
+                                    "tag": "canvas",
+                                    "props": {
+                                        "class": "seechen-travel__map-canvas",
+                                        "tabindex": "0",
+                                        "data-seechen-travel-map-canvas": "true",
+                                        "data-seechen-interactive": "false",
+                                        "data-seechen-map-control": "true",
+                                        "data-seechen-slot": "travel-map-canvas"
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "tag": "div",
+                                    "props": {
+                                        "class": "seechen-travel__gallery",
+                                        "data-seechen-slot": "travel-gallery",
+                                        "data-seechen-travel-gallery": "true",
+                                        "role": "region",
+                                        "aria-labelledby": "seechenTravelGalleryTitle",
+                                        "hidden": "hidden"
+                                    },
+                                    "children": [
+                                        {
+                                            "tag": "div",
+                                            "props": {
+                                                "class": "seechen-travel__gallery-surface"
+                                            },
+                                            "children": [
+                                                {
+                                                    "tag": "header",
+                                                    "props": {
+                                                        "class": "seechen-travel__gallery-header"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "tag": "div",
+                                                            "props": {
+                                                                "class": "seechen-travel__gallery-identity"
+                                                            },
+                                                            "children": [
+                                                                {
+                                                                    "tag": "button",
+                                                                    "props": {
+                                                                        "class": "seechen-travel__gallery-back",
+                                                                        "type": "button",
+                                                                        "data-seechen-action": "travel-back"
+                                                                    },
+                                                                    "children": [
+                                                                        {
+                                                                            "tag": "span",
+                                                                            "props": {
+                                                                                "aria-hidden": "true"
+                                                                            },
+                                                                            "children": ["←"]
+                                                                        },
+                                                                        {
+                                                                            "tag": "span",
+                                                                            "lang": "TRAVEL",
+                                                                            "children": ["GALLERY_BACK"]
+                                                                        }
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "tag": "p",
+                                                                    "props": {
+                                                                        "class": "seechen-travel__gallery-kicker"
+                                                                    },
+                                                                    "lang": "TRAVEL",
+                                                                    "children": ["GALLERY_TITLE"]
+                                                                },
+                                                                {
+                                                                    "tag": "h2",
+                                                                    "props": {
+                                                                        "id": "seechenTravelGalleryTitle",
+                                                                        "class": "seechen-travel__gallery-title",
+                                                                        "data-seechen-travel-gallery-title": "true"
+                                                                    },
+                                                                    "children": []
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "tag": "div",
+                                                            "props": {
+                                                                "class": "seechen-travel__gallery-summary"
+                                                            },
+                                                            "children": [
+                                                                {
+                                                                    "tag": "p",
+                                                                    "props": {
+                                                                        "class": "seechen-travel__gallery-summary-label"
+                                                                    },
+                                                                    "lang": "TRAVEL",
+                                                                    "children": ["GALLERY_COLLECTION_LABEL"]
+                                                                },
+                                                                {
+                                                                    "tag": "p",
+                                                                    "props": {
+                                                                        "class": "seechen-travel__photo-status",
+                                                                        "data-seechen-slot": "travel-gallery-status",
+                                                                        "role": "status"
+                                                                    },
+                                                                    "children": []
+                                                                },
+                                                                {
+                                                                    "tag": "p",
+                                                                    "props": {
+                                                                        "class": "seechen-travel__gallery-summary-text"
+                                                                    },
+                                                                    "lang": "TRAVEL",
+                                                                    "children": ["GALLERY_COLLECTION_DESCRIPTION"]
+                                                                },
+                                                                {
+                                                                    "tag": "p",
+                                                                    "props": {
+                                                                        "class": "seechen-travel__gallery-count",
+                                                                        "data-seechen-travel-gallery-count": "true",
+                                                                        "aria-live": "polite"
+                                                                    },
+                                                                    "children": []
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "tag": "div",
+                                                    "props": {
+                                                        "class": "seechen-travel__gallery-filters"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "tag": "section",
+                                                            "props": {
+                                                                "class": "seechen-travel__gallery-filter-group",
+                                                                "aria-labelledby": "seechenTravelAreaFilter"
+                                                            },
+                                                            "children": [
+                                                                {
+                                                                    "tag": "p",
+                                                                    "props": {
+                                                                        "id": "seechenTravelAreaFilter",
+                                                                        "class": "seechen-travel__gallery-filter-title"
+                                                                    },
+                                                                    "lang": "TRAVEL",
+                                                                    "children": ["GALLERY_AREA_FILTER"]
+                                                                },
+                                                                {
+                                                                    "tag": "div",
+                                                                    "props": {
+                                                                        "class": "seechen-travel__gallery-filter-options",
+                                                                        "data-seechen-travel-gallery-areas": "true"
+                                                                    },
+                                                                    "children": []
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "tag": "section",
+                                                            "props": {
+                                                                "class": "seechen-travel__gallery-filter-group",
+                                                                "aria-labelledby": "seechenTravelTagFilter"
+                                                            },
+                                                            "children": [
+                                                                {
+                                                                    "tag": "p",
+                                                                    "props": {
+                                                                        "id": "seechenTravelTagFilter",
+                                                                        "class": "seechen-travel__gallery-filter-title"
+                                                                    },
+                                                                    "lang": "TRAVEL",
+                                                                    "children": ["GALLERY_TAG_FILTER"]
+                                                                },
+                                                                {
+                                                                    "tag": "div",
+                                                                    "props": {
+                                                                        "class": "seechen-travel__gallery-filter-options",
+                                                                        "data-seechen-travel-gallery-tags": "true"
+                                                                    },
+                                                                    "children": []
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "tag": "div",
+                                                    "props": {
+                                                        "class": "seechen-travel__gallery-scroll",
+                                                        "data-seechen-travel-gallery-scroll": "true"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "tag": "div",
+                                                            "props": {
+                                                                "class": "seechen-travel__gallery-columns",
+                                                                "data-seechen-travel-gallery-columns": "true"
+                                                            },
+                                                            "children": []
+                                                        },
+                                                        {
+                                                            "tag": "div",
+                                                            "props": {
+                                                                "class": "seechen-travel__gallery-error",
+                                                                "data-seechen-travel-gallery-error": "true",
+                                                                "role": "alert",
+                                                                "hidden": "hidden"
+                                                            },
+                                                            "children": [
+                                                                {
+                                                                    "tag": "span",
+                                                                    "lang": "TRAVEL",
+                                                                    "children": ["GALLERY_LOAD_ERROR"]
+                                                                },
+                                                                {
+                                                                    "tag": "button",
+                                                                    "props": {
+                                                                        "class": "seechen-travel__gallery-retry",
+                                                                        "type": "button",
+                                                                        "data-seechen-gallery-retry": "true"
+                                                                    },
+                                                                    "lang": "TRAVEL",
+                                                                    "children": ["GALLERY_RETRY"]
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "tag": "p",
+                                                            "props": {
+                                                                "class": "seechen-travel__gallery-empty",
+                                                                "data-seechen-travel-gallery-empty": "true",
+                                                                "hidden": "hidden"
+                                                            },
+                                                            "lang": "TRAVEL",
+                                                            "children": ["GALLERY_EMPTY"]
+                                                        },
+                                                        {
+                                                            "tag": "div",
+                                                            "props": {
+                                                                "class": "seechen-travel__gallery-loading",
+                                                                "data-seechen-travel-gallery-loading": "true",
+                                                                "role": "status",
+                                                                "aria-live": "polite",
+                                                                "hidden": "hidden"
+                                                            },
+                                                            "children": [
+                                                                {
+                                                                    "tag": "p",
+                                                                    "props": {
+                                                                        "class": "seechen-travel__gallery-loading-dots"
+                                                                    },
+                                                                    "component": "LOADING_DOT",
+                                                                    "children": []
+                                                                },
+                                                                {
+                                                                    "tag": "p",
+                                                                    "props": {
+                                                                        "class": "seechen-travel__gallery-loading-text"
+                                                                    },
+                                                                    "lang": "TRAVEL",
+                                                                    "children": ["GALLERY_LOADING"]
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "tag": "p",
+                                                            "props": {
+                                                                "class": "seechen-travel__gallery-sentinel",
+                                                                "data-seechen-travel-gallery-sentinel": "true",
+                                                                "aria-hidden": "true"
+                                                            },
+                                                            "children": []
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "tag": "dialog",
+                                    "props": {
+                                        "class": "seechen-travel__photo-viewer",
+                                        "data-seechen-travel-photo-viewer": "true",
+                                        "role": "dialog",
+                                        "aria-modal": "true",
+                                        "aria-labelledby": "seechenTravelPhotoTitle",
+                                        "hidden": "hidden"
+                                    },
+                                    "children": [
+                                        {
+                                            "tag": "div",
+                                            "props": {
+                                                "class": "seechen-travel__photo-scroll",
+                                                "data-seechen-travel-photo-scroll": "true"
+                                            },
+                                            "children": [
+                                                {
+                                                    "tag": "header",
+                                                    "props": {
+                                                        "class": "seechen-travel__photo-toolbar"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "tag": "button",
+                                                            "props": {
+                                                                "class": "seechen-travel__photo-back",
+                                                                "type": "button",
+                                                                "data-seechen-photo-action": "back"
+                                                            },
+                                                            "children": [
+                                                                {
+                                                                    "tag": "span",
+                                                                    "props": {
+                                                                        "aria-hidden": "true"
+                                                                    },
+                                                                    "children": ["←"]
+                                                                },
+                                                                {
+                                                                    "tag": "span",
+                                                                    "lang": "TRAVEL",
+                                                                    "children": ["PHOTO_BACK"]
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "tag": "p",
+                                                            "props": {
+                                                                "class": "seechen-travel__photo-position",
+                                                                "data-seechen-travel-photo-position": "true",
+                                                                "aria-live": "polite"
+                                                            },
+                                                            "children": []
+                                                        },
+                                                        {
+                                                            "tag": "div",
+                                                            "props": {
+                                                                "class": "seechen-travel__photo-meta"
+                                                            },
+                                                            "children": [
+                                                                {
+                                                                    "tag": "p",
+                                                                    "props": {
+                                                                        "data-seechen-travel-photo-location": "true"
+                                                                    },
+                                                                    "children": []
+                                                                },
+                                                                {
+                                                                    "tag": "p",
+                                                                    "props": {
+                                                                        "data-seechen-travel-photo-date": "true",
+                                                                        "hidden": "hidden"
+                                                                    },
+                                                                    "children": []
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "tag": "button",
+                                                            "props": {
+                                                                "class": "seechen-travel__photo-direction seechen-travel__photo-direction--previous",
+                                                                "type": "button",
+                                                                "data-seechen-photo-action": "previous",
+                                                                "data-seechen-photo-swipe": "true"
+                                                            },
+                                                            "children": ["←"]
+                                                        },
+                                                        {
+                                                            "tag": "button",
+                                                            "props": {
+                                                                "class": "seechen-travel__photo-direction seechen-travel__photo-direction--next",
+                                                                "type": "button",
+                                                                "data-seechen-photo-action": "next",
+                                                                "data-seechen-photo-swipe": "true"
+                                                            },
+                                                            "children": ["→"]
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "tag": "figure",
+                                                    "props": {
+                                                        "class": "seechen-travel__photo-figure"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "tag": "div",
+                                                            "props": {
+                                                                "class": "seechen-travel__photo-media",
+                                                                "data-seechen-photo-swipe": "true"
+                                                            },
+                                                            "children": [
+                                                                {
+                                                                    "tag": "img",
+                                                                    "props": {
+                                                                        "class": "seechen-travel__photo-image seechen-travel__photo-image--outgoing",
+                                                                        "data-seechen-travel-photo-outgoing-image": "true",
+                                                                        "alt": "",
+                                                                        "aria-hidden": "true",
+                                                                        "hidden": "hidden"
+                                                                    },
+                                                                    "children": []
+                                                                },
+                                                                {
+                                                                    "tag": "img",
+                                                                    "props": {
+                                                                        "class": "seechen-travel__photo-image",
+                                                                        "data-seechen-travel-photo-image": "true",
+                                                                        "alt": ""
+                                                                    },
+                                                                    "children": []
+                                                                },
+                                                                {
+                                                                    "tag": "div",
+                                                                    "props": {
+                                                                        "class": "seechen-travel__photo-loading",
+                                                                        "data-seechen-travel-photo-loading": "true",
+                                                                        "aria-hidden": "true"
+                                                                    },
+                                                                    "children": [
+                                                                        {
+                                                                            "tag": "p",
+                                                                            "props": {},
+                                                                            "component": "LOADING_DOT",
+                                                                            "children": []
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "tag": "div",
+                                                    "props": {
+                                                        "class": "seechen-travel__photo-content"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "tag": "article",
+                                                            "props": {
+                                                                "class": "seechen-travel__photo-narrative"
+                                                            },
+                                                            "children": [
+                                                                {
+                                                                    "tag": "h2",
+                                                                    "props": {
+                                                                        "id": "seechenTravelPhotoTitle",
+                                                                        "class": "seechen-travel__photo-title",
+                                                                        "data-seechen-travel-photo-title": "true"
+                                                                    },
+                                                                    "children": []
+                                                                },
+                                                                {
+                                                                    "tag": "p",
+                                                                    "props": {
+                                                                        "class": "seechen-travel__photo-description",
+                                                                        "data-seechen-travel-photo-description": "true"
+                                                                    },
+                                                                    "children": []
+                                                                },
+                                                                {
+                                                                    "tag": "div",
+                                                                    "props": {
+                                                                        "class": "seechen-travel__photo-tags",
+                                                                        "data-seechen-travel-photo-tags": "true"
+                                                                    },
+                                                                    "children": []
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "tag": "aside",
+                                                            "props": {
+                                                                "class": "seechen-travel__photo-specs",
+                                                                "data-seechen-travel-photo-specs": "true"
+                                                            },
+                                                            "children": [
+                                                                {
+                                                                    "tag": "p",
+                                                                    "props": {
+                                                                        "class": "seechen-travel__photo-specs-title"
+                                                                    },
+                                                                    "lang": "TRAVEL",
+                                                                    "children": ["PHOTO_CAPTURE_NOTES"]
+                                                                },
+                                                                {
+                                                                    "tag": "dl",
+                                                                    "props": {
+                                                                        "data-seechen-travel-photo-spec-list": "true"
+                                                                    },
+                                                                    "children": []
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "tag": "section",
+                                                    "props": {
+                                                        "class": "seechen-travel__photo-related",
+                                                        "data-seechen-travel-photo-related-section": "true"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "tag": "h3",
+                                                            "props": {
+                                                                "class": "seechen-travel__photo-related-title"
+                                                            },
+                                                            "lang": "TRAVEL",
+                                                            "children": ["PHOTO_RELATED"]
+                                                        },
+                                                        {
+                                                            "tag": "div",
+                                                            "props": {
+                                                                "class": "seechen-travel__photo-related-list",
+                                                                "data-seechen-travel-photo-related": "true"
+                                                            },
+                                                            "children": []
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "tag": "button",
+                            "props": {
+                                "class": "seechen-travel__back",
+                                "type": "button",
+                                "data-seechen-action": "travel-back",
+                                "data-seechen-map-control": "true",
+                                "data-seechen-slot": "travel-back"
+                            },
+                            "children": [
+                                {
+                                    "tag": "span",
+                                    "props": {
+                                        "class": "seechen-travel__back-icon",
+                                        "aria-hidden": "true"
+                                    },
+                                    "children": ["←"]
+                                }
+                            ]
+                        },
+                        {
+                            "tag": "header",
+                            "props": {
+                                "class": "seechen-travel__location"
+                            },
+                            "children": [
+                                {
+                                    "tag": "h1",
+                                    "props": {
+                                        "id": "seechenTravelTitle",
+                                        "class": "seechen-travel__location-title",
+                                        "data-seechen-slot": "travel-title",
+                                        "data-seechen-travel-title": "true",
+                                        "aria-live": "polite"
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "tag": "p",
+                                    "props": {
+                                        "class": "seechen-travel__photo-status",
+                                        "data-seechen-slot": "travel-map-status",
+                                        "role": "status"
+                                    },
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "tag": "button",
+                            "props": {
+                                "class": "seechen-travel__notice",
+                                "type": "button",
+                                "data-seechen-action": "open-map-notice",
+                                "aria-controls": "seechenMapNotice",
+                                "aria-haspopup": "dialog",
+                                "data-seechen-map-control": "true",
+                                "data-seechen-slot": "travel-notice"
+                            },
+                            "children": [
+                                {
+                                    "tag": "span",
+                                    "props": {
+                                        "class": "seechen-travel__notice-icon",
+                                        "aria-hidden": "true"
+                                    },
+                                    "children": ["i"]
+                                },
+                                {
+                                    "tag": "span",
+                                    "props": {
+                                        "class": "seechen-travel__notice-label"
+                                    },
+                                    "lang": "TRAVEL",
+                                    "children": ["MAP_NOTICE_ACTION"]
+                                }
+                            ]
+                        },
+                        {
+                            "tag": "dialog",
+                            "lang": "TRAVEL",
+                            "props": {
+                                "class": "seechen-travel__notice-dialog",
+                                "id": "seechenMapNotice",
+                                "aria-labelledby": "seechenMapNoticeTitle",
+                                "aria-describedby": "seechenMapNoticeText",
+                                "closedby": "any"
+                            },
+                            "children": [
+                                {
+                                    "tag": "h2",
+                                    "props": { "id": "seechenMapNoticeTitle" },
+                                    "children": ["MAP_NOTICE_ACTION"]
+                                },
+                                {
+                                    "tag": "p",
+                                    "props": { "id": "seechenMapNoticeText" },
+                                    "children": ["MAP_DISCLAIMER"]
+                                },
+                                {
+                                    "tag": "form",
+                                    "props": { "method": "dialog" },
+                                    "children": [
+                                        {
+                                            "tag": "button",
+                                            "props": { "type": "submit" },
+                                            "children": ["MAP_NOTICE_CLOSE"]
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "tag": "div",
+                            "props": {
+                                "data-seechen-map-control": "true",
+                                "class": "seechen-travel__trace"
+                            },
+                            "children": [
+                                {
+                                    "tag": "p",
+                                    "props": {
+                                        "class": "seechen-travel__trace-title"
+                                    },
+                                    "lang": "TRAVEL",
+                                    "children": ["MAP_TRACE_TITLE"]
+                                },
+                                {
+                                    "tag": "nav",
+                                    "props": {
+                                        "class": "seechen-travel__trace-items",
+                                        "data-seechen-slot": "travel-trace"
+                                    },
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

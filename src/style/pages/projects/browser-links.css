@@ -1,0 +1,449 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+.amber-links {
+    --links-ink   : #e1f6e9                                                                  ;
+    --links-muted : #adcebe                                                                  ;
+    --links-gold  : #ffc579                                                                  ;
+    --links-rule  : rgb(194 237 209 / 26%)                                                   ;
+    --links-inset : clamp(1rem, 4vw, 4rem)                                                   ;
+    --links-ease  : cubic-bezier(.2, .75, .18, 1)                                            ;
+    container-type: inline-size                                                              ;
+    position      : relative                                                                 ;
+    isolation     : isolate                                                                  ;
+    min-width     : 0                                                                        ;
+    width         : 100%                                                                     ;
+    padding-block : clamp(1.25rem, 3vw, 3rem)                                                ;
+    background    : radial-gradient(ellipse at 50% 44%, #224d3c 0%, transparent 65%), #09271f;
+    color         : var(--links-ink)                                                         ;
+    overflow-wrap : anywhere                                                                 ;
+}
+
+.amber-links [data-track][hidden] {
+    display: none;
+}
+
+.amber-links :is(a, button):focus-visible {
+    outline       : 2px solid var(--links-gold);
+    outline-offset: 4px                        ;
+}
+
+.amber-links .amber-links__bar {
+    display        : flex                               ;
+    justify-content: space-between                      ;
+    align-items    : center                             ;
+    gap            : 1rem                               ;
+    margin-inline  : var(--links-inset)                 ;
+    border-bottom  : 1px solid var(--links-rule)        ;
+    font           : .82rem/1.5 var(--seechen-font-mono);
+}
+
+.amber-links .amber-links__replay {
+    display    : flex              ;
+    align-items: center            ;
+    gap        : .75rem            ;
+    color      : var(--links-muted);
+}
+
+.amber-links .amber-links__replay::before {
+    content      : ''                ;
+    flex         : none              ;
+    width        : .5rem             ;
+    height       : .5rem             ;
+    border-radius: 50%               ;
+    background   : var(--links-gold) ;
+    box-shadow   : 0 0 1rem #ffb95199;
+}
+
+.amber-links .amber-links__open {
+    display        : inline-flex      ;
+    align-items    : center           ;
+    justify-content: end              ;
+    gap            : .65rem           ;
+    min-height     : 48px             ;
+    color          : var(--links-gold);
+    text-align     : end              ;
+    text-decoration: none             ;
+}
+
+.amber-links .amber-links__open::after {
+    content  : '↗'   ;
+    font-size: 1.25em;
+}
+
+.amber-links .amber-links__open:hover {
+    text-decoration      : underline;
+    text-underline-offset: .35em    ;
+}
+
+.amber-links .amber-links__url {
+    display   : block                                                     ;
+    margin    : clamp(1.5rem, 3cqw, 3rem) var(--links-inset) 0            ;
+    color     : var(--links-ink)                                          ;
+    text-align: center                                                    ;
+    font      : clamp(.9rem, 1.7cqw, 1.6rem)/1.65 var(--seechen-font-mono);
+}
+
+.amber-links .amber-links__hash {
+    color      : var(--links-gold);
+    white-space: nowrap           ;
+}
+
+.amber-links .amber-links__stage {
+    position   : relative                  ;
+    display    : grid                      ;
+    place-items: center                    ;
+    overflow   : clip                      ;
+    min-height : clamp(19rem, 29cqw, 30rem);
+}
+
+.amber-links .amber-links__signal {
+    position      : absolute;
+    inset         : 0       ;
+    width         : 100%    ;
+    height        : 100%    ;
+    fill          : none    ;
+    pointer-events: none    ;
+}
+
+.amber-links .amber-links__line {
+    stroke       : #a2e7bd           ;
+    stroke-width : .75               ;
+    opacity      : .28               ;
+    vector-effect: non-scaling-stroke;
+}
+
+.amber-links .amber-links__pulse {
+    stroke           : var(--links-gold) ;
+    stroke-dasharray : .065 .94          ;
+    stroke-dashoffset: -.12              ;
+    stroke-width     : 2                 ;
+    vector-effect    : non-scaling-stroke;
+}
+
+.amber-links .amber-links__mark {
+    position       : absolute                                         ;
+    inset          : 0                                                ;
+    display        : flex                                             ;
+    align-items    : center                                           ;
+    justify-content: center                                           ;
+    font           : 600 min(26cqw, 26rem)/1 var(--seechen-font-brand);
+    letter-spacing : -.035em                                          ;
+    padding-right  : .035em                                           ;
+    padding-top    : .045em                                           ;
+    pointer-events : none                                             ;
+    user-select    : none                                             ;
+}
+
+.amber-links .amber-links__glyph {
+    --links-exit       : -62%                  ;
+    text-shadow        : 0 .035em .22em #0a211c;
+    -webkit-text-stroke: .004em currentColor   ;
+}
+
+.amber-links .amber-links__glyph:nth-child(2) {
+    --links-exit: 0%                 ;
+    color       : var(--links-gold)  ;
+    text-shadow : 0 0 .28em #ffb85838;
+}
+
+.amber-links .amber-links__glyph:last-child {
+    --links-exit: 62%;
+}
+
+.amber-links .amber-links__article {
+    position     : relative                                 ;
+    visibility   : hidden                                   ;
+    width        : min(48rem, 100% - 2 * var(--links-inset));
+    padding-block: 2rem                                     ;
+}
+
+.amber-links .amber-links__title {
+    margin: 0                                                            ;
+    color : var(--links-muted)                                           ;
+    font  : 400 clamp(.85rem, 1.2cqw, 1rem)/1.55 var(--seechen-font-mono);
+}
+
+.amber-links .amber-links__anchor {
+    display            : block                                                        ;
+    margin-block       : .85rem 1.05rem                                               ;
+    color              : var(--links-gold)                                            ;
+    font               : 600 clamp(2.5rem, 6cqw, 5.4rem)/1.1 var(--seechen-font-brand);
+    letter-spacing     : -.02em                                                       ;
+    -webkit-text-stroke: .009em currentColor                                          ;
+}
+
+.amber-links .amber-links__excerpt {
+    margin: 0                                                              ;
+    color : var(--links-ink)                                               ;
+    font  : 400 clamp(1rem, 1.55cqw, 1.35rem)/1.65 var(--seechen-font-body);
+}
+
+.amber-links .amber-links__actions {
+    display        : flex              ;
+    justify-content: center            ;
+    gap            : .8rem             ;
+    padding-inline : var(--links-inset);
+}
+
+.amber-links .amber-links__choice {
+    display        : inline-flex                          ;
+    justify-content: center                               ;
+    align-items    : center                               ;
+    gap            : .75rem                               ;
+    min-height     : 48px                                 ;
+    padding        : .75rem 1.6rem                        ;
+    border         : 1px solid var(--links-rule)          ;
+    border-radius  : 2.5rem                               ;
+    background     : transparent                          ;
+    color          : var(--links-ink)                     ;
+    font           : 500 1rem/1.4 var(--seechen-font-body);
+    cursor         : pointer                              ;
+}
+
+.amber-links .amber-links__choice::before {
+    content     : ''                      ;
+    flex        : none                    ;
+    border-block: .32em solid transparent ;
+    border-left : .52em solid currentColor;
+}
+
+.amber-links .amber-links__choice:hover {
+    border-color: var(--links-gold);
+}
+
+.amber-links:not([data-playing]) .amber-links__choice:first-child,
+.amber-links .amber-links__choice[aria-pressed='true'] {
+    border-color: var(--links-gold);
+    color       : #102e25          ;
+    background  : var(--links-gold);
+}
+
+.amber-links .amber-links__record {
+    display: grid;
+}
+
+/* Keep the controls still when the two explanations wrap differently. */
+.amber-links .amber-links__track[hidden] {
+    display   : grid  ;
+    visibility: hidden;
+}
+
+.amber-links .amber-links__track {
+    grid-area            : 1 / 1                                           ;
+    display              : grid                                            ;
+    grid-template-columns: repeat(3, minmax(0, 1fr))                       ;
+    margin               : clamp(2rem, 4.5cqw, 4.5rem) var(--links-inset) 0;
+    padding              : 0                                               ;
+    list-style           : none                                            ;
+}
+
+.amber-links .amber-links__step {
+    position     : relative                   ;
+    display      : grid                       ;
+    align-content: start                      ;
+    gap          : .55rem                     ;
+    border-top   : 1px solid var(--links-rule);
+    padding      : 1.4rem 3cqw 0 0            ;
+}
+
+.amber-links .amber-links__step::before {
+    content      : ''               ;
+    position     : absolute         ;
+    top          : -.31rem          ;
+    left         : 0                ;
+    width        : .56rem           ;
+    height       : .56rem           ;
+    border-radius: 50%              ;
+    background   : var(--links-gold);
+}
+
+.amber-links .amber-links__event {
+    color: var(--links-gold)                                               ;
+    font : 400 clamp(.88rem, 1.25cqw, 1.12rem)/1.4 var(--seechen-font-mono);
+}
+
+.amber-links .amber-links__detail {
+    color: var(--links-muted)                                             ;
+    font : 400 clamp(.9rem, 1.12cqw, 1.05rem)/1.6 var(--seechen-font-body);
+}
+
+.amber-links[data-playing] .amber-links__article {
+    visibility: visible;
+}
+
+.amber-links[data-playing] .amber-links__glyph {
+    opacity: 0;
+}
+
+.amber-links[data-playing] .amber-links__signal {
+    mask-image: linear-gradient(to right, #000, transparent 23% 77%, #000);
+    opacity   : .48                                                       ;
+}
+
+@container (max-width: 46rem) {
+    .amber-links .amber-links__bar {
+        gap      : .5rem ;
+        font-size: .72rem;
+    }
+
+    .amber-links .amber-links__replay,
+    .amber-links .amber-links__open {
+        gap: .4rem;
+    }
+
+    .amber-links .amber-links__mark {
+        font-size: 40cqw;
+    }
+
+    .amber-links .amber-links__stage {
+        min-height: 14rem;
+    }
+
+    .amber-links .amber-links__actions {
+        gap: .6rem;
+    }
+
+    .amber-links .amber-links__choice {
+        flex          : 1 1 0 ;
+        gap           : .4rem ;
+        max-width     : 13rem ;
+        padding-inline: .45rem;
+        font-size     : .88rem;
+    }
+
+    .amber-links .amber-links__track {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .amber-links .amber-links__step {
+        gap        : .3rem                      ;
+        padding    : 0 0 1.25rem 1.25rem        ;
+        border-top : none                       ;
+        border-left: 1px solid var(--links-rule);
+    }
+
+    .amber-links .amber-links__step:last-child {
+        padding-bottom: 0;
+    }
+
+    .amber-links .amber-links__step::before {
+        top : .33rem ;
+        left: -.31rem;
+    }
+
+    .amber-links[data-playing] .amber-links__signal {
+        opacity: .15;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .amber-links * {
+        transition-property: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .amber-links .amber-links__choice {
+        transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+    }
+
+    .amber-links .amber-links__choice:active {
+        transform: scale(.96);
+    }
+
+    .amber-links[data-playing] .amber-links__glyph {
+        animation: amber-links-depart 1.04s var(--links-ease) both;
+    }
+
+    .amber-links[data-playing] .amber-links__signal {
+        animation: amber-links-signal 1.2s ease backwards;
+    }
+
+    .amber-links[data-playing] .amber-links__pulse {
+        animation: amber-links-pulse 1.05s ease-in-out;
+    }
+
+    .amber-links[data-playing] .amber-links__title,
+    .amber-links[data-playing] .amber-links__anchor,
+    .amber-links[data-playing] .amber-links__excerpt {
+        animation: amber-links-arrive .6s var(--links-ease) .68s backwards;
+    }
+
+    .amber-links[data-playing] .amber-links__anchor {
+        animation-delay: .8s;
+    }
+
+    .amber-links[data-playing] .amber-links__excerpt {
+        animation-delay: .93s;
+    }
+
+    .amber-links[data-playing] .amber-links__step {
+        animation: amber-links-light .6s ease backwards;
+    }
+
+    .amber-links[data-playing] .amber-links__step:nth-child(2) {
+        animation-delay: .36s;
+    }
+
+    .amber-links[data-playing] .amber-links__step:last-child {
+        animation-delay: .81s;
+    }
+}
+
+@keyframes amber-links-depart {
+    0% {
+        opacity  : .12                         ;
+        transform: translateY(.07em) scale(.94);
+    }
+
+    26%, 46% {
+        opacity  : 1   ;
+        transform: none;
+    }
+
+    100% {
+        opacity  : 0                                        ;
+        transform: translateX(var(--links-exit)) scale(1.45);
+    }
+}
+
+@keyframes amber-links-pulse {
+    from {
+        stroke-dashoffset: 0;
+    }
+
+    to {
+        stroke-dashoffset: -.935;
+    }
+}
+
+@keyframes amber-links-signal {
+    0%, 35% {
+        mask-image: none;
+        opacity   : 1   ;
+    }
+}
+
+@keyframes amber-links-arrive {
+    from {
+        transform: translateY(1.5rem);
+        opacity  : 0                 ;
+    }
+}
+
+@keyframes amber-links-light {
+    from {
+        opacity  : .42              ;
+        transform: translateY(.4rem);
+    }
+}

@@ -1,0 +1,385 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+.hermit-canopy[data-flow] {
+    --phase             : var(--hermit-phase, 1)                                           ;
+    --caption           : var(--hermit-caption, 1)                                         ;
+    --rise              : var(--hermit-in, 1)                                              ;
+    --leave             : var(--hermit-out, 0)                                             ;
+    --shift             : var(--hermit-travel, 0)                                          ;
+    --fire              : #ffc669                                                          ;
+    --ice               : #8affdf                                                          ;
+    --growth            : clamp(.22, .22 + .58 * var(--phase) + .2 * var(--leave), 1)      ;
+    position            : relative                                                         ;
+    isolation           : isolate                                                          ;
+    container-type      : size                                                             ;
+    min-height          : 15rem                                                            ;
+    overflow            : clip                                                             ;
+    overflow-clip-margin: 3vw                                                              ;
+    text-align          : center                                                           ;
+    color               : #f7f6ea                                                          ;
+    background          : radial-gradient(ellipse at 50% 64.5%, #35564980, transparent 35%);
+}
+
+.hermit-canopy[data-flow='return'] {
+    --growth: var(--rise)                                                     ;
+    --fire  : color-mix(in srgb, #ffc669, var(--ice) calc(var(--rise) * 100%));
+}
+
+.hermit-canopy::before {
+    content   : ""                                                                                ;
+    position  : absolute                                                                          ;
+    inset     : calc(-1 * var(--hermit-inset, 0px)) -3vw -1vh                                     ;
+    z-index   : -3                                                                                ;
+    background: radial-gradient(ellipse at 50% 65%, #164542 0%, #0a2529 39%, #031316 80%), #061c1e;
+}
+
+.hermit-canopy .canopy-art {
+    position        : absolute                                                                                                                               ;
+    z-index         : -1                                                                                                                                     ;
+    inset           : 0 -3vw                                                                                                                                 ;
+    width           : calc(100% + 6vw)                                                                                                                       ;
+    max-width       : none                                                                                                                                   ;
+    mask-image      : linear-gradient(90deg, transparent, black 12%, black 88%, transparent), linear-gradient(transparent, black 10%, black 86%, transparent);
+    mask-composite  : intersect                                                                                                                              ;
+    height          : 100%                                                                                                                                   ;
+    fill            : none                                                                                                                                   ;
+    stroke          : var(--ice)                                                                                                                             ;
+    stroke-linecap  : round                                                                                                                                  ;
+    transform-origin: 50% 64.5%                                                                                                                              ;
+    transform       : scale(calc(1 + .53 * var(--leave) + .25 * (1 - var(--rise))))                                                                          ;
+}
+
+.hermit-canopy .canopy-art path {
+    vector-effect: non-scaling-stroke;
+}
+
+.hermit-canopy .canopy-narrow {
+    display: none;
+}
+
+.hermit-canopy .canopy-dust {
+    opacity     : .3                                  ;
+    stroke-width: 1.6                                 ;
+    transform   : translateY(calc(-6% * var(--shift)));
+}
+
+.hermit-canopy .canopy-tide {
+    opacity     : .24                                 ;
+    stroke-width: .48                                 ;
+    transform   : translateY(calc(-9% * var(--shift)));
+}
+
+.hermit-canopy .canopy-wake {
+    opacity     : .15                                  ;
+    stroke-width: .75                                  ;
+    stroke      : #d4b275                              ;
+    transform   : translateY(calc(-16% * var(--shift)));
+}
+
+.hermit-canopy .canopy-mist {
+    stroke-width: 1.8                                  ;
+    stroke      : #fff4c4                              ;
+    opacity     : calc(.56 - var(--leave) * .49)       ;
+    transform   : translateY(calc(-19% * var(--shift)));
+}
+
+.hermit-canopy .canopy-silk {
+    opacity     : calc(.08 + .14 * var(--growth));
+    stroke-width: .72                            ;
+    stroke      : var(--fire)                    ;
+}
+
+.hermit-canopy .canopy-stem {
+    stroke-width: 1.4;
+    opacity     : .38;
+}
+
+.hermit-canopy .canopy-sap {
+    stroke           : var(--fire)                     ;
+    stroke-width     : 2.5                             ;
+    filter           : drop-shadow(0 0 5px var(--fire));
+    stroke-dasharray : 1                               ;
+    stroke-dashoffset: calc(1 - var(--growth))         ;
+}
+
+.hermit-canopy .canopy-tip {
+    fill  : var(--fire)                     ;
+    stroke: none                            ;
+    filter: drop-shadow(0 0 4px var(--fire));
+}
+
+.hermit-canopy .canopy-echo {
+    position   : absolute                                                               ;
+    left       : 36%                                                                    ;
+    width      : 28%                                                                    ;
+    top        : 39%                                                                    ;
+    color      : #b1f4e3                                                                ;
+    font-size  : clamp(.68rem, 1.18cqw, 1.4rem)                                         ;
+    line-height: 1.7                                                                    ;
+    opacity    : calc(.46 - var(--leave) - var(--phase))                                ;
+    mask-image : linear-gradient(95deg, transparent, black 30%, #0005 74%, transparent) ;
+    transform  : translateY(calc(-75% * var(--shift) - 32% * var(--phase))) skewY(-6deg);
+    filter     : blur(calc(.5px + 6px * var(--leave)))                                  ;
+}
+
+.hermit-canopy .canopy-voice {
+    display    : block ;
+    white-space: nowrap;
+    overflow   : hidden;
+}
+
+.hermit-canopy .canopy-voice:nth-child(2) {
+    margin-left: 20%;
+    opacity    : .7 ;
+}
+
+.hermit-canopy[data-flow='return'] :is(.canopy-echo, .canopy-mist) {
+    opacity: calc(.55 * (1 - var(--rise)));
+}
+
+.hermit-canopy .canopy-signal {
+    position     : absolute                                                                                                                                       ;
+    top          : 64.5%                                                                                                                                          ;
+    left         : 50%                                                                                                                                            ;
+    width        : max(2.5rem, min(18cqh, 18cqw))                                                                                                                 ;
+    aspect-ratio : 1                                                                                                                                              ;
+    border-radius: 50%                                                                                                                                            ;
+    transform    : translate(-50%, -50%) scale(calc(1 + var(--leave) * 1.45 + (1 - var(--rise)) * .75))                                                           ;
+    color        : var(--fire)                                                                                                                                    ;
+    background   : radial-gradient(ellipse at 33% 11%, #ffffffbd, transparent 15%), radial-gradient(circle at 53% 39%, #122323 33%, #06161b 49%, currentColor 71%);
+    box-shadow   : 0 0 1.1rem #ffdf846b, 0 0 5rem #ffb84a69, inset 0 0 1px 1px currentColor                                                                       ;
+}
+
+.hermit-canopy .canopy-glass {
+    width          : 100%                             ;
+    height         : 100%                             ;
+    fill           : none                             ;
+    stroke         : currentColor                     ;
+    stroke-width   : 2                                ;
+    stroke-linecap : round                            ;
+    stroke-linejoin: round                            ;
+    filter         : drop-shadow(0 0 4px currentColor);
+}
+
+.hermit-canopy .canopy-rim {
+    opacity     : .26;
+    stroke-width: .6 ;
+}
+
+.hermit-canopy .canopy-trace {
+    stroke-dasharray : 1                      ;
+    stroke-dashoffset: calc(1 - var(--growth));
+}
+
+.hermit-canopy .canopy-letters {
+    stroke-width: 4;
+}
+
+.hermit-canopy .canopy-task {
+    opacity: 0;
+}
+
+.hermit-canopy[data-flow='grow'] .canopy-task {
+    opacity: 1;
+}
+
+.hermit-canopy[data-flow='grow'] :is(.canopy-bubble, .canopy-letters) {
+    opacity: 0;
+}
+
+.hermit-canopy .canopy-seal {
+    stroke-width     : 4;
+    stroke-dasharray : 1;
+    stroke-dashoffset: 1;
+}
+
+.hermit-canopy[data-flow='return'] .canopy-seal {
+    stroke-dashoffset: clamp(0, 2 - 2 * var(--rise), 1);
+}
+
+.hermit-canopy[data-flow='return'] :is(.canopy-bubble, .canopy-letters) {
+    opacity: 0;
+}
+
+.hermit-canopy[data-flow='return'] .canopy-task {
+    opacity: calc(1.6 - 3 * var(--rise));
+}
+
+.hermit-canopy .canopy-root {
+    position   : absolute                                   ;
+    margin     : 0                                          ;
+    top        : 79%                                        ;
+    left       : 4%                                         ;
+    width      : 92%                                        ;
+    font-size  : clamp(1.1rem, min(3.25cqw, 5.3cqh), 3.1rem);
+    line-height: 1.18                                       ;
+    font-weight: 500                                        ;
+    text-wrap  : balance                                    ;
+    color      : inherit                                    ;
+    text-align : center                                     ;
+    opacity    : min(var(--caption), 1 - 3 * var(--leave))  ;
+}
+
+.hermit-canopy .canopy-crown {
+    position        : absolute                                                         ;
+    inset           : 0                                                                ;
+    margin          : 0                                                                ;
+    opacity         : min(var(--caption), 1 - 3 * var(--leave) - 2 * (1 - var(--rise)));
+    transform-origin: 50% 64.5%                                                        ;
+    transform       : scale(calc(1 + .53 * var(--leave) + .25 * (1 - var(--rise))))    ;
+}
+
+.hermit-canopy .canopy-topic {
+    position   : absolute                                   ;
+    width      : 28%                                        ;
+    left       : 0                                          ;
+    bottom     : 65%                                        ;
+    text-wrap  : balance                                    ;
+    font-size  : clamp(.89rem, min(1.63cqw, 3.1cqh), 1.6rem);
+    line-height: 1.32                                       ;
+    text-shadow: 0 1px 6px #031316                          ;
+}
+
+.hermit-canopy .canopy-method {
+    left  : 36%;
+    bottom: 79%;
+}
+
+.hermit-canopy .canopy-progress {
+    left  : 72%;
+    bottom: 63%;
+}
+
+.hermit-canopy[data-flow='grow'] :is(.canopy-topic, .canopy-limb) {
+    --emerge: clamp(0, (var(--phase) - var(--cue, .08)) * 6, 1);
+    opacity : var(--emerge)                                    ;
+}
+
+.hermit-canopy[data-flow='grow'] :is(.canopy-method, [data-topic='method']) {
+    --cue: .29;
+}
+
+.hermit-canopy[data-flow='grow'] :is(.canopy-progress, [data-topic='progress']) {
+    --cue: .5;
+}
+
+.hermit-canopy[data-flow='grow'] .canopy-topic {
+    transform: translateY(calc((1 - var(--emerge)) * 1em));
+}
+
+.hermit-canopy[data-flow='grow'] [data-topic='source'] {
+    opacity: calc(.46 + .54 * var(--emerge));
+}
+
+.hermit-canopy .canopy-term {
+    color        : var(--fire)                                         ;
+    font         : 500 max(.79rem, .74em)/1.25 var(--seechen-font-mono);
+    margin-bottom: .42em                                               ;
+}
+
+.hermit-canopy .canopy-detail {
+    margin: 0;
+}
+
+@media (orientation: portrait) {
+    .hermit-canopy[data-flow] {
+        min-height: 32rem;
+    }
+
+    .hermit-canopy .canopy-wide {
+        display: none;
+    }
+
+    .hermit-canopy .canopy-mist {
+        stroke-width: .82;
+        opacity     : .28;
+    }
+
+    .hermit-canopy .canopy-narrow {
+        display: block;
+    }
+
+    .hermit-canopy .canopy-topic {
+        width    : 68%                                       ;
+        bottom   : 80%                                       ;
+        font-size: clamp(.8rem, min(4.1cqw, 2.68cqh), 1.4rem);
+    }
+
+    .hermit-canopy .canopy-method {
+        left  : 32%;
+        bottom: 64%;
+    }
+
+    .hermit-canopy .canopy-progress {
+        left  : 0  ;
+        bottom: 46%;
+    }
+
+    .hermit-canopy .canopy-echo {
+        left     : 19%  ;
+        width    : 62%  ;
+        top      : 55%  ;
+        font-size: .7rem;
+    }
+
+    .hermit-canopy .canopy-root {
+        top      : 78%                                      ;
+        font-size: clamp(1rem, min(6.3cqw, 4.45cqh), 2.4rem);
+    }
+
+    .hermit-canopy .canopy-signal {
+        width: clamp(4.4rem, 23cqw, 16vh);
+    }
+}
+
+@media (orientation: landscape) and (max-height: 650px) {
+    .hermit-canopy .canopy-topic {
+        width      : 32%                                       ;
+        font-size  : clamp(.78rem, min(2cqw, 4.25cqh), 1.12rem);
+        line-height: 1.14                                      ;
+    }
+
+    .hermit-canopy .canopy-term {
+        font-size    : .91em;
+        margin-bottom: .2em ;
+    }
+
+    .hermit-canopy .canopy-method {
+        left  : 34%;
+        bottom: 72%;
+    }
+
+    .hermit-canopy .canopy-progress {
+        left: 68%;
+    }
+
+    .hermit-canopy .canopy-art {
+        top   : 9% ;
+        height: 86%;
+    }
+
+    .hermit-canopy .canopy-echo {
+        top        : 36%;
+        line-height: 1.3;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hermit-canopy[data-flow] {
+        --phase  : 1;
+        --caption: 1;
+        --rise   : 1;
+        --leave  : 0;
+        --shift  : 0;
+    }
+}

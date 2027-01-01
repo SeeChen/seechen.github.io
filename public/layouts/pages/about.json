@@ -1,0 +1,24 @@
+{
+    "tag": "div",
+    "props": { "class": "about", "data-seechen-page": "about", "id": "about" },
+    "children": [
+        {
+            "tag": "header",
+            "props": { "class": "about__hero", "data-seechen-slot": "hero" },
+            "children": [
+                {
+                    "tag": "div",
+                    "props": { "class": "about__lead", "data-seechen-slot": "lead" },
+                    "children": [
+                        { "tag": "p", "props": { "class": "about__label" }, "lang": "ABOUT", "children": ["PAGE_LABEL"] },
+                        { "tag": "h1", "props": { "class": "about__title" }, "lang": "ABOUT", "children": ["TITLE"] }
+                    ]
+                }
+            ]
+        },
+        {
+            "tag": "div",
+            "props": { "class": "about__content", "data-seechen-slot": "sections" }
+        }
+    ]
+}

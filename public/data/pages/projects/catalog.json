@@ -1,0 +1,141 @@
+{
+    "featured": "seechen-amber",
+    "items": [
+        {
+            "id": "seechen-amber",
+            "presentation": "browser",
+            "enabled": true,
+            "order": 10,
+            "slug": "seechen-amber",
+            "wordmark": "Amber.",
+            "tags": [
+                "HTML",
+                "CSS",
+                "JavaScript"
+            ],
+            "source": "https://github.com/SeeChen/seechen.github.io",
+            "copy": {
+                "en_US": {
+                    "category": "Web engineering",
+                    "title": "SeeChen / Amber",
+                    "summary": "I built this site in plain JavaScript. Switch pages, then unfold the globe and follow Kuala Lumpur’s boundary onto the map.",
+                    "preview": {
+                        "src": "/assets/images/pages/about/amber-en.png",
+                        "alt": "The project page of the Amber website"
+                    },
+                    "story": [
+                        {
+                            "scene": "layers",
+                            "heading": "Change the page. Keep the site.",
+                            "body": "Switch from Travel to Articles. The navigation stays put. The old page releases its listeners as the router changes pages. This demo uses the site’s own virtual DOM to update just what changed.",
+                            "labels": {
+                                "brand": "SeeChen",
+                                "bar": "Shared navigation",
+                                "paper": "Page content",
+                                "base": "Native router",
+                                "switch": "Try a page change",
+                                "travel": "Travel",
+                                "articles": "Articles",
+                                "previous": "Go back",
+                                "travelNote": "Travel is mounted. The map is in view.",
+                                "articlesNote": "Travel has unmounted. The map stops listening and the article list takes over."
+                            }
+                        },
+                        {
+                            "scene": "globe",
+                            "heading": "Keep your eye on Kuala Lumpur",
+                            "body": "Scroll down to unfold the globe, or back up to fold it again. Drag the timeline to follow the amber dot as the same point on Kuala Lumpur’s boundary moves from the sphere to the flat map.",
+                            "area": "MY",
+                            "feature": "MY-14",
+                            "center": [
+                                125,
+                                20
+                            ],
+                            "labels": {
+                                "place": "Kuala Lumpur",
+                                "alt": "Malaysia unfolds from the globe onto a flat map. A dot tracks the same point on the boundary of Kuala Lumpur.",
+                                "reveal": "Add subdivision borders",
+                                "fade": "Fade out the world map",
+                                "morph": "Move each vertex",
+                                "end": "Malaysia in full",
+                                "seek": "Map transition time in milliseconds",
+                                "loading": "Loading map boundaries…",
+                                "error": "The map couldn’t load.",
+                                "retry": "Try again"
+                            }
+                        },
+                        {
+                            "scene": "release",
+                            "heading": "You’re already using Amber.",
+                            "body": "I write in Markdown, arrange photos and preview both languages in SeeChen Studio. Once I export the static files, the site runs on its own, even with the editor closed.",
+                            "labels": {
+                                "home": "Start at home",
+                                "source": "Read the source"
+                            }
+                        }
+                    ]
+                },
+                "zh_CN": {
+                    "category": "网页工程",
+                    "title": "SeeChen / 琥珀",
+                    "summary": "这个网站用原生 JavaScript 写成。试着在页面之间切换，再把地球摊成地图，看看吉隆坡的边界怎样移动。",
+                    "preview": {
+                        "src": "/assets/images/pages/about/amber.png",
+                        "alt": "琥珀版个人网站的项目页面"
+                    },
+                    "story": [
+                        {
+                            "scene": "layers",
+                            "heading": "换一页，\n不必重载。",
+                            "body": "试着从「旅行」切到「文章」。顶部导航留在原位，路由找到新页面，旧页面撤掉监听器。这里和站点共用一套虚拟 DOM，只更新变化的部分。",
+                            "labels": {
+                                "brand": "SeeChen",
+                                "bar": "常驻导航",
+                                "paper": "页面内容",
+                                "base": "原生路由",
+                                "switch": "试着换一页",
+                                "travel": "旅行",
+                                "articles": "文章",
+                                "previous": "返回上一页",
+                                "travelNote": "旅行页已挂载，正文显示地图。",
+                                "articlesNote": "旅行页已卸载，地图停止监听，文章列表接手。"
+                            }
+                        },
+                        {
+                            "scene": "globe",
+                            "heading": "摊开地球，别跟丢吉隆坡。",
+                            "body": "往下滚，球面上的每个顶点会移到平面地图上。往回滚，地图重新合成地球。也可以拖动时间轴，跟着琥珀色的点观察吉隆坡的同一处边界。",
+                            "area": "MY",
+                            "feature": "MY-14",
+                            "center": [
+                                125,
+                                20
+                            ],
+                            "labels": {
+                                "place": "吉隆坡",
+                                "alt": "马来西亚分区从球面展开到平面，圆点标记吉隆坡边界上的同一个位置。",
+                                "reveal": "叠上分区边界",
+                                "fade": "淡出世界地图",
+                                "morph": "逐点展开",
+                                "end": "马来西亚全图",
+                                "seek": "地图过渡时间（毫秒）",
+                                "loading": "正在读取地图边界…",
+                                "error": "暂时无法载入地图。",
+                                "retry": "重试"
+                            }
+                        },
+                        {
+                            "scene": "release",
+                            "heading": "这就是你正在用的 Amber。",
+                            "body": "我用 Markdown 写文章，在本地的 SeeChen Studio 里整理照片、预览中英文页面。导出为静态文件后，关掉编辑器，网站依然可以独立运行。",
+                            "labels": {
+                                "home": "从首页开始",
+                                "source": "阅读源码"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

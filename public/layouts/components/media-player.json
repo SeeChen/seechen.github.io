@@ -1,0 +1,309 @@
+{
+    "tag": "div",
+    "props": {
+        "class": "seechen-media-player",
+        "data-seechen-media-player": "true",
+        "tabindex": "0"
+    },
+    "children": [
+        {
+            "tag": "video",
+            "props": {
+                "class": "seechen-media-player__video",
+                "data-seechen-media-video": "true",
+                "playsinline": true,
+                "preload": "none"
+            },
+            "children": []
+        },
+        {
+            "tag": "p",
+            "props": {
+                "class": "seechen-media-player__watermark",
+                "data-seechen-media-watermark": "true",
+                "aria-hidden": "true"
+            },
+            "children": []
+        },
+        {
+            "tag": "div",
+            "props": {
+                "class": "seechen-media-player__loading",
+                "data-seechen-media-loading": "true",
+                "role": "status",
+                "aria-live": "polite",
+                "hidden": true
+            },
+            "children": [
+                {
+                    "tag": "p",
+                    "props": {
+                        "class": "seechen-media-player__loading-dots"
+                    },
+                    "component": "LOADING_DOT",
+                    "children": []
+                },
+                {
+                    "tag": "p",
+                    "props": {
+                        "class": "seechen-media-player__status",
+                        "data-seechen-media-status": "true"
+                    },
+                    "children": []
+                }
+            ]
+        },
+        {
+            "tag": "button",
+            "props": {
+                "class": "seechen-media-player__center-control",
+                "data-seechen-media-action": "toggle",
+                "type": "button"
+            },
+            "children": [
+                {
+                    "tag": "span",
+                    "props": {
+                        "class": "seechen-media-player__center-icon",
+                        "aria-hidden": "true"
+                    },
+                    "children": []
+                }
+            ]
+        },
+        {
+            "tag": "div",
+            "props": {
+                "class": "seechen-media-player__controls",
+                "data-seechen-media-controls": "true"
+            },
+            "children": [
+                {
+                    "tag": "div",
+                    "props": {
+                        "class": "seechen-media-player__timeline",
+                        "data-seechen-media-timeline": "true"
+                    },
+                    "children": [
+                        {
+                            "tag": "div",
+                            "props": {
+                                "class": "seechen-media-player__preview",
+                                "data-seechen-media-preview": "true",
+                                "aria-hidden": "true",
+                                "hidden": true
+                            },
+                            "children": [
+                                {
+                                    "tag": "p",
+                                    "props": {
+                                        "class": "seechen-media-player__preview-image",
+                                        "data-seechen-media-preview-image": "true"
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "tag": "p",
+                                    "props": {
+                                        "class": "seechen-media-player__preview-time",
+                                        "data-seechen-media-preview-time": "true"
+                                    },
+                                    "children": [
+                                        "00:00"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "tag": "input",
+                            "props": {
+                                "class": "seechen-media-player__progress",
+                                "data-seechen-media-progress": "true",
+                                "type": "range",
+                                "min": "0",
+                                "max": "1",
+                                "step": "0.01",
+                                "value": "0"
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "tag": "div",
+                    "props": {
+                        "class": "seechen-media-player__command-row"
+                    },
+                    "children": [
+                        {
+                            "tag": "button",
+                            "props": {
+                                "class": "seechen-media-player__control seechen-media-player__control--toggle",
+                                "data-seechen-media-action": "toggle",
+                                "type": "button"
+                            },
+                            "children": [
+                                {
+                                    "tag": "span",
+                                    "props": {
+                                        "class": "seechen-media-player__control-icon",
+                                        "aria-hidden": "true"
+                                    },
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "tag": "p",
+                            "props": {
+                                "class": "seechen-media-player__time"
+                            },
+                            "children": [
+                                {
+                                    "tag": "span",
+                                    "props": {
+                                        "data-seechen-media-current-time": "true"
+                                    },
+                                    "children": [
+                                        "00:00"
+                                    ]
+                                },
+                                " / ",
+                                {
+                                    "tag": "span",
+                                    "props": {
+                                        "data-seechen-media-duration": "true"
+                                    },
+                                    "children": [
+                                        "00:00"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "tag": "p",
+                            "props": {
+                                "class": "seechen-media-player__command-spacer",
+                                "aria-hidden": "true"
+                            },
+                            "children": []
+                        },
+                        {
+                            "tag": "select",
+                            "props": {
+                                "class": "seechen-media-player__rate",
+                                "data-seechen-media-rate": "true"
+                            },
+                            "children": []
+                        },
+                        {
+                            "tag": "button",
+                            "props": {
+                                "class": "seechen-media-player__control seechen-media-player__control--pip",
+                                "data-seechen-media-action": "picture-in-picture",
+                                "type": "button"
+                            },
+                            "children": [
+                                {
+                                    "tag": "span",
+                                    "props": {
+                                        "class": "seechen-media-player__control-icon",
+                                        "aria-hidden": "true"
+                                    },
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "tag": "div",
+                            "props": {
+                                "class": "seechen-media-player__volume-control"
+                            },
+                            "children": [
+                                {
+                                    "tag": "button",
+                                    "props": {
+                                        "class": "seechen-media-player__control seechen-media-player__control--mute",
+                                        "data-seechen-media-action": "mute",
+                                        "type": "button"
+                                    },
+                                    "children": [
+                                        {
+                                            "tag": "span",
+                                            "props": {
+                                                "class": "seechen-media-player__volume-icon",
+                                                "data-seechen-media-volume-icon": "true",
+                                                "aria-hidden": "true"
+                                            },
+                                            "children": [
+                                                "🔇"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "tag": "div",
+                                    "props": {
+                                        "class": "seechen-media-player__volume-panel"
+                                    },
+                                    "children": [
+                                        {
+                                            "tag": "p",
+                                            "props": {
+                                                "class": "seechen-media-player__volume-value",
+                                                "data-seechen-media-volume-value": "true"
+                                            },
+                                            "children": [
+                                                "100"
+                                            ]
+                                        },
+                                        {
+                                            "tag": "input",
+                                            "props": {
+                                                "class": "seechen-media-player__volume",
+                                                "data-seechen-media-volume": "true",
+                                                "type": "range",
+                                                "min": "0",
+                                                "max": "1",
+                                                "step": "0.05",
+                                                "value": "1"
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "tag": "button",
+                            "props": {
+                                "class": "seechen-media-player__control seechen-media-player__control--fullscreen",
+                                "data-seechen-media-action": "fullscreen",
+                                "type": "button"
+                            },
+                            "children": [
+                                {
+                                    "tag": "span",
+                                    "props": {
+                                        "class": "seechen-media-player__control-icon",
+                                        "aria-hidden": "true"
+                                    },
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "tag": "p",
+            "props": {
+                "class": "seechen-media-player__passive-progress",
+                "data-seechen-media-passive-progress": "true",
+                "aria-hidden": "true"
+            },
+            "children": []
+        }
+    ]
+}

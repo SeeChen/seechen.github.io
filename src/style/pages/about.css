@@ -1,0 +1,715 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+@import url("../components/markdown.css");
+
+.about {
+    --about-space : clamp(2.25rem, 5vw, 4.5rem)        ;
+    --about-serif : Georgia, "Songti SC", SimSun, serif;
+    max-width     : 78rem                              ;
+    margin-inline : auto                               ;
+    padding-inline: var(--seechen-layout-page-padding) ;
+    overflow-wrap : anywhere                           ;
+}
+
+.about :where(h1, h2, h3, figure, ol, dl, dd) {
+    margin: 0;
+}
+
+.about, .about [id] {
+    scroll-margin-top: calc(var(--seechen-layout-header-height) + 1rem);
+}
+
+.about :is(a, summary, button):focus-visible,
+.about__choice:focus-visible + label {
+    outline       : 2px solid currentColor;
+    outline-offset: .25rem                ;
+}
+
+.about__hero, .about__chapter, .about__studio {
+    display              : grid                            ;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.17fr);
+    align-items          : center                          ;
+    gap                  : var(--about-space)              ;
+    padding-block        : var(--about-space)              ;
+}
+
+.about__lead:only-child, .about__studio-copy:only-child {
+    grid-column: 1 / -1;
+    max-width  : 44rem ;
+}
+
+.about__label, .about__location, .about__ordinal,
+.about__date, .about__number, .about__byline {
+    font          : var(--seechen-font-size-xs)/1.6 var(--seechen-font-mono);
+    color         : var(--seechen-color-primary)                            ;
+    letter-spacing: .035em                                                  ;
+}
+
+.about__label {
+    text-transform: uppercase;
+}
+
+.about__title {
+    margin-top    : .65rem                                                   ;
+    font          : 600 clamp(3rem, 7vw, 6rem)/1.08 var(--seechen-font-brand);
+    letter-spacing: -.045em                                                  ;
+    text-wrap     : balance                                                  ;
+    color         : var(--seechen-color-primary)                             ;
+}
+
+.about__hand {
+    margin   : clamp(1.25rem, 2.5vw, 2.25rem) 0 .7rem                                      ;
+    font     : 500 clamp(1.45rem, 2.65vw, 2.35rem)/1.35 Georgia, var(--seechen-font-accent);
+    color    : var(--seechen-color-primary)                                                ;
+    text-wrap: balance                                                                     ;
+}
+
+.about__prose, .about__empty {
+    line-height: 1.85                           ;
+    text-wrap  : pretty                         ;
+    color      : var(--seechen-color-text-muted);
+}
+
+.about__prose > * + * {
+    margin-top: 1em;
+}
+
+.about__prose a, .about__link, .about__action,
+.about__email:hover, .about__jump:hover .about__link-text, .about__post-link:hover {
+    text-decoration          : underline;
+    text-underline-offset    : .32em    ;
+    text-decoration-thickness: 1px      ;
+}
+
+.about__location {
+    display    : flex  ;
+    align-items: center;
+    gap        : .65rem;
+    margin-top : 1.5rem;
+}
+
+.about__location::before {
+    content      : ""                                                  ;
+    width        : .75rem                                              ;
+    height       : .75rem                                              ;
+    border       : 1px solid                                           ;
+    border-radius: 50% 50% 50% 0                                       ;
+    transform    : rotate(-45deg)                                      ;
+    background   : radial-gradient(currentColor 1.5px, transparent 2px);
+}
+
+.about__photo {
+    width          : 100%      ;
+    aspect-ratio   : 1.4       ;
+    object-fit     : cover     ;
+    object-position: 39% center;
+}
+
+.about__byline {
+    display        : flex                           ;
+    flex-wrap      : wrap                           ;
+    justify-content: space-between                  ;
+    gap            : .5rem                          ;
+    margin-top     : .6rem                          ;
+    color          : var(--seechen-color-text-muted);
+}
+
+.about__index, .about__networks {
+    display   : flex  ;
+    flex-wrap : wrap  ;
+    column-gap: 1.6rem;
+}
+
+.about__index {
+    justify-content: space-between                        ;
+    padding-block  : .45rem                               ;
+    border-block   : 1px solid var(--seechen-color-border);
+}
+
+.about__jump, .about__link, .about__action, .about__version {
+    display    : inline-flex                                             ;
+    align-items: center                                                  ;
+    min-height : 44px                                                    ;
+    gap        : .6rem                                                   ;
+    font       : var(--seechen-font-size-sm)/1.5 var(--seechen-font-mono);
+    cursor     : pointer                                                 ;
+}
+
+.about__jump:hover, .about__arrow, .about__link, .about__action {
+    color: var(--seechen-color-primary);
+}
+
+.about__chapter {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.75fr);
+    align-items          : start                           ;
+}
+
+.about__content > section + section:not(.about__studio) {
+    border-top: 1px solid var(--seechen-color-border);
+}
+
+.about__heading {
+    color         : var(--seechen-color-primary)                                   ;
+    font          : 500 clamp(1.65rem, 3vw, 2.55rem)/1.25 var(--seechen-font-brand);
+    letter-spacing: -.03em                                                         ;
+}
+
+.about__ordinal {
+    display      : flex  ;
+    align-items  : center;
+    gap          : .7rem ;
+    margin-bottom: .7rem ;
+}
+
+.about__ordinal::after {
+    content   : ""          ;
+    width     : 1.6rem      ;
+    height    : 1px         ;
+    background: currentColor;
+    opacity   : .7          ;
+}
+
+/* Milestone and credit disclosures use the browser's keyboard and open state. */
+.about summary {
+    cursor    : pointer;
+    list-style: none   ;
+}
+
+.about summary::-webkit-details-marker {
+    display: none;
+}
+
+.about summary::after {
+    content   : ""                                                                     ;
+    width     : .75rem                                                                 ;
+    height    : .75rem                                                                 ;
+    flex      : none                                                                   ;
+    color     : var(--seechen-color-primary)                                           ;
+    background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+                linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+}
+
+.about details[open] > summary::after {
+    background-size: 100% 1px, 0 0;
+}
+
+.about__timeline {
+    --date-width: clamp(5.25rem, 10vw, 8.5rem);
+    --inset     : clamp(1rem, 2.2vw, 2rem)    ;
+    padding     : 0                           ;
+    list-style  : none                        ;
+}
+
+.about__event {
+    position: relative;
+}
+
+.about__event::before {
+    content       : ""                         ;
+    position      : absolute                   ;
+    inset         : 0 auto 0 var(--date-width) ;
+    width         : 1px                        ;
+    background    : var(--seechen-color-border);
+    pointer-events: none                       ;
+}
+
+.about__event:first-child::before {
+    top: 1.75rem;
+}
+
+.about__event:last-child::before {
+    bottom: calc(100% - 1.75rem);
+}
+
+.about__event-heading {
+    display              : grid                                 ;
+    grid-template-columns: var(--date-width) minmax(0, 1fr) auto;
+    align-items          : center                               ;
+    min-height           : 3.5rem                               ;
+    padding-block        : .8rem                                ;
+}
+
+.about__date {
+    padding-right: .65rem                         ;
+    color        : var(--seechen-color-text-muted);
+}
+
+.about__event-title {
+    padding-inline: var(--inset) 1rem                                      ;
+    font          : 500 clamp(1.06rem, 2vw, 1.5rem)/1.45 var(--about-serif);
+}
+
+.about__event-title::before {
+    content      : ""                                    ;
+    position     : absolute                              ;
+    top          : 1.5rem                                ;
+    left         : calc(var(--date-width) - .22rem)      ;
+    width        : .5rem                                 ;
+    height       : .5rem                                 ;
+    border       : 1px solid var(--seechen-color-primary);
+    border-radius: 50%                                   ;
+    background   : var(--seechen-color-canvas)           ;
+}
+
+.about__milestone[open] .about__event-title::before {
+    background: var(--seechen-color-primary);
+}
+
+.about__milestone[open] summary, .about__event-heading:hover {
+    color: var(--seechen-color-primary);
+}
+
+.about__milestone .about__prose {
+    padding  : 0 1rem .75rem calc(var(--date-width) + var(--inset));
+    font-size: .9375rem                                            ;
+}
+
+/* Studio */
+.about__studio {
+    grid-template-columns: repeat(2, minmax(0, 1fr))        ;
+    align-items          : stretch                          ;
+    gap                  : 0                                ;
+    padding              : 0                                ;
+    background           : var(--seechen-color-surface-dark);
+    color                : var(--seechen-color-canvas)      ;
+}
+
+.about__index + .about__studio, .about__studio + .about__studio,
+.about__studio:last-child {
+    margin-block: var(--about-space);
+}
+
+.about__wordmark {
+    position       : relative                                                                                               ;
+    isolation      : isolate                                                                                                ;
+    display        : flex                                                                                                   ;
+    align-items    : center                                                                                                 ;
+    justify-content: center                                                                                                 ;
+    gap            : .22em                                                                                                  ;
+    min-height     : clamp(10rem, 21vw, 18rem)                                                                              ;
+    padding        : .4em .3em .65em                                                                                        ;
+    font           : 500 clamp(3rem, 7.6vw, 6.4rem)/1.12 var(--seechen-font-brand)                                          ;
+    letter-spacing : -.06em                                                                                                 ;
+    color          : var(--seechen-color-primary-soft)                                                                      ;
+    background     : linear-gradient(140deg, color-mix(in srgb, var(--seechen-color-primary) 45%, transparent), transparent);
+}
+
+.about__wordmark::before {
+    content   : ""                                                                                                            ;
+    position  : absolute                                                                                                      ;
+    inset     : 0                                                                                                             ;
+    z-index   : -1                                                                                                            ;
+    background: radial-gradient(circle at 1px 1px, var(--seechen-color-on-dark-border) 1px, transparent 1.4px) 0 0 / 24px 24px;
+    mask-image: linear-gradient(130deg, currentColor, transparent 80%)                                                        ;
+}
+
+.about__suffix {
+    margin-top    : 1.2em                           ;
+    font          : .29em/1 var(--seechen-font-mono);
+    letter-spacing: -.04em                          ;
+}
+
+.about__studio-copy {
+    align-self: center                      ;
+    padding   : clamp(1.5rem, 3.6vw, 3.5rem);
+}
+
+.about__studio-copy .about__hand {
+    margin-block: .85rem .55rem             ;
+    font-size   : clamp(1.3rem, 2.4vw, 2rem);
+    color       : inherit                   ;
+}
+
+.about__studio-copy :is(.about__label, .about__link, .about__action),
+.about__studio-copy summary::after {
+    text-transform: none                             ;
+    color         : var(--seechen-color-primary-soft);
+}
+
+.about__studio-copy .about__prose, .about__summary {
+    color    : var(--seechen-color-neutral);
+    font-size: .9375rem                    ;
+}
+
+.about__people {
+    display   : flex   ;
+    flex-wrap : wrap   ;
+    gap       : 1rem   ;
+    margin-top: 1.25rem;
+}
+
+.about__person {
+    width        : clamp(3.5rem, 5vw, 4.5rem)  ;
+    aspect-ratio : 1                           ;
+    border-radius: 50%                         ;
+    color        : var(--seechen-color-primary);
+}
+
+.about__avatar {
+    display      : block  ;
+    width        : 100%   ;
+    height       : 100%   ;
+    object-fit   : cover  ;
+    border-radius: inherit;
+}
+
+.about__reading, .about__credits {
+    margin-top: .65rem;
+}
+
+.about__post {
+    padding-block: 1rem                                         ;
+    border-top   : 1px solid var(--seechen-color-on-dark-border);
+}
+
+.about__post-title {
+    margin-bottom: .4rem                                  ;
+    font         : 500 1.25rem/1.4 Georgia, "KaiTi", serif;
+}
+
+/* Version choices precede the selected story in the visual order. */
+.about__versions {
+    display    : flex    ;
+    flex-wrap  : wrap    ;
+    align-items: center  ;
+    gap        : 0 1.5rem;
+    margin-top : .85rem  ;
+}
+
+.about__option {
+    position: relative;
+}
+
+.about__choice {
+    position : absolute  ;
+    width    : 1px       ;
+    height   : 1px       ;
+    clip-path: inset(50%);
+}
+
+.about__version {
+    position: relative                       ;
+    color   : var(--seechen-color-text-muted);
+}
+
+.about__choice:checked + label {
+    color: var(--seechen-color-primary);
+}
+
+.about__indicator {
+    position        : absolute                  ;
+    inset           : auto 0 0                  ;
+    height          : 2px                       ;
+    background      : var(--seechen-color-amber);
+    transform-origin: left                      ;
+    opacity         : 0                         ;
+    pointer-events  : none                      ;
+}
+
+.about__choice:checked + label .about__indicator {
+    opacity: 1;
+}
+
+.about__panels {
+    position            : relative                             ;
+    flex-basis          : 100%                                 ;
+    min-width           : 0                                    ;
+    overflow            : clip                                 ;
+    overflow-clip-margin: .5rem                                ;
+    border-top          : 1px solid var(--seechen-color-border);
+}
+
+.about__history {
+    display              : grid                                 ;
+    grid-template-columns: 38% minmax(0, 1fr)                   ;
+    align-items          : center                               ;
+    gap                  : clamp(1rem, 2.5vw, 2.5rem)           ;
+    padding-top          : 1.25rem                              ;
+}
+
+.about__history[inert] {
+    position      : absolute;
+    inset         : 0 0 auto;
+    visibility    : hidden  ;
+    pointer-events: none    ;
+}
+
+.about__preview, .about__stamp {
+    display    : grid                              ;
+    place-items: center                            ;
+    padding    : 1rem                              ;
+    background : var(--seechen-color-surface-muted);
+    color      : var(--seechen-color-primary)      ;
+}
+
+.about__stamp {
+    aspect-ratio: 1.6                                                             ;
+    font        : 500 clamp(1.25rem, 2.9vw, 2.75rem)/1.2 var(--seechen-font-brand);
+}
+
+.about__preview {
+    position: relative;
+    border  : 0       ;
+    cursor  : zoom-in ;
+}
+
+.about .about__preview:focus-visible {
+    outline-offset: -.25rem;
+}
+
+.about__screen {
+    width       : 100%     ;
+    aspect-ratio: auto 1.84;
+}
+
+.about__preview::after {
+    content   : "⤢"                        ;
+    position  : absolute                   ;
+    right     : .3rem                      ;
+    bottom    : .3rem                      ;
+    padding   : 0 .25rem                   ;
+    background: var(--seechen-color-canvas);
+}
+
+.about__preview[aria-pressed="true"] {
+    cursor     : zoom-out;
+    grid-column: 1 / -1  ;
+}
+
+.about__preview[aria-pressed="true"] + .about__story, .about__story:only-child {
+    grid-column: 1 / -1;
+}
+
+.about__story-title {
+    margin-bottom: .6rem                                                   ;
+    font         : 500 clamp(1.25rem, 2.2vw, 1.7rem)/1.4 var(--about-serif);
+}
+
+.about__story .about__prose {
+    font-size: .9375rem;
+}
+
+.about__resources {
+    display              : grid                         ;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    margin-top           : .5rem                        ;
+}
+
+.about__resources > * {
+    display      : grid                                 ;
+    align-items  : center                               ;
+    border-top   : 1px solid var(--seechen-color-border);
+    padding-block: .6rem                                ;
+}
+
+.about__resource {
+    padding-inline-end: .5rem;
+}
+
+.about__resource[data-font='brand'] {
+    font-family: var(--seechen-font-brand);
+}
+
+.about__resource[data-font='mono'] {
+    font-family: var(--seechen-font-mono);
+}
+
+.about__resource[data-font='accent'] {
+    font-family: 'SeeChen Amber Name', var(--seechen-font-accent);
+}
+
+.about__resource[data-font='pixel'] {
+    font-family: var(--seechen-font-pixel);
+}
+
+.about__role {
+    text-align: right                                                   ;
+    font      : var(--seechen-font-size-xs)/1.6 var(--seechen-font-mono);
+    color     : var(--seechen-color-text-muted)                         ;
+}
+
+.about__email {
+    display       : inline-block                                             ;
+    max-width     : 100%                                                     ;
+    margin-block  : .85rem .3rem                                             ;
+    font          : 500 clamp(1.4rem, 3.25vw, 2.65rem)/1.3 var(--about-serif);
+    letter-spacing: -.04em                                                   ;
+    color         : var(--seechen-color-primary)                             ;
+}
+
+@media (max-width: 64rem) {
+    .about__index {
+        column-gap: .85rem;
+    }
+
+    .about__jump {
+        font-size: .8rem;
+        gap      : .4rem;
+    }
+
+    .about__index:has(> :nth-child(5)) .about__jump {
+        flex: 1 1 30%;
+    }
+}
+
+@media (max-width: 47.99rem) {
+    .about__index {
+        display              : grid                     ;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about__jump:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    .about__hero, .about__chapter, .about__studio {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about__hero, .about__chapter {
+        gap: 1.4rem;
+    }
+
+    .about__photo {
+        aspect-ratio: 1.8;
+    }
+
+    .about__heading, .about__ordinal {
+        display    : flex  ;
+        align-items: center;
+        gap        : .85rem;
+        margin     : 0     ;
+    }
+
+    .about__milestone .about__prose {
+        padding-right: 0;
+    }
+
+    .about__wordmark {
+        min-height: clamp(6rem, 20vw, 8rem)  ;
+        font-size : clamp(2.4rem, 10vw, 4rem);
+    }
+
+    .about__history {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about__preview {
+        padding: 1.35rem;
+    }
+
+    .about__preview[aria-pressed="true"] {
+        padding: 0;
+    }
+
+    .about__networks {
+        column-gap: 1.1rem;
+    }
+}
+
+@media (max-width: 25rem) {
+    .about__index {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    }
+
+    .about__resources {
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    }
+
+    .about__jump {
+        gap: .3rem;
+    }
+
+    .about__timeline {
+        --inset: .85rem;
+    }
+
+    .about__link {
+        font-size: .8rem;
+        gap      : .3rem;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .about__person {
+        transition: transform var(--seechen-motion-fast) var(--seechen-motion-ease-standard);
+    }
+
+    .about__person:is(:hover, :focus-visible) {
+        transform: translateY(-2px);
+    }
+
+    html:has([aria-busy="false"] .about) {
+        scroll-behavior: smooth;
+    }
+
+    .about summary::after {
+        transition: background-size var(--seechen-motion-normal) var(--seechen-motion-ease-standard);
+    }
+
+    .about details {
+        interpolate-size: allow-keywords;
+    }
+
+    .about details::details-content {
+        block-size: 0                                                    ;
+        opacity   : 0                                                    ;
+        overflow  : clip                                                 ;
+        transition: block-size var(--seechen-motion-panel) var(--seechen-motion-ease-standard),
+            opacity var(--seechen-motion-normal),
+            content-visibility var(--seechen-motion-panel) allow-discrete;
+    }
+
+    .about details[open]::details-content {
+        block-size: auto;
+        opacity   : 1   ;
+    }
+
+    /* Restore disclosures at their final height before measuring the return link. */
+    [aria-busy="true"] .about details::details-content {
+        transition: none;
+    }
+
+    .about__version {
+        transition: color var(--seechen-motion-fast);
+    }
+
+    /* Opposite edges of the same mask meet without superimposing two stories. */
+    @supports (mask-position: center) and selector(:has(+ *)) {
+        .about__history {
+            --switch: 320ms var(--seechen-motion-ease-standard);
+
+            mask-image   : linear-gradient(to right, transparent 30%, black 32.5%, black 67.5%, transparent 70%);
+            mask-size    : 400% 100%                                                                            ;
+            mask-position: center                                                                               ;
+
+            transition: mask-position var(--switch), transform var(--switch);
+        }
+
+        .about__history[inert] {
+            mask-position: left             ;
+            transform    : translateX(.8rem);
+
+            transition: mask-position var(--switch), transform var(--switch), visibility 0s 320ms;
+        }
+
+        .about__history[inert]:has(~ :not([inert])) {
+            mask-position: right             ;
+            transform    : translateX(-.8rem);
+        }
+    }
+
+    .about__history:not([inert]) .about__preview {
+        view-transition-name: about-preview;
+    }
+}

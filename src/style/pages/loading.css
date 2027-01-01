@@ -1,0 +1,96 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+#PAGE_LOADING {
+    position  : fixed                   ;
+    inset     : 0                       ;
+    z-index   : var(--seechen-z-loading);
+    width     : 100%                    ;
+    min-height: 100dvh                  ;
+    overflow  : hidden                  ;
+    background: radial-gradient(
+        circle at center,
+        var(--seechen-loading-bg-start) 0%,
+        var(--seechen-loading-bg-end) 100%
+    )                                   ;
+}
+
+#PAGE_LOADING::before {
+    content   : ''      ;
+    position  : absolute;
+    inset     : 0       ;
+    z-index   : -1      ;
+    background: radial-gradient(
+        circle at center,
+        var(--seechen-loading-bg-pulse-start) 0%,
+        var(--seechen-loading-bg-pulse-end) 100%
+    )                   ;
+    opacity   : 0       ;
+    animation : seechen-loading-gradient-pulse
+        var(--seechen-motion-slow)
+        ease-in-out
+        infinite
+        alternate       ;
+}
+
+@keyframes seechen-loading-gradient-pulse {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+#PAGE_LOADING img {
+    position : fixed                                 ;
+    top      : 0                                     ;
+    left     : 0                                     ;
+    right    : 0                                     ;
+    bottom   : var(--seechen-loading-logo-offset-y)  ;
+    max-width: 50vw                                  ;
+    height   : var(--seechen-loading-logo-size)      ;
+    margin   : auto                                  ;
+}
+
+#loading_title {
+    position   : fixed                                ;
+    top        : 0                                    ;
+    left       : 0                                    ;
+    right      : 0                                    ;
+    bottom     : 0                                    ;
+    height     : var(--seechen-loading-title-height)  ;
+    margin     : auto                                 ;
+    font-size  : var(--seechen-loading-title-size)    ;
+    font-weight: bold                                 ;
+    text-align : center                               ;
+}
+
+#loading_bar {
+    position  : fixed                                 ;
+    top       : var(--seechen-loading-status-offset-y);
+    left      : 0                                     ;
+    right     : 0                                     ;
+    bottom    : 0                                     ;
+    height    : var(--seechen-loading-status-height)  ;
+    margin    : auto                                  ;
+    font-size : var(--seechen-loading-status-size)    ;
+    text-align: center                                ;
+}
+
+.loading-dot {
+    position: fixed                                 ;
+    top     : var(--seechen-loading-dot-top)        ;
+    left    : 50%                                   ;
+    z-index : var(--seechen-z-loading-content)      ;
+}

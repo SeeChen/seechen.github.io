@@ -1,0 +1,380 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+.hermit .hermit-full[data-scene='overview'] {
+    padding: 0;
+}
+
+.hermit-atlas {
+    --approach    : calc(1 - var(--hermit-in, 1))                                            ;
+    --exit        : var(--hermit-out, 0)                                                     ;
+    --depart      : clamp(0, calc((var(--exit) - .09) / .91), 1)                             ;
+    --voyage      : var(--hermit-phase, 1)                                                   ;
+    --cross       : clamp(0, calc((var(--voyage) - .07) / .43), 1)                           ;
+    --follow      : calc(var(--cross) * var(--cross) * (3 - 2 * var(--cross)))               ;
+    --open        : clamp(0, calc((var(--voyage) - .5) / .31), 1)                            ;
+    --closeup     : calc(1 - var(--open) * var(--open) * (3 - 2 * var(--open)))              ;
+    --recall      : clamp(0, calc((var(--voyage) - .62) / .17), 1)                           ;
+    --audit       : clamp(0, calc((var(--voyage) - .76) / .14), 1)                           ;
+    --maintenance : clamp(0, calc((var(--voyage) - .86) / .13), 1)                           ;
+    --drift       : calc(var(--hermit-travel, 0) + (var(--voyage) - .5) * .28)               ;
+    --beam        : calc(.24 * (1 - var(--approach)) + .76 * var(--cross) - var(--depart))   ;
+    --zoom-in     : calc(var(--approach) * var(--approach))                                  ;
+    --zoom-out    : calc(var(--depart) * var(--depart))                                      ;
+    --pan         : calc(1 - (1 - var(--depart)) * (1 - var(--depart)) * (1 - var(--depart)));
+    --clarity     : clamp(0, calc(1 - 7 * var(--approach) - var(--exit) / .09), 1)           ;
+    color         : #f0fcf6                                                                  ;
+    position      : relative                                                                 ;
+    isolation     : isolate                                                                  ;
+    --atlas-height: max(35rem, var(--hermit-room, 100svh))                                   ;
+    height        : var(--atlas-height)                                                      ;
+    overflow      : clip                                                                     ;
+    container-type: inline-size                                                              ;
+
+    background: radial-gradient(ellipse at 35% 38%, #16504e, transparent 38%),
+        radial-gradient(ellipse at 85% 42%, #143c44, transparent 41%),
+        linear-gradient(#021017, #06232c 40%, #0b3435 55%, #020e17 91%);
+}
+
+.hermit-atlas::after {
+    content       : ''                                                            ;
+    position      : absolute                                                      ;
+    inset         : 0                                                             ;
+    pointer-events: none                                                          ;
+    background    : radial-gradient(ellipse at center, transparent 62%, #01091270);
+}
+
+.atlas-sky, .atlas-flight, .atlas-current, .atlas-near {
+    position      : absolute;
+    inset         : 0       ;
+    width         : 100%    ;
+    height        : 100%    ;
+    pointer-events: none    ;
+}
+
+.atlas-sky {
+    transform: translateY(calc(var(--drift) * -4%)) scale(calc(1.12 + var(--zoom-in) * .15));
+}
+
+.atlas-near {
+    transform-origin: center bottom                                        ;
+    transform       : scale(calc(1 + var(--zoom-in) * 2 + var(--zoom-out)));
+    filter          : blur(2px)                                            ;
+}
+
+.atlas-head {
+    position  : absolute      ;
+    top       : 6%            ;
+    left      : 5%            ;
+    max-width : 36%           ;
+    text-align: left          ;
+    z-index   : 1             ;
+    opacity   : var(--clarity);
+}
+
+.atlas-head .atlas-heading {
+    font          : 500 clamp(1.65rem, 2.75cqw, 3.2rem)/1.15 var(--seechen-font-title);
+    letter-spacing: -.02em                                                            ;
+    text-wrap     : balance                                                           ;
+}
+
+.atlas-head .atlas-question {
+    padding-top: .6em                        ;
+    color      : #ffda94                     ;
+    font-size  : clamp(1rem, 1.25cqw, 1.3rem);
+}
+
+.atlas-flight {
+    --crown-x       : 33%                                                                   ;
+    --crown-y       : 37%                                                                   ;
+    --portal-x      : 10%                                                                   ;
+    --portal-y      : 43%                                                                   ;
+    --pivot-x       : calc(var(--crown-x) + (var(--portal-x) - var(--crown-x)) * var(--pan));
+    --pivot-y       : calc(var(--crown-y) + (var(--portal-y) - var(--crown-y)) * var(--pan));
+    --approach-x    : calc((50% - var(--crown-x)) * var(--zoom-in))                         ;
+    --approach-y    : calc((50% - var(--crown-y)) * var(--zoom-in))                         ;
+    --pan-x         : calc((50% - var(--portal-x)) * var(--pan))                            ;
+    --pan-y         : calc((50% - var(--portal-y)) * var(--pan))                            ;
+    --push          : calc(.46 * var(--closeup))                                            ;
+    --follow-x      : calc((12% - 49% * var(--follow)) * var(--closeup))                    ;
+    --follow-y      : calc(-5% * var(--closeup))                                            ;
+    transform-origin: var(--pivot-x) var(--pivot-y)                                         ;
+
+    transform: translate(calc(var(--approach-x) + var(--pan-x) + var(--follow-x)), calc(var(--approach-y) + var(--pan-y) + var(--follow-y)))
+        scale(calc(1 + var(--push) + 5 * var(--zoom-in) + 4 * var(--zoom-out)));
+}
+
+.atlas-portrait {
+    display: none;
+}
+
+.atlas-return {
+    opacity          : calc(.55 * var(--audit)) ;
+    stroke-dasharray : .009 .008                ;
+    stroke-dashoffset: calc(var(--drift) * -.24);
+}
+
+.atlas-return:first-child {
+    opacity: calc(.55 * var(--maintenance));
+}
+
+.atlas-access {
+    opacity: calc(.39 * var(--recall));
+}
+
+.atlas-aura {
+    opacity: .08;
+}
+
+.atlas-bloom {
+    opacity: .22;
+}
+
+.atlas-stream {
+    stroke-dasharray : 1                    ;
+    stroke-dashoffset: calc(1 - var(--beam));
+}
+
+.atlas-spark {
+    stroke-dasharray : .026 1                   ;
+    stroke-dashoffset: calc(-.974 * var(--beam));
+}
+
+/* The written record bridges two sessions. Pull back after the reply, then
+   expose the independent lanes. Their labels do not lead the eye early. */
+.atlas-memory {
+    opacity: var(--recall);
+}
+
+.atlas-review {
+    opacity: var(--audit);
+}
+
+.atlas-sleep {
+    opacity: var(--maintenance);
+}
+
+.atlas-gate {
+    --caption: max(clamp(0, calc((var(--voyage) - .76) * 10), 1), calc(1 - 8 * var(--cross)));
+}
+
+.atlas-task {
+    --caption: max(clamp(0, calc((var(--voyage) - .68) * 9), 1), calc(1.4 - 2.6 * var(--cross)));
+}
+
+.atlas-records {
+    --caption: clamp(0, calc((var(--cross) - .13) * 5), 1);
+}
+
+.atlas-resume {
+    --caption: clamp(0, calc((var(--cross) - .52) * 7), 1);
+}
+
+.atlas-reply {
+    --caption: clamp(0, calc((var(--cross) - .82) * 6), 1);
+}
+
+.atlas-fan {
+    margin    : 0   ;
+    padding   : 0   ;
+    list-style: none;
+}
+
+.atlas-isle, .atlas-scope {
+    position: absolute;
+    left    : var(--x);
+    top     : var(--y);
+    width   : 0       ;
+    height  : 0       ;
+}
+
+.atlas-isle {
+    --diameter: min(13cqw, calc(0.25 * var(--atlas-height)));
+    --depth   : 0%                                          ;
+}
+
+.atlas-task {
+    --diameter: min(21cqw, calc(0.4 * var(--atlas-height)));
+}
+
+.atlas-gate {
+    --diameter: min(11cqw, calc(0.22 * var(--atlas-height)));
+}
+
+.atlas-isle[data-lane='recall'] {
+    --diameter: min(8.5cqw, calc(0.14 * var(--atlas-height)));
+    --depth   : 10%                                          ;
+}
+
+.atlas-review, .atlas-sleep {
+    --diameter: min(11cqw, calc(0.2 * var(--atlas-height)));
+    --depth   : -24%                                       ;
+}
+
+.atlas-rock {
+    position : absolute                                                     ;
+    width    : var(--diameter)                                              ;
+    height   : auto                                                         ;
+    max-width: none                                                         ;
+    overflow : visible                                                      ;
+    transform: translate(-50%, calc(-65.217% + var(--depth) * var(--drift)));
+}
+
+.atlas-threshold {
+    opacity: calc(.35 + var(--depart));
+}
+
+.atlas-label, .atlas-scope {
+    width      : 18cqw                                                ;
+    text-align : center                                               ;
+    font-size  : clamp(.92rem, 1.15cqw, 1.28rem)                      ;
+    line-height: 1.33                                                 ;
+    text-shadow: 0 1px 3px #010d13, 0 0 8px #010d13, 0 0 15px #010d13 ;
+    text-wrap  : balance                                              ;
+    opacity    : calc(var(--clarity) * clamp(0, var(--caption, 1), 1));
+}
+
+.atlas-label {
+    position : absolute                          ;
+    top      : calc(.15 * var(--diameter) + .4em);
+    transform: translateX(-50%)                  ;
+}
+
+.atlas-gate .atlas-label {
+    width: 13cqw;
+}
+
+.atlas-label strong, .atlas-label span {
+    display: block;
+}
+
+.atlas-label strong {
+    color      : #ffdb94;
+    font-weight: 600    ;
+    font-size  : 1.1em  ;
+}
+
+.atlas-scope {
+    top      : 2%              ;
+    left     : 61%             ;
+    width    : 30cqw           ;
+    transform: translateX(-50%);
+    color    : #aff6de         ;
+    height   : auto            ;
+}
+
+.atlas-isle[data-lane='recall'] .atlas-label {
+    width    : 13cqw                          ;
+    font-size: clamp(.88rem, 1.04cqw, 1.18rem);
+}
+
+.atlas-isle[data-lane='recall'] strong, .atlas-review strong, .atlas-located-text {
+    color: #a6f7dc;
+}
+
+.atlas-sleep strong {
+    color: #acdaff;
+}
+
+.atlas-pending-text {
+    color: #ffab98;
+}
+
+.atlas-review .atlas-label, .atlas-sleep .atlas-label {
+    width: 38cqw;
+}
+
+@container (width < 850px) {
+    .atlas-near {
+        transform: translateY(9%) scale(calc(1 + var(--zoom-in) * 2 + var(--zoom-out)));
+    }
+
+    .atlas-wide {
+        display: none;
+    }
+
+    .atlas-portrait {
+        display: block;
+    }
+
+    .atlas-head {
+        top      : 2% ;
+        max-width: 90%;
+    }
+
+    .atlas-head .atlas-heading {
+        font-size: clamp(1.35rem, 5.6cqw, 2rem);
+    }
+
+    .atlas-head .atlas-question {
+        padding-top: .24em;
+    }
+
+    .atlas-flight {
+        --crown-x : 63%                                              ;
+        --crown-y : 20%                                              ;
+        --portal-x: 16%                                              ;
+        --portal-y: 22%                                              ;
+        --push    : calc(.028 * var(--closeup))                      ;
+        --follow-x: calc((4% - 4% * var(--follow)) * var(--closeup)) ;
+        --follow-y: calc((9% - 13% * var(--follow)) * var(--closeup));
+    }
+
+    .atlas-isle {
+        --diameter: min(22cqw, calc(0.14 * var(--atlas-height)));
+        left      : var(--u)                                    ;
+        top       : var(--v)                                    ;
+    }
+
+    .atlas-task {
+        --diameter: min(42cqw, calc(0.23 * var(--atlas-height)));
+    }
+
+    .atlas-isle[data-lane='recall'] {
+        --diameter: min(18cqw, calc(0.1 * var(--atlas-height)));
+    }
+
+    .atlas-scope {
+        left : 65%  ;
+        top  : 36%  ;
+        width: 55cqw;
+    }
+
+    .atlas-label, .atlas-isle[data-lane='recall'] .atlas-label {
+        width      : 32cqw                              ;
+        font-size  : .87rem                             ;
+        line-height: 1.16                               ;
+        top        : calc(.12 * var(--diameter) + .24em);
+    }
+
+    .atlas-gate .atlas-label, .atlas-reply .atlas-label {
+        width: 31cqw;
+    }
+
+    .atlas-task .atlas-label {
+        width: 59cqw;
+    }
+
+    .atlas-review .atlas-label, .atlas-sleep .atlas-label {
+        width: 48cqw;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hermit-atlas {
+        --voyage  : 1;
+        --approach: 0;
+        --exit    : 0;
+        --drift   : 0;
+        --beam    : 1;
+    }
+}

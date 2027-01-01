@@ -1,0 +1,22 @@
+{
+    "AREAS": [
+        {
+            "ID": "CN",
+            "PHOTO_COUNT": 0,
+            "INDEX": "/public/data/pages/travel/areas/CN/index.json",
+            "AVAILABLE_SUBDIVISIONS": []
+        },
+        {
+            "ID": "MY",
+            "PHOTO_COUNT": 0,
+            "INDEX": "/public/data/pages/travel/areas/MY/index.json",
+            "AVAILABLE_SUBDIVISIONS": []
+        },
+        {
+            "ID": "SG",
+            "PHOTO_COUNT": 0,
+            "INDEX": "/public/data/pages/travel/areas/SG/index.json",
+            "AVAILABLE_SUBDIVISIONS": []
+        }
+    ]
+}

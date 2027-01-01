@@ -1,0 +1,37 @@
+{
+    "AREA_ID": "CN",
+    "SUBDIVISIONS": [
+        {
+            "ID": "CN-BJ",
+            "PHOTO_COUNT": 0
+        },
+        {
+            "ID": "CN-FJ",
+            "PHOTO_COUNT": 0
+        },
+        {
+            "ID": "CN-HK",
+            "PHOTO_COUNT": 0
+        },
+        {
+            "ID": "CN-MO",
+            "PHOTO_COUNT": 0
+        },
+        {
+            "ID": "CN-NM",
+            "PHOTO_COUNT": 0
+        },
+        {
+            "ID": "CN-SD",
+            "PHOTO_COUNT": 0
+        },
+        {
+            "ID": "CN-SH",
+            "PHOTO_COUNT": 0
+        },
+        {
+            "ID": "CN-YN",
+            "PHOTO_COUNT": 0
+        }
+    ]
+}

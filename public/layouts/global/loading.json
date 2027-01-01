@@ -1,0 +1,44 @@
+{
+    "tag": "div",
+    "props": {
+        "id": "PAGE_LOADING"
+    },
+    "children": [
+        {
+            "tag": "img",
+            "props": {
+                "src": "/assets/images/share/loading.png",
+                "alt": ""
+            }
+        },
+        {
+            "tag": "p",
+            "props": {
+                "id": "loading_title",
+                "class": "title-normal"
+            },
+            "children": [
+                "SEECHEN"
+            ]
+        },
+        {
+            "tag": "p",
+            "props": {
+                "id": "loading_bar",
+                "class": "context-normal"
+            },
+            "lang": "LOADING",
+            "children": [
+                "LOADING"
+            ]
+        },
+        {
+            "tag": "p",
+            "props": {
+                "class": "context-normal"
+            },
+            "component": "LOADING_DOT",
+            "children": []
+        }
+    ]
+}

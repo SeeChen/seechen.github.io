@@ -1,0 +1,135 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+/**
+ * @fileoverview Layout repository for SeeChen Website.
+ */
+
+import { SEECHEN_WEBPAGE_CONFIG } from '../config/app-config.js';
+import { logger } from '../util/logger.js';
+import { SEECHEN_RESOURCE } from '../services/resource.js';
+import { isNonEmptyString } from '../util/type.js';
+
+const LAYOUT_CACHE = new Map();
+
+/**
+ * Normalizes a registry key.
+ * @param {string} name
+ * @return {string}
+ */
+function normalizeLayoutName(name) {
+    if (!isNonEmptyString(name)) {
+        throw new TypeError('Layout name must be a non-empty string.');
+    }
+
+    return name.trim().toUpperCase();
+}
+
+/**
+ * Gets a named path from a layout registry section.
+ * @param {!Object} registry
+ * @param {string} name
+ * @param {string} type
+ * @return {string}
+ */
+function getLayoutPath(registry, name, type) {
+    const layoutName = normalizeLayoutName(name);
+    const path = registry[layoutName];
+
+    if (!isNonEmptyString(path)) {
+        throw new Error(`Unknown ${type} layout: ${layoutName}`);
+    }
+
+    return path;
+}
+
+/**
+ * Gets a component layout configuration.
+ * @param {string} name
+ * @return {!Object}
+ */
+function getComponentConfig(name) {
+    const componentName = normalizeLayoutName(name);
+    const config = SEECHEN_WEBPAGE_CONFIG.REGISTRY.COMPONENTS_LAYOUT[componentName];
+
+    if (!config || !isNonEmptyString(config.PATH)) {
+        throw new Error(`Unknown component layout: ${componentName}`);
+    }
+
+    return config;
+}
+
+/**
+ * Loads and caches a layout JSON file.
+ * @param {string} cacheKey
+ * @param {string} path
+ * @param {AbortSignal=} signal
+ * @return {!Promise<!Object>}
+ */
+async function loadLayout(cacheKey, path, signal) {
+    if (LAYOUT_CACHE.has(cacheKey)) {
+        logger.debug(`Layout already loaded: ${cacheKey}`);
+        return LAYOUT_CACHE.get(cacheKey);
+    }
+
+    logger.debug(`Loading layout: ${cacheKey} (${path})`);
+    const layout = await SEECHEN_RESOURCE.getJson(path, {signal});
+    LAYOUT_CACHE.set(cacheKey, layout);
+    return layout;
+}
+
+export const SEECHEN_LAYOUT = {
+    /**
+     * Loads a page or global layout.
+     * @param {string} name
+     * @param {AbortSignal=} signal
+     * @return {!Promise<!Object>}
+     */
+    async getPageLayout(name, signal) {
+        const layoutName = normalizeLayoutName(name);
+        const path = getLayoutPath(
+            SEECHEN_WEBPAGE_CONFIG.REGISTRY.PAGES_LAYOUT,
+            layoutName,
+            'page',
+        );
+
+        return loadLayout(`page:${layoutName}`, path, signal);
+    },
+
+    /**
+     * Loads a component layout.
+     * @param {string} name
+     * @return {!Promise<!Object>}
+     */
+    async getComponentLayout(name) {
+        const componentName = normalizeLayoutName(name);
+        const config = getComponentConfig(componentName);
+        return loadLayout(`component:${componentName}`, config.PATH);
+    },
+
+    /**
+     * Gets the stylesheet path for a component layout.
+     * @param {string} name
+     * @return {string}
+     */
+    getComponentStylePath(name) {
+        const config = getComponentConfig(name);
+        return config.STYLE || '';
+    },
+
+    /**
+     * Clears the in-memory layout cache.
+     */
+    clearCache() {
+        LAYOUT_CACHE.clear();
+    },
+};

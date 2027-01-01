@@ -1,0 +1,390 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+.hermit .hermit-devices {
+    --p               : var(--hermit-phase, 0)                                          ;
+    --away            : clamp(0, min((var(--p) - .305) * 16, (.535 - var(--p)) * 18), 1);
+    --claim           : clamp(0, min((var(--p) - .572) * 17, (.824 - var(--p)) * 10), 1);
+    --merge           : clamp(0, min((var(--p) - .755) * 15, (.921 - var(--p)) * 16), 1);
+    --focus           : clamp(0, min((var(--p) - .26) * 6, (.795 - var(--p)) * 6), 1)   ;
+    --done            : clamp(0, (var(--p) - .82) * 6, 1)                               ;
+    --amber           : #ffc476                                                         ;
+    --mint            : #7be9d3                                                         ;
+    --coral           : #ff8a79                                                         ;
+    position          : relative                                                        ;
+    display           : grid                                                            ;
+    grid-template-rows: auto minmax(0, 1fr) auto                                        ;
+    min-height        : 0                                                               ;
+    height            : calc(var(--hermit-room) - var(--hermit-inset) - 1vh)            ;
+    margin            : 0                                                               ;
+    text-align        : center                                                          ;
+    font              : 400 clamp(1rem, 1.43vw, 1.34rem)/1.36 var(--seechen-font-body)  ;
+    color             : #effff9                                                         ;
+    overflow-wrap     : anywhere                                                        ;
+}
+
+.hermit-devices :is(h2, dl, dt, dd, p) {
+    padding: 0;
+    margin : 0;
+}
+
+.hermit-devices .devices-title {
+    font          : 500 clamp(1.5rem, 3.12vw, 3.1rem)/1.19 var(--seechen-font-body);
+    letter-spacing: -.025em                                                        ;
+    text-wrap     : balance                                                        ;
+    opacity       : var(--hermit-caption, 1)                                       ;
+}
+
+.hermit-devices .devices-field {
+    container-type: size    ;
+    position      : relative;
+    min-width     : 0       ;
+    min-height    : 0       ;
+}
+
+.hermit-devices .devices-world {
+    --entrance      : calc(1 - var(--hermit-in, 1))                                                                                                 ;
+    --exit          : var(--hermit-out, 0)                                                                                                          ;
+    --slide         : calc(var(--focus) - var(--done) * .6)                                                                                         ;
+    --zoom          : calc(1 + var(--focus) * .084 + var(--merge) * .066)                                                                           ;
+    position        : absolute                                                                                                                      ;
+    width           : min(100cqw, 207cqh)                                                                                                           ;
+    height          : min(100cqh, 49cqw)                                                                                                            ;
+    left            : 50%                                                                                                                           ;
+    top             : 50%                                                                                                                           ;
+    transform       : translate(-50%, -50%) translateX(calc(var(--slide) * 8%)) scale(calc(var(--zoom) - var(--entrance) * .38 + var(--exit) * .53));
+    perspective     : 85rem                                                                                                                         ;
+    transform-origin: 50% 43%                                                                                                                       ;
+}
+
+.hermit-devices :is(.devices-floor, .devices-cables, .devices-machines) {
+    position: absolute;
+    inset   : 0       ;
+    width   : 100%    ;
+    height  : 100%    ;
+    overflow: visible ;
+}
+
+.hermit-devices .devices-floor {
+    opacity         : .62                                                                     ;
+    transform       : translateX(calc(var(--slide) * -4%)) rotateY(calc(var(--slide) * 15deg));
+    transform-origin: center                                                                  ;
+}
+
+.hermit-devices .devices-tall {
+    display: none;
+}
+
+.hermit-devices .devices-machine {
+    position   : absolute                             ;
+    top        : 20%                                  ;
+    width      : 33%                                  ;
+    text-align : center                               ;
+    line-height: 1.29                                 ;
+    text-shadow: 0 1px 5px #021018, 0 1px 12px #05121c;
+}
+
+.hermit-devices .devices-object {
+    width   : 100%        ;
+    height  : auto        ;
+    display : block       ;
+    overflow: visible     ;
+    margin  : 0 auto .23em;
+}
+
+.hermit-devices .devices-unit-server {
+    top  : 4%   ;
+    left : 34.5%;
+    width: 31%  ;
+}
+
+.hermit-devices .devices-unit-laptop {
+    left: 1%;
+}
+
+.hermit-devices .devices-unit-desktop {
+    right  : 1%                          ;
+    opacity: calc(1 - var(--focus) * .73);
+}
+
+.hermit-devices .devices-unit-laptop .devices-object {
+    transform       : perspective(50rem) rotateY(calc((var(--p) - .42) * 12deg)) scale(calc(1 + var(--focus) * .077));
+    transform-origin: 50% 90%                                                                                        ;
+}
+
+.hermit-devices .devices-unit-desktop .devices-object {
+    transform       : perspective(50rem) rotateY(calc((.74 - var(--p)) * 17deg)) scale(calc(1 + var(--done) * .12));
+    transform-origin: 50% 90%                                                                                      ;
+}
+
+.hermit-devices dt {
+    font-weight: 500;
+}
+
+.hermit-devices .devices-status {
+    display   : grid       ;
+    margin-top: .15em      ;
+    color     : var(--mint);
+    font-size : .94em      ;
+}
+
+.hermit-devices .devices-status span {
+    grid-area: 1 / 1;
+}
+
+.hermit-devices .devices-unit-server dd, .hermit-devices :is(.devices-result, .devices-sync) {
+    color: var(--amber);
+}
+
+.hermit-devices :is(.devices-offline, .devices-waiting) {
+    color: var(--coral);
+}
+
+.hermit-devices .devices-status, .hermit-devices .devices-name {
+    opacity: var(--hermit-caption, 1);
+}
+
+.hermit-devices .devices-story {
+    display      : grid                                                          ;
+    place-items  : center                                                        ;
+    text-wrap    : balance                                                       ;
+    margin-bottom: 2svh                                                          ;
+    font         : 400 clamp(1rem, 1.46vw, 1.46rem)/1.46 var(--seechen-font-body);
+    opacity      : var(--hermit-caption, 1)                                      ;
+}
+
+.hermit-devices .devices-story p {
+    grid-area: 1 / 1;
+    max-width: 38em ;
+}
+
+.hermit-devices .devices-syncNote {
+    opacity: clamp(0, (.322 - var(--p)) * 32, 1);
+}
+
+.hermit-devices .devices-workNote {
+    opacity: clamp(0, min((var(--p) - .322) * 32, (.666 - var(--p)) * 32), 1);
+}
+
+.hermit-devices .devices-returnNote {
+    opacity: clamp(0, (var(--p) - .666) * 32, 1);
+}
+
+.hermit-devices .devices-shared {
+    opacity: clamp(0, (.152 - var(--p)) * 29, 1);
+}
+
+.hermit-devices .devices-only {
+    opacity: max(clamp(0, min((var(--p) - .152) * 29, (.343 - var(--p)) * 22), 1), clamp(0, (var(--p) - .89) * 23, 1));
+}
+
+.hermit-devices :is(.devices-pull, .devices-local) {
+    opacity: clamp(0, (.33 - var(--p)) * 26, 1);
+}
+
+.hermit-devices :is(.devices-offline, .devices-disconnected, .devices-pending) {
+    opacity: var(--away);
+}
+
+.hermit-devices .devices-waiting {
+    opacity: clamp(0, min((var(--p) - .343) * 25, (.553 - var(--p)) * 26), 1);
+}
+
+.hermit-devices .devices-claim {
+    opacity: clamp(0, min((var(--p) - .524) * 32, (.681 - var(--p)) * 28), 1);
+}
+
+.hermit-devices .devices-result {
+    opacity: clamp(0, min((var(--p) - .681) * 28, (.823 - var(--p)) * 28), 1);
+}
+
+.hermit-devices .devices-merge {
+    opacity: clamp(0, min((var(--p) - .792) * 36, (.89 - var(--p)) * 33), 1);
+}
+
+.hermit-devices .devices-sync {
+    opacity: clamp(0, (var(--p) - .866) * 17, 1);
+}
+
+/* The two readers ask first. Only the machine with the local file is
+   handed a lease. The desktop can see the new facet only after the merge. */
+.hermit-devices .devices-transfer {
+    --at   : clamp(0, var(--run), 1)                       ;
+    opacity: clamp(0, min(var(--at), 1 - var(--at)) * 8, 1);
+}
+
+.hermit-devices .devices-transfer path {
+    stroke-dasharray : .009 1.08           ;
+    stroke-dashoffset: calc(-1 * var(--at));
+}
+
+.hermit-devices .devices-transfer .devices-aura {
+    opacity          : .16                   ;
+    stroke-dasharray : .067 1.2              ;
+    stroke-dashoffset: calc(.028 - var(--at));
+}
+
+.hermit-devices .devices-transfer .devices-tail {
+    opacity          : .7                                 ;
+    stroke-dasharray : .16 1.23                           ;
+    stroke-dashoffset: calc(var(--trail, .16) - var(--at));
+}
+
+.hermit-devices .devices-seek {
+    --run  : calc(1 - var(--p) * 9.1);
+    --trail: 0                       ;
+}
+
+.hermit-devices .devices-receive {
+    --run: calc((var(--p) - .11) * 5.25);
+}
+
+.hermit-devices .devices-assign {
+    --run: calc((var(--p) - .506) * 9);
+}
+
+.hermit-devices .devices-report {
+    --run  : calc(1 - (var(--p) - .661) * 7);
+    --trail: 0                              ;
+}
+
+.hermit-devices .devices-refresh {
+    --run  : calc(1 - (var(--p) - .84) * 14.2);
+    --trail: 0                                ;
+}
+
+.hermit-devices .devices-distribute {
+    --run: calc((var(--p) - .91) * 11.5);
+}
+
+.hermit-devices .devices-crystal {
+    transform-origin: 175px 84px                                                                                                         ;
+    transform       : translateY(calc((var(--p) - .5) * -9px)) scale(calc(1 + var(--merge) * .128)) rotate(calc((var(--p) - .5) * 22deg));
+}
+
+.hermit-devices .devices-facet {
+    opacity: clamp(0, (var(--p) - .8) * 17, 1);
+}
+
+.hermit-devices .devices-forge {
+    opacity: var(--merge);
+}
+
+.hermit-devices .devices-lid {
+    transform-origin: 198px 185px                                           ;
+    transform       : perspective(460px) rotateX(calc(var(--away) * -31deg));
+}
+
+.hermit-devices .devices-directory {
+    opacity: calc(1 - var(--away) * .96);
+}
+
+.hermit-devices .devices-accepted {
+    opacity         : var(--claim)                         ;
+    transform       : scale(calc(.78 + var(--claim) * .22));
+    transform-origin: 241px 132px                          ;
+}
+
+.hermit-devices .devices-copy {
+    opacity: clamp(.18, (var(--p) - .195) * 10, 1);
+}
+
+.hermit-devices .devices-import {
+    opacity: clamp(0, (var(--p) - .943) * 18, 1);
+}
+
+@container (aspect-ratio < 1.46) {
+    .hermit-devices .devices-world {
+        --slide: calc(var(--focus) * .29 - var(--done) * .28)       ;
+        --zoom : calc(1 + var(--focus) * .024 + var(--merge) * .035);
+        width  : min(100cqw, 86cqh)                                 ;
+        height : min(100cqh, 116cqw)                                ;
+    }
+
+    .hermit-devices .devices-wide {
+        display: none;
+    }
+
+    .hermit-devices .devices-tall {
+        display: block;
+    }
+
+    .hermit-devices .devices-unit-server {
+        width: 48% ;
+        top  : 1.4%;
+        left : 26% ;
+    }
+
+    .hermit-devices :is(.devices-unit-laptop, .devices-unit-desktop) {
+        width: 48%;
+        top  : 50%;
+    }
+
+    .hermit-devices .devices-floor {
+        top: 13%;
+    }
+}
+
+@media (max-height: 550px) and (orientation: landscape) {
+    .hermit .hermit-devices {
+        font-size: .86rem;
+    }
+
+    .hermit-devices .devices-title {
+        position  : absolute;
+        width     : 31%     ;
+        font-size : 1rem    ;
+        text-align: left    ;
+        z-index   : 1       ;
+    }
+
+    .hermit-devices .devices-field {
+        grid-row: 1 / 3;
+    }
+
+    .hermit-devices .devices-world {
+        width: min(100cqw, 190cqh);
+    }
+
+    .hermit-devices .devices-machine {
+        top: 13%;
+    }
+
+    .hermit-devices .devices-unit-server {
+        top: 0;
+    }
+
+    .hermit-devices .devices-story {
+        margin-bottom: 0      ;
+        font-size    : .875rem;
+    }
+
+    .hermit-devices .devices-story p {
+        max-width: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hermit-devices .devices-world {
+        transform: translate(-50%, -50%);
+    }
+
+    .hermit-devices :is(.devices-floor, .devices-crystal, .devices-lid, .devices-accepted),
+    .hermit-devices .devices-machine .devices-object {
+        transform: none;
+    }
+
+    .hermit-devices .devices-transfer path {
+        stroke-dasharray : none;
+        stroke-dashoffset: 0   ;
+    }
+}

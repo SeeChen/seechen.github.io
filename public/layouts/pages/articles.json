@@ -1,0 +1,19 @@
+{
+    "tag": "div",
+    "props": { "class": "articles articles--index", "data-seechen-page": "articles" },
+    "children": [
+        {
+            "tag": "header",
+            "props": { "class": "articles__index" },
+            "children": [
+                { "tag": "h1", "props": { "class": "articles__title" }, "lang": "ARTICLES", "children": ["TITLE"] },
+                { "tag": "p", "props": { "class": "articles__lede" }, "lang": "ARTICLES", "children": ["LEDE"] },
+                { "tag": "nav", "props": { "class": "articles__filters", "data-seechen-slot": "collections" } }
+            ]
+        },
+        {
+            "tag": "div",
+            "props": { "class": "articles__entries", "data-seechen-slot": "entries", "aria-live": "polite" }
+        }
+    ]
+}

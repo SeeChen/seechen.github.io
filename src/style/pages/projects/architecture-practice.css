@@ -1,0 +1,438 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+.hermit-practice {
+    --approach: 0                                                             ;
+    --leave   : 0                                                             ;
+    --shift   : 0                                                             ;
+    --gold    : #ffd486                                                       ;
+    --mint    : #88ffda                                                       ;
+    --coral   : #ff998b                                                       ;
+    --white   : #f5fff9                                                       ;
+    isolation : isolate                                                       ;
+    position  : relative                                                      ;
+    min-height: clamp(31rem, 74svh, 54rem)                                    ;
+    color     : var(--white)                                                  ;
+    font      : 400 clamp(1rem, 1.23vw, 1.35rem)/1.45 var(--seechen-font-body);
+    text-align: left                                                          ;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hermit-practice {
+        --approach: calc(1 - var(--hermit-in, 1));
+        --leave   : var(--hermit-out, 0)         ;
+        --shift   : var(--hermit-travel, 0)      ;
+    }
+
+}
+
+.hermit-practice .practice-film {
+    position      : absolute                                                                       ;
+    inset         : 0 -3vw                                                                         ;
+    overflow      : clip                                                                           ;
+    z-index       : -1                                                                             ;
+    pointer-events: none                                                                           ;
+    isolation     : isolate                                                                        ;
+    background    : radial-gradient(ellipse at 52% 51%, #061620 6%, #04191dc9 39%, transparent 77%);
+    mask-image    : linear-gradient(transparent, black 9% 91%, transparent)                        ;
+}
+
+.hermit-practice .practice-haze, .hermit-practice .practice-trace {
+    position: absolute;
+    inset   : 0       ;
+    width   : 100%    ;
+    height  : 100%    ;
+}
+
+.hermit-practice .practice-haze {
+    background: radial-gradient(ellipse 30% 17% at 44% 33%, #ffc57329, transparent), radial-gradient(ellipse 23% 24% at 58% 55%, #30efbf2b, transparent), radial-gradient(ellipse 35% 9% at 74% 30%, #55eecc30, transparent);
+    transform : translateX(calc(-13% * var(--shift))) scale(calc(1 + var(--leave)))                                                                                                                                         ;
+}
+
+.hermit-practice .practice-trace {
+    fill            : none                                                                                                                                                                       ;
+    stroke          : var(--gold)                                                                                                                                                                ;
+    stroke-linecap  : round                                                                                                                                                                      ;
+    overflow        : visible                                                                                                                                                                    ;
+    transform-origin: 76.333% 30.2%                                                                                                                                                              ;
+    transform       : translate(calc(57% * var(--approach) - 40% * var(--leave)), calc(-24% * var(--approach) + 18% * var(--leave))) scale(calc(1 + .54 * var(--approach) + 1.45 * var(--leave)));
+}
+
+.hermit-practice .practice-run {
+    --progress      : clamp(0, calc(1.24 - 1.5 * var(--approach) - var(--depth) * .23), 1);
+    stroke          : url(#practice-light)                                                ;
+    opacity         : calc(.52 + .48 * var(--depth))                                      ;
+    transform-origin: 292px 266px                                                         ;
+    transform       : scaleY(calc(1 - var(--approach) * (.68 - .3 * var(--depth))))       ;
+}
+
+.hermit-practice .practice-run path {
+    stroke-dasharray : 1                        ;
+    stroke-dashoffset: calc(1 - var(--progress));
+}
+
+.hermit-practice .practice-run .practice-glint {
+    stroke-dasharray : .018 1                      ;
+    stroke-dashoffset: calc(.019 - var(--progress));
+    stroke-width     : 2.8                         ;
+    stroke           : #fff5c7                     ;
+    filter           : drop-shadow(0 0 5px #ffc468);
+}
+
+.hermit-practice .practice-dust {
+    stroke          : none                                                                                            ;
+    fill            : #ffdfa2                                                                                         ;
+    opacity         : .45                                                                                             ;
+    transform-origin: center                                                                                          ;
+    transform       : translate(calc(-18% * var(--shift)), calc(5% * var(--shift))) scale(calc(1 + .8 * var(--leave)));
+}
+
+.hermit-practice .practice-dust circle:nth-child(3n) {
+    fill   : var(--mint);
+    opacity: .6         ;
+}
+
+.hermit-practice .practice-dust circle:nth-child(9n+1) {
+    filter: blur(3px);
+}
+
+.hermit-practice .practice-filament, .hermit-practice .practice-fray {
+    stroke-width: .68;
+    opacity     : .62;
+}
+
+.hermit-practice .practice-filament:nth-child(3n) {
+    stroke-width: .32;
+    opacity     : .43;
+}
+
+.hermit-practice .practice-core {
+    stroke-width: 1.4;
+    opacity     : .73;
+}
+
+.hermit-practice .practice-edge {
+    stroke-width: 1.1;
+}
+
+.hermit-practice .practice-veil {
+    stroke-width: 14       ;
+    opacity     : .12      ;
+    filter      : blur(7px);
+}
+
+.hermit-practice .practice-pulse {
+    stroke          : #fff7cd                     ;
+    stroke-dasharray: .085 1                      ;
+    stroke-width    : 3                           ;
+    filter          : drop-shadow(0 0 4px #ffaa42);
+}
+
+.hermit-practice .practice-arrival .practice-pulse {
+    stroke-dashoffset: calc(var(--approach) - .96);
+}
+
+.hermit-practice .practice-fracture {
+    stroke : var(--coral)                                                   ;
+    opacity: clamp(0, calc(1 - 3.2 * var(--approach) - 4 * var(--leave)), 1);
+}
+
+.hermit-practice .practice-cut {
+    stroke-width: 4                           ;
+    filter      : drop-shadow(0 0 5px #ff6743);
+}
+
+.hermit-practice .practice-spark {
+    stroke-width    : 1.25                             ;
+    opacity         : .8                               ;
+    transform-origin: 810px 365px                      ;
+    transform       : scale(calc(1 + 2 * var(--shift)));
+}
+
+.hermit-practice .practice-spark:nth-child(even) {
+    opacity     : .46      ;
+    stroke-width: 2        ;
+    filter      : blur(1px);
+}
+
+.hermit-practice .practice-release {
+    stroke : var(--mint)                               ;
+    opacity: clamp(0, calc(1 - 4 * var(--approach)), 1);
+}
+
+.hermit-practice .practice-release .practice-pulse {
+    stroke-dashoffset: calc(-1.25 * var(--leave));
+}
+
+.hermit-practice .practice-flare {
+    fill   : #ffffdc                     ;
+    stroke : none                        ;
+    filter : drop-shadow(0 0 5px #98ffdb);
+    opacity: calc(1 - var(--leave))      ;
+}
+
+.hermit-practice :is(.practice-focus, .practice-fault) {
+    position      : absolute                                                                                           ;
+    width         : 36%                                                                                                ;
+    aspect-ratio  : 1                                                                                                  ;
+    translate     : -50% -50%                                                                                          ;
+    background    : radial-gradient(closest-side, #fffadf 0%, #ffe2a0 1%, #ffc87a77 4%, #46eaba42 14%, transparent 80%);
+    mix-blend-mode: screen                                                                                             ;
+    opacity       : clamp(0, calc(1 - 4 * var(--approach) - 2 * var(--leave)), 1)                                      ;
+}
+
+.hermit-practice .practice-focus {
+    left : calc(76.333% + 57% * var(--approach) - 40% * var(--leave));
+    top  : calc(30.2% - 24% * var(--approach) + 18% * var(--leave))  ;
+    scale: calc(1 + 3 * var(--leave))                                ;
+}
+
+.hermit-practice .practice-fault {
+    left      : 67.4%                                                                   ;
+    top       : 73%                                                                     ;
+    width     : 19%                                                                     ;
+    background: radial-gradient(closest-side, #ff9673ba, #ff622b33 13%, transparent 87%);
+    opacity   : clamp(0, calc(1 - 6 * var(--approach) - 9 * var(--leave)), 1)           ;
+}
+
+.hermit-practice > :not(.practice-film) {
+    position   : absolute                                                       ;
+    opacity    : clamp(0, calc(1.5 - 3 * var(--approach) - 3 * var(--leave)), 1);
+    translate  : 0 calc(-3rem * var(--shift))                                   ;
+    text-shadow: 0 2px 10px #00181e                                             ;
+}
+
+.hermit-practice :is(.practice-input, .practice-sample) {
+    opacity  : clamp(0, calc(1.2 - 3 * var(--approach) - 8 * var(--leave)), 1);
+    translate: calc(-32vw * var(--leave)) calc(-3rem * var(--shift))          ;
+}
+
+.hermit-practice :is(.practice-success, .practice-failure) {
+    opacity: clamp(0, calc(1.12 - 7 * var(--approach) - 4 * var(--leave)), 1);
+}
+
+.hermit-practice .practice-intro {
+    opacity: clamp(0, calc(1.35 - 2.4 * var(--approach) - 6 * var(--leave)), 1);
+    left   : 3%                                                                ;
+    top    : 3%                                                                ;
+    width  : 44%                                                               ;
+}
+
+.hermit-practice .practice-heading {
+    font          : 500 clamp(1.75rem, 3.25vw, 4rem)/1.12 var(--seechen-font-body);
+    letter-spacing: -.035em                                                       ;
+    margin        : 0                                                             ;
+    text-wrap     : balance                                                       ;
+}
+
+.hermit-practice .practice-steps {
+    margin   : .8em 0 0;
+    color    : #d6ece2 ;
+    max-width: 21em    ;
+}
+
+.hermit-practice .practice-sample {
+    left  : 3%         ;
+    bottom: 9%         ;
+    color : var(--gold);
+}
+
+.hermit-practice .practice-example {
+    font: .9em/1.3 var(--seechen-font-mono);
+}
+
+.hermit-practice .practice-diff {
+    display       : flex                                                           ;
+    align-items   : center                                                         ;
+    gap           : .28em                                                          ;
+    font          : 400 clamp(2.1rem, 3.9vw, 5.25rem)/1.28 var(--seechen-font-mono);
+    letter-spacing: -.07em                                                         ;
+    white-space   : nowrap                                                         ;
+}
+
+.hermit-practice .practice-arrow {
+    font-size     : .78em ;
+    letter-spacing: normal;
+}
+
+.hermit-practice .practice-before {
+    color: var(--white);
+}
+
+.hermit-practice .practice-input {
+    left  : 3% ;
+    bottom: 49%;
+    width : 23%;
+}
+
+.hermit-practice :is(.practice-input, .practice-success, .practice-failure) strong {
+    display    : block ;
+    font-weight: 500   ;
+    font-size  : 1.28em;
+    line-height: 1.25  ;
+}
+
+.hermit-practice :is(.practice-input, .practice-success, .practice-failure) span {
+    display   : block  ;
+    color     : #dcf1ec;
+    margin-top: .28em  ;
+}
+
+.hermit-practice .practice-success {
+    left  : 73%        ;
+    bottom: 77%        ;
+    width : 25%        ;
+    color : var(--mint);
+}
+
+.hermit-practice .practice-failure {
+    left : 78%         ;
+    top  : 73%         ;
+    width: 21%         ;
+    color: var(--coral);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hermit-practice, .hermit-practice * {
+        transition-property: none;
+    }
+
+}
+
+@media (max-width: 960px) {
+    .hermit-practice {
+        font-size: .95rem;
+    }
+
+    .hermit-practice .practice-input {
+        width : 24%;
+        bottom: 48%;
+    }
+
+    .hermit-practice .practice-heading {
+        font-size: 1.8rem;
+    }
+
+    .hermit-practice .practice-steps {
+        max-width: 18em;
+    }
+
+}
+
+@media (max-width: 700px) {
+    .hermit-practice {
+        min-height: 38rem;
+        font-size : 1rem ;
+    }
+
+    .hermit-practice .practice-intro {
+        top  : 2% ;
+        width: 94%;
+    }
+
+    .hermit-practice .practice-heading {
+        font-size: clamp(1.52rem, 6.5vw, 2.1rem);
+    }
+
+    .hermit-practice .practice-steps {
+        margin-top: .4em;
+        max-width : none;
+    }
+
+    .hermit-practice .practice-film {
+        inset: 30% -3vw 13%;
+    }
+
+    .hermit-practice .practice-sample {
+        top   : 22% ;
+        bottom: auto;
+        width : 52% ;
+    }
+
+    .hermit-practice .practice-example {
+        display  : block  ;
+        font-size: .84rem ;
+        text-wrap: balance;
+    }
+
+    .hermit-practice .practice-diff {
+        font-size: clamp(1.55rem, 7.2vw, 2rem);
+    }
+
+    .hermit-practice .practice-input {
+        top   : 80% ;
+        bottom: auto;
+        width : 50% ;
+    }
+
+    .hermit-practice .practice-success {
+        right     : 2%   ;
+        left      : auto ;
+        bottom    : 58%  ;
+        width     : 39%  ;
+        text-align: right;
+    }
+
+    .hermit-practice .practice-failure {
+        right     : 2%   ;
+        left      : auto ;
+        top       : 79%  ;
+        width     : 40%  ;
+        text-align: right;
+    }
+
+    .hermit-practice :is(.practice-input, .practice-success, .practice-failure) strong {
+        font-size: 1.1em;
+    }
+
+}
+
+@media (min-width: 701px) and (max-height: 560px) and (orientation: landscape) {
+    .hermit-practice {
+        min-height: 27rem;
+    }
+
+    .hermit-practice .practice-input {
+        bottom: 49%;
+        width : 28%;
+    }
+
+    .hermit-practice .practice-intro {
+        width: 52%;
+    }
+
+    .hermit-practice .practice-steps {
+        max-width : 23em ;
+        margin-top: .35em;
+    }
+
+    .hermit-practice .practice-sample {
+        bottom: 4%;
+    }
+
+    .hermit-practice .practice-input strong {
+        font-size: 1.07em;
+    }
+
+    .hermit-practice .practice-input span {
+        font-size: .95em;
+    }
+
+    .hermit-practice .practice-heading {
+        font-size: 1.4rem;
+    }
+
+    .hermit-practice .practice-example {
+        font-size: .82rem;
+    }
+
+}

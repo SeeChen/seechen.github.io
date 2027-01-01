@@ -1,0 +1,614 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+.hermit-dispatch {
+    --phase      : 1                                                                       ;
+    --transfer   : clamp(0, (var(--phase) - .18) * 5, 1)                                   ;
+    --acquire    : clamp(0, (var(--phase) - .34) * 7, 1)                                   ;
+    --stamp      : clamp(0, (var(--phase) - .80) * 8, 1)                                   ;
+    --arrival    : 1                                                                       ;
+    --departure  : 0                                                                       ;
+    --travel     : 0                                                                       ;
+    --amber      : #ffca75                                                                 ;
+    --mint       : #abf4d6                                                                 ;
+    --coral      : #ffa292                                                                 ;
+    position     : relative                                                                ;
+    isolation    : isolate                                                                 ;
+    align-self   : center                                                                  ;
+    width        : min(100%, 88rem)                                                        ;
+    margin       : auto                                                                    ;
+    padding      : 3rem 3vw                                                                ;
+    box-sizing   : border-box                                                              ;
+    color        : #f2fff6                                                                 ;
+    font         : 400 clamp(1rem, 1.36vw, 1.3rem)/1.5 var(--seechen-font-body, sans-serif);
+    overflow-wrap: anywhere                                                                ;
+    text-shadow  : none                                                                    ;
+}
+
+.hermit-dispatch :is(h2, figure, dl, dd, p) {
+    margin : 0;
+    padding: 0;
+}
+
+.hermit-dispatch .dispatch-title {
+    max-width     : 44%                                                                  ;
+    color         : #f3f7e7                                                              ;
+    font          : 500 clamp(2.5rem, 5.4vw, 5.3rem)/1.1 var(--seechen-font-brand, serif);
+    letter-spacing: -.025em                                                              ;
+    text-wrap     : balance                                                              ;
+    transform     : translateY(calc(var(--travel) * -2rem))                              ;
+}
+
+.hermit-dispatch .dispatch-handoff {
+    display              : grid                  ;
+    grid-template-columns: 42% 58%               ;
+    margin-top           : clamp(2rem, 5vh, 4rem);
+    row-gap              : 2rem                  ;
+}
+
+.hermit-dispatch .dispatch-story {
+    display      : grid  ;
+    gap          : .9em  ;
+    align-content: center;
+}
+
+.hermit-dispatch .dispatch-voice {
+    display              : grid     ;
+    align-items          : baseline ;
+    grid-template-columns: 2.2em 1fr;
+}
+
+.hermit-dispatch dt {
+    color: var(--mint)                                       ;
+    font : 500 1.35em/1.2 var(--seechen-font-mono, monospace);
+}
+
+.hermit-dispatch .dispatch-first {
+    color: var(--coral);
+}
+
+.hermit-dispatch .dispatch-account strong {
+    display    : block;
+    font-weight: 500  ;
+    font-size  : 1.2em;
+}
+
+.hermit-dispatch .dispatch-account p {
+    color     : #bdd4cd;
+    margin-top: .2em   ;
+    max-width : 24em   ;
+}
+
+.hermit-dispatch .dispatch-lease {
+    margin-left: 2.7em                                       ;
+    color      : var(--amber)                                ;
+    font       : .8em/1.4 var(--seechen-font-mono, monospace);
+    opacity    : clamp(0, (var(--phase) - .09) * 12, 1)      ;
+}
+
+.hermit-dispatch .dispatch-lease::before {
+    content       : ""                    ;
+    display       : inline-block          ;
+    width         : 1.8em                 ;
+    margin-right  : .7em                  ;
+    border-bottom : 1px solid currentColor;
+    vertical-align: middle                ;
+}
+
+.hermit-dispatch .dispatch-exception {
+    display    : grid                                        ;
+    gap        : .25em                                       ;
+    grid-column: 1                                           ;
+    color      : #c5dad3                                     ;
+    font-size  : .95em                                       ;
+    opacity    : var(--stamp)                                ;
+    transform  : translateY(calc((1 - var(--stamp)) * .65em));
+}
+
+.hermit-dispatch .dispatch-pause {
+    color      : var(--mint);
+    font-weight: 500        ;
+    font-size  : 1.1em      ;
+}
+
+.hermit-dispatch .dispatch-receiver {
+    opacity: clamp(0, (var(--phase) - .28) * 10, 1);
+}
+
+.hermit-dispatch :is(.dispatch-laptop, .dispatch-desktop) {
+    position: absolute                            ;
+    width   : 34%                                 ;
+    height  : 28%                                 ;
+    top     : -5%                                 ;
+    color   : var(--mint)                         ;
+    filter  : drop-shadow(0 2cqw 1.5cqw #001414a3);
+}
+
+.hermit-dispatch .dispatch-laptop {
+    left     : 6%                                                                    ;
+    color    : var(--coral)                                                          ;
+    transform: rotateY(23deg) rotateX(5deg) scale(calc(1.16 - var(--transfer) * .28));
+}
+
+.hermit-dispatch .dispatch-desktop {
+    right    : 5%                                                            ;
+    transform: rotateY(-19deg) translateZ(calc((var(--acquire) - 1) * 12cqw));
+    opacity  : calc(.43 + .57 * var(--acquire))                              ;
+}
+
+.hermit-dispatch .dispatch-screen {
+    position       : absolute                                                                                                          ;
+    inset          : 0 0 22%                                                                                                           ;
+    border-radius  : 1.3cqw                                                                                                            ;
+    border         : .65cqw solid #0c1c1c                                                                                              ;
+    box-shadow     : 0 0 0 1px #98b5a9, 0 .42cqw 0 #63786b, inset 0 0 2cqw #031714                                                     ;
+    background     : linear-gradient(120deg, #ffffff26 0 25%, transparent 25.5%), radial-gradient(ellipse at 85% 80%, #296053, #0e2827);
+    display        : flex                                                                                                              ;
+    align-items    : center                                                                                                            ;
+    justify-content: center                                                                                                            ;
+    gap            : 3cqw                                                                                                              ;
+    font           : 500 6cqw/1 var(--seechen-font-mono, monospace)                                                                    ;
+}
+
+.hermit-dispatch .dispatch-laptop .dispatch-screen {
+    background: linear-gradient(120deg, #ffffff14 0 25%, transparent 25.5%), radial-gradient(ellipse at 85% 80%, #5a3630, #192525);
+}
+
+.hermit-dispatch .dispatch-identity {
+    font-style: normal;
+}
+
+.hermit-dispatch .dispatch-status {
+    width        : 5cqw                              ;
+    aspect-ratio : 1                                 ;
+    border-radius: 50%                               ;
+    border       : .32cqw solid                      ;
+    position     : relative                          ;
+    filter       : drop-shadow(0 0 1cqw currentColor);
+}
+
+.hermit-dispatch .dispatch-status::after {
+    content   : ""            ;
+    position  : absolute      ;
+    inset     : 47% 0         ;
+    background: currentColor  ;
+    transform : rotate(-45deg);
+}
+
+.hermit-dispatch .dispatch-desktop .dispatch-status {
+    opacity: var(--acquire);
+}
+
+.hermit-dispatch .dispatch-desktop .dispatch-status::after {
+    inset       : 25% 20% 37%    ;
+    border      : solid          ;
+    border-width: 0 0 .4cqw .4cqw;
+    background  : transparent    ;
+}
+
+.hermit-dispatch .dispatch-base {
+    position  : absolute                                                            ;
+    inset     : 79% 18% 0                                                           ;
+    background: linear-gradient(#395752, #acc1ae 85%, #60756d)                      ;
+    clip-path : polygon(38% 0,62% 0,68% 80%,100% 90%,100% 100%,0 100%,0 90%,32% 80%);
+}
+
+.hermit-dispatch .dispatch-laptop .dispatch-base {
+    inset     : 79% -6% 0                                                  ;
+    clip-path : polygon(6% 0,94% 0,100% 85%,99% 100%,1% 100%,0 85%)        ;
+    background: linear-gradient(#324841, #8ca598 79%, #d6d9bb 80%, #374c47);
+}
+
+.hermit-dispatch .dispatch-laptop .dispatch-base::before {
+    content   : ""                                                                                                                                                  ;
+    position  : absolute                                                                                                                                            ;
+    inset     : 8% 10% 43%                                                                                                                                          ;
+    background: repeating-linear-gradient(0deg, transparent 0 .6cqw, #617268 .6cqw .8cqw), repeating-linear-gradient(90deg, #172825 0 2cqw, transparent 2cqw 2.2cqw);
+}
+
+.hermit-dispatch .dispatch-exposure {
+    --rise        : clamp(0, (var(--phase) - .38) * 5, 1)                               ;
+    --zoom        : clamp(0, min(var(--departure) * 3, (1 - var(--departure)) * 1.5), 1);
+    position      : absolute                                                            ;
+    width         : 51%                                                                 ;
+    top           : 50%                                                                 ;
+    right         : 0                                                                   ;
+    aspect-ratio  : 1.16                                                                ;
+    transform     : translateY(-50%)                                                    ;
+    perspective   : 75rem                                                               ;
+    container-type: inline-size                                                         ;
+    pointer-events: none                                                                ;
+    z-index       : -1                                                                  ;
+}
+
+.hermit-dispatch .dispatch-exposure::before {
+    content   : ""                                                                               ;
+    position  : absolute                                                                         ;
+    inset     : -25% -4% -25% -30%                                                               ;
+    background: radial-gradient(ellipse at 60% 52%, #3b968474 0%, #27635a52 33%, transparent 69%);
+    transform : translateY(calc(var(--travel) * 10%))                                            ;
+}
+
+.hermit-dispatch .dispatch-letter {
+    position       : absolute                                                                                                                                                                                                                                                                                                                                                                                                            ;
+    inset          : 29% 10% 0%                                                                                                                                                                                                                                                                                                                                                                                                          ;
+    transform-style: preserve-3d                                                                                                                                                                                                                                                                                                                                                                                                         ;
+    transform      : translate3d(calc(var(--travel) * 12% - var(--zoom) * 12% - (1 - var(--acquire)) * 24%), calc(var(--travel) * -12% - (1 - var(--acquire)) * 11%), calc((var(--arrival) - 1) * 44rem - var(--departure) * 25rem + var(--zoom) * 21rem)) rotateZ(calc(-8deg + var(--travel) * 18deg)) rotateY(calc(-13deg - var(--travel) * 40deg)) rotateX(calc(9deg - var(--travel) * 25deg)) scale(calc(.64 + var(--acquire) * .36));
+}
+
+.hermit-dispatch .dispatch-lining {
+    position  : absolute                                                              ;
+    inset     : 0                                                                     ;
+    background: linear-gradient(156deg, #d8bc7e 0%, #6ca296 17%, #173935 45%, #132e2b);
+    clip-path : polygon(0 39%, 48% 1%, 50% 0, 52% 1%, 100% 39%, 100% 100%, 0 100%)    ;
+}
+
+.hermit-dispatch .dispatch-lining::before {
+    content   : ""                                                        ;
+    position  : absolute                                                  ;
+    inset     : 1px 1px 0                                                 ;
+    clip-path : inherit                                                   ;
+    background: linear-gradient(150deg, #4a8977, #123b39 26%, #08231f 58%);
+}
+
+.hermit-dispatch .dispatch-receipt {
+    position     : absolute                                                                                                                          ;
+    clip-path    : inset(0 0 max(0%, 18% - var(--rise) * 38%))                                                                                       ;
+    inset        : 0 6% 17%                                                                                                                          ;
+    box-sizing   : border-box                                                                                                                        ;
+    padding      : 4% 7%                                                                                                                             ;
+    background   : repeating-linear-gradient(92deg, transparent 0 1px, #3e482909 1px 2px), linear-gradient(155deg, #ffefcc, #faf5df 36%, #b2cdbc 72%);
+    color        : #123c34                                                                                                                           ;
+    border-radius: .5cqw                                                                                                                             ;
+    box-shadow   : 0 -.3cqw 1.8cqw #021e2099, inset 0 1px white                                                                                      ;
+    transform    : translateY(calc((1 - var(--rise)) * 38%)) translateZ(1px)                                                                         ;
+}
+
+.hermit-dispatch .dispatch-record {
+    opacity       : var(--rise)                                        ;
+    display       : block                                              ;
+    font          : 500 2.6cqw/1.25 var(--seechen-font-mono, monospace);
+    letter-spacing: .08em                                              ;
+    color         : #44665b                                            ;
+}
+
+.hermit-dispatch .dispatch-match {
+    display        : flex                                               ;
+    justify-content: space-between                                      ;
+    align-items    : baseline                                           ;
+    gap            : .45em                                              ;
+    border-block   : 1px solid #4d736653                                ;
+    margin-top     : 3%                                                 ;
+    padding-block  : 2%                                                 ;
+    font           : 500 3.35cqw/1.4 var(--seechen-font-mono, monospace);
+}
+
+.hermit-dispatch:lang(en) .dispatch-match {
+    font          : 600 3.65cqw/1.25 var(--seechen-font-body, sans-serif);
+    gap           : .2em                                                 ;
+    letter-spacing: -.015em                                              ;
+}
+
+.hermit-dispatch .dispatch-match > * {
+    position: relative   ;
+    opacity : var(--rise);
+}
+
+.hermit-dispatch .dispatch-match > *::after {
+    content         : ""                                                     ;
+    position        : absolute                                               ;
+    inset           : auto 0 -.18em                                          ;
+    height          : .1em                                                   ;
+    background      : #429172                                                ;
+    transform-origin: left                                                   ;
+    transform       : scaleX(clamp(0, (var(--phase) - var(--check)) * 14, 1));
+}
+
+.hermit-dispatch .dispatch-operation {
+    --check: .56;
+}
+
+.hermit-dispatch .dispatch-recipient {
+    --check: .64;
+}
+
+.hermit-dispatch .dispatch-version {
+    --check: .72;
+}
+
+.hermit-dispatch .dispatch-verdict {
+    display        : flex                                  ;
+    align-items    : baseline                              ;
+    justify-content: space-between                         ;
+    gap            : 1cqw                                  ;
+    margin-top     : 2%                                    ;
+    opacity        : var(--stamp)                          ;
+    transform      : scale(calc(1.22 - .22 * var(--stamp)));
+}
+
+.hermit-dispatch .dispatch-once {
+    font: 600 5cqw/1.2 var(--seechen-font-brand, serif);
+}
+
+.hermit-dispatch .dispatch-retry {
+    font : 500 2.85cqw/1.3 var(--seechen-font-mono, monospace);
+    color: #216651                                            ;
+}
+
+.hermit-dispatch .dispatch-folds {
+    position  : absolute                                                                                                                                   ;
+    inset     : 39% 0 0                                                                                                                                    ;
+    clip-path : polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%)                                                                                           ;
+    background: repeating-linear-gradient(128deg, transparent 0 1px, #05191513 1px 2px), linear-gradient(93deg, #538779, #123d39 47%, #0d3432 54%, #38685b);
+    transform : translateZ(2px)                                                                                                                            ;
+}
+
+.hermit-dispatch .dispatch-folds::after {
+    content   : ""                                                                                                                                                                                                    ;
+    position  : absolute                                                                                                                                                                                              ;
+    inset     : 0                                                                                                                                                                                                     ;
+    background: linear-gradient(33deg, transparent 63%, #d7edd693 64%, transparent 65%) left / 50% 100% no-repeat, linear-gradient(-33deg, transparent 63%, #ffe5a499 64%, transparent 65%) right / 50% 100% no-repeat;
+}
+
+.hermit-dispatch .dispatch-pocket {
+    position : absolute                                                                  ;
+    inset    : 61% 0 0                                                                   ;
+    transform: translateZ(3px)                                                           ;
+    filter   : drop-shadow(0 -1cqw 1.5cqw #001b1c7a) drop-shadow(0 3cqw 2.7cqw #0015158a);
+}
+
+.hermit-dispatch .dispatch-pocket::before {
+    content   : ""                                                                                                                                ;
+    position  : absolute                                                                                                                          ;
+    inset     : 0                                                                                                                                 ;
+    clip-path : polygon(0 100%, 48% 2%, 50% 0, 52% 2%, 100% 100%)                                                                                 ;
+    background: repeating-linear-gradient(42deg, transparent 0 1px, #0424201a 1px 2px), linear-gradient(152deg, #78ae95, #30675c 39%, #19463e 83%);
+    box-shadow: inset 0 -.35cqw #0c2826                                                                                                           ;
+}
+
+.hermit-dispatch .dispatch-seal {
+    position     : absolute                                                                                                                                         ;
+    left         : 40%                                                                                                                                              ;
+    top          : 52%                                                                                                                                              ;
+    width        : 20%                                                                                                                                              ;
+    aspect-ratio : 1                                                                                                                                                ;
+    border-radius: 51% 46% 53% 45%                                                                                                                                  ;
+    background   : repeating-conic-gradient(#ffedad26 0 1deg, #5c280015 1deg 3deg), conic-gradient(from 30deg, #a66832, #f4be68, #905322, #e29441, #ffe4a8, #a66832);
+    box-shadow   : 0 .8cqw .1cqw #70441f, 0 1.8cqw 2cqw #021916af, inset .3cqw .2cqw .3cqw #ffedb9                                                                  ;
+    transform    : translateZ(calc(6px + (1 - var(--stamp)) * 10rem)) rotate(calc(3deg - var(--travel) * 16deg))                                                    ;
+    opacity      : var(--stamp)                                                                                                                                     ;
+}
+
+.hermit-dispatch .dispatch-imprint {
+    position     : absolute                                           ;
+    inset        : 10%                                                ;
+    border-radius: 50%                                                ;
+    box-shadow   : 0 .3cqw .3cqw #ffe8ac, inset 0 .6cqw 1.2cqw #5b320f;
+    background   : linear-gradient(155deg, #e49d44, #9a581e 93%)      ;
+}
+
+.hermit-dispatch .dispatch-imprint::after {
+    content      : ""                 ;
+    position     : absolute           ;
+    inset        : 8%                 ;
+    border       : 1px solid #fee1a478;
+    border-radius: 50%                ;
+    box-shadow   : 0 1px #532f1566    ;
+}
+
+.hermit-dispatch .dispatch-imprint::before {
+    content     : ""                                  ;
+    position    : absolute                            ;
+    inset       : 31% 21% 37% 26%                     ;
+    border      : solid #ffe7a7                       ;
+    border-width: 0 0 1cqw 1cqw                       ;
+    transform   : rotate(-45deg)                      ;
+    filter      : drop-shadow(0 .45cqw .25cqw #673711);
+}
+
+.hermit-dispatch .dispatch-dust {
+    position  : absolute                                                                                                                                               ;
+    inset     : 0                                                                                                                                                      ;
+    background: radial-gradient(circle, #fadb86 0 1px, transparent 1.7px) 5% 25% / 37% 29%, radial-gradient(circle, #ffdb9670 0 1px, transparent 2px) 11% 16% / 17% 24%;
+    mask-image: radial-gradient(ellipse, black 38%, transparent 74%)                                                                                                   ;
+    transform : translate3d(calc(var(--travel) * -12%), calc(var(--travel) * 23%), 0)                                                                                  ;
+}
+
+.hermit-dispatch .dispatch-ribbon {
+    position     : absolute                                                ;
+    inset        : 31% 1% 0 -8%                                            ;
+    border-radius: 50%                                                     ;
+    border       : 1px solid #ffca7570                                     ;
+    transform    : rotate(calc(-24deg + var(--travel) * 32deg))            ;
+    mask-image   : linear-gradient(to right, black, transparent 48%, black);
+}
+
+.hermit-dispatch .dispatch-signal {
+    position     : absolute                                                                      ;
+    width        : 1.8%                                                                          ;
+    aspect-ratio : 1                                                                             ;
+    background   : #ffefbb                                                                       ;
+    border-radius: 50%                                                                           ;
+    box-shadow   : 0 0 .8cqw .45cqw #ffc371, 0 0 3cqw 1cqw #ffc874a6                             ;
+    left         : calc(22% + var(--transfer) * 55% - var(--rise) * 27% + var(--departure) * 33%);
+    top          : calc(26% + var(--rise) * 44% - var(--departure) * 41%)                        ;
+    opacity      : calc(1 - var(--stamp) + var(--departure))                                     ;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hermit-dispatch {
+        --phase    : var(--hermit-phase, 1) ;
+        --arrival  : var(--hermit-in, 1)    ;
+        --departure: var(--hermit-out, 0)   ;
+        --travel   : var(--hermit-travel, 0);
+    }
+}
+
+@media (max-width: 57rem) and (orientation: portrait), (max-width: 35rem) {
+    .hermit-dispatch {
+        padding: 1rem 2vw;
+        display: grid    ;
+        gap    : 1rem    ;
+    }
+
+    .hermit-dispatch .dispatch-title {
+        max-width : none                    ;
+        text-align: center                  ;
+        font-size : clamp(1.9rem, 6vw, 3rem);
+    }
+
+    .hermit-dispatch .dispatch-handoff {
+        margin        : 0     ;
+        display       : flex  ;
+        flex-direction: column;
+        gap           : 1rem  ;
+    }
+
+    .hermit-dispatch .dispatch-story {
+        order  : 1     ;
+        display: grid  ;
+        gap    : .48rem;
+    }
+
+    .hermit-dispatch .dispatch-exposure {
+        position    : relative        ;
+        top         : auto            ;
+        right       : auto            ;
+        transform   : none            ;
+        width       : min(100%, 26rem);
+        align-self  : center          ;
+        aspect-ratio: 1.14            ;
+    }
+
+    .hermit-dispatch .dispatch-record {
+        font-size: 3.6cqw;
+    }
+
+    .hermit-dispatch .dispatch-match {
+        font-size: 3.85cqw;
+    }
+
+    .hermit-dispatch .dispatch-retry {
+        font-size: 3.7cqw;
+    }
+
+    .hermit-dispatch .dispatch-receipt {
+        padding: 4% 6%;
+    }
+
+    .hermit-dispatch .dispatch-verdict {
+        margin-top: 2.5%;
+    }
+
+    .hermit-dispatch .dispatch-once {
+        font-size: 5.55cqw;
+    }
+
+    .hermit-dispatch .dispatch-account strong {
+        font-size: 1.04em;
+    }
+
+    .hermit-dispatch .dispatch-voice {
+        grid-template-columns: 1.7em minmax(0, 1fr);
+    }
+
+    .hermit-dispatch dt {
+        font-size: 1.05em;
+    }
+
+    .hermit-dispatch .dispatch-lease {
+        font-size  : .85rem ;
+        margin-left: 1.85rem;
+    }
+
+    .hermit-dispatch .dispatch-exception {
+        order    : 2     ;
+        font-size: .96rem;
+    }
+
+    .hermit-dispatch .dispatch-account p {
+        margin   : 0   ;
+        max-width: none;
+    }
+}
+
+@media (max-width: 35rem) {
+    .hermit-dispatch .dispatch-story {
+        font-size: .91rem;
+    }
+
+    .hermit-dispatch .dispatch-account :is(p, strong) {
+        display     : inline;
+        margin-right: .4em  ;
+    }
+
+    .hermit-dispatch .dispatch-exposure {
+        margin-block: 1.4rem .3rem;
+    }
+}
+
+@media (min-width: 35.01rem) and (orientation: landscape) and (max-height: 42rem) {
+    .hermit-dispatch {
+        padding  : 1rem 1vw;
+        font-size: .94rem  ;
+    }
+
+    .hermit-dispatch .dispatch-title {
+        font-size: clamp(1.6rem, 4.4vw, 2.8rem);
+        max-width: 54%                         ;
+    }
+
+    .hermit-dispatch .dispatch-handoff {
+        grid-template-columns: 52% 48%;
+        margin-top           : 1rem   ;
+        row-gap              : 1rem   ;
+    }
+
+    .hermit-dispatch .dispatch-story {
+        gap: .4em;
+    }
+
+    .hermit-dispatch .dispatch-account strong {
+        font-size: 1.04em;
+    }
+
+    .hermit-dispatch .dispatch-exposure {
+        width : min(46%, 20rem)                                   ;
+        top   : calc(50% - 2.6rem - var(--hermit-lift, 0px) * .11);
+        --zoom: 0                                                 ;
+    }
+
+    .hermit-dispatch .dispatch-voice {
+        grid-template-columns: 1.7em 1fr;
+    }
+
+    .hermit-dispatch .dispatch-lease {
+        margin-left: 2.12em;
+    }
+
+    .hermit-dispatch .dispatch-receipt {
+        padding: 4% 6%;
+    }
+
+    .hermit-dispatch .dispatch-match {
+        font-size: 3.8cqw;
+    }
+
+    .hermit-dispatch :is(.dispatch-record, .dispatch-retry) {
+        font-size: 3.6cqw;
+    }
+
+    .hermit-dispatch .dispatch-exception {
+        grid-column: 1 / -1;
+        margin-top : .7rem ;
+    }
+}

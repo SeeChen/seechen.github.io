@@ -1,0 +1,304 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+.amber-race {
+    --race-ink    : #0b302a                              ;
+    --race-cream  : #e3f4e9                              ;
+    --race-gold   : #ffd095                              ;
+    --race-edge   : clamp(1rem, 4vw, 5rem)               ;
+    container-type: inline-size                          ;
+    isolation     : isolate                              ;
+    background    : var(--race-ink)                      ;
+    color         : var(--race-cream)                    ;
+    font          : 400 1rem/1.4 var(--seechen-font-body);
+    min-width     : 0                                    ;
+}
+
+.amber-race__controls, .amber-race__log {
+    display        : flex                   ;
+    align-items    : center                 ;
+    justify-content: space-between          ;
+    gap            : 1rem                   ;
+    padding        : 1.4rem var(--race-edge);
+}
+
+.amber-race__controls {
+    background: var(--race-cream);
+    color     : var(--race-ink)  ;
+}
+
+.amber-race__choices {
+    display: flex                   ;
+    gap    : clamp(.7rem, 3vw, 3rem);
+}
+
+.amber-race button {
+    font        : 500 1rem/1.3 var(--seechen-font-body);
+    color       : inherit                              ;
+    background  : none                                 ;
+    border      : none                                 ;
+    padding     : .7rem 0                              ;
+    min-height  : 44px                                 ;
+    cursor      : pointer                              ;
+    touch-action: manipulation                         ;
+}
+
+.amber-race button:focus-visible {
+    outline       : 3px solid var(--race-ink);
+    outline-offset: 4px                      ;
+}
+
+.amber-race__pick {
+    display    : flex    ;
+    align-items: center  ;
+    gap        : .6em    ;
+    position   : relative;
+}
+
+.amber-race__pick::before {
+    content      : ""                    ;
+    width        : .66em                 ;
+    height       : .66em                 ;
+    border       : 1px solid currentColor;
+    border-radius: 50%                   ;
+}
+
+.amber-race__pick[aria-pressed='true']::before {
+    background: currentColor                     ;
+    box-shadow: inset 0 0 0 2px var(--race-cream);
+}
+
+.amber-race__pick[aria-label]::before {
+    border    : 2px dotted currentColor             ;
+    background: transparent                         ;
+    box-shadow: none                                ;
+    animation : amber-race-spin 1.6s linear infinite;
+}
+
+@keyframes amber-race-spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+.amber-race__pick::after {
+    position        : absolute           ;
+    content         : ""                 ;
+    inset           : auto 0 0           ;
+    height          : 2px                ;
+    background      : currentColor       ;
+    transform-origin: left               ;
+    transform       : scaleX(0)          ;
+    transition      : transform .22s ease;
+}
+
+.amber-race__pick:is([aria-pressed='true'], :hover)::after {
+    transform: scaleX(1);
+}
+
+.amber-race__stage {
+    display              : grid                     ;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow             : hidden                   ;
+}
+
+.amber-race__lane {
+    position          : relative                                  ;
+    display           : grid                                      ;
+    align-items       : center                                    ;
+    justify-items     : center                                    ;
+    grid-template-rows: auto 1fr auto                             ;
+    text-align        : center                                    ;
+    isolation         : isolate                                   ;
+    overflow          : hidden                                    ;
+    min-height        : clamp(19rem, 33cqw, 38rem)                ;
+    padding           : clamp(1.5rem, 3cqw, 4rem) var(--race-edge);
+    background        : #503c2b                                   ;
+    color             : white                                     ;
+}
+
+.amber-race__lane + .amber-race__lane {
+    background: #0c2b29;
+}
+
+.amber-race__image {
+    position  : absolute;
+    inset     : 0       ;
+    z-index   : -2      ;
+    width     : 100%    ;
+    height    : 100%    ;
+    object-fit: cover   ;
+    opacity   : 0       ;
+}
+
+.amber-race__image[data-visible='true'] {
+    opacity: 1;
+}
+
+.amber-race__lane::before {
+    content   : ""                ;
+    position  : absolute          ;
+    inset     : 0                 ;
+    background: rgb(4 19 19 / 49%);
+    z-index   : -1                ;
+}
+
+.amber-race__lane + .amber-race__lane .amber-race__image {
+    transform : scale(1.06)                               ;
+    transition: opacity .38s ease, transform .75s ease-out;
+}
+
+.amber-race__lane + .amber-race__lane .amber-race__image[data-visible='true'] {
+    transform: scale(1);
+}
+
+.amber-race__method, .amber-race__verdict {
+    font       : 400 clamp(.84rem, 1.2cqw, 1.2rem)/1.4 var(--seechen-font-mono);
+    text-shadow: 0 1px 6px #071916                                             ;
+}
+
+.amber-race__name {
+    font          : 500 clamp(3.6rem, 10.5cqw, 12rem)/1.18 var(--seechen-font-brand);
+    letter-spacing: -.045em                                                         ;
+    padding       : .22em 0 .36em                                                   ;
+    overflow-wrap : anywhere                                                        ;
+    max-width     : 100%                                                            ;
+}
+
+.amber-race__verdict {
+    width     : max-content       ;
+    max-width : 100%              ;
+    background: rgb(7 25 22 / 82%);
+    padding   : .5rem .9rem       ;
+    color     : var(--race-gold)  ;
+}
+
+.amber-race__lane + .amber-race__lane .amber-race__verdict {
+    color: #a8ffda;
+}
+
+.amber-race__verdict::before {
+    content          : ""          ;
+    display          : inline-block;
+    margin-inline-end: .6rem       ;
+    width            : .55rem      ;
+    height           : .55rem      ;
+    border-radius    : 50%         ;
+    background       : currentColor;
+}
+
+.amber-race[data-running] .amber-race__verdict::before {
+    animation: amber-race-pulse 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes amber-race-pulse {
+    from {
+        opacity: .35;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.amber-race__log {
+    display              : grid                                                       ;
+    grid-template-columns: 1fr 1fr minmax(0, .7fr)                                    ;
+    font                 : 400 clamp(.8rem, 1.1cqw, 1rem)/1.5 var(--seechen-font-mono);
+}
+
+.amber-race__row {
+    display    : flex      ;
+    flex-wrap  : wrap      ;
+    align-items: baseline  ;
+    gap        : .2rem 1rem;
+}
+
+.amber-race__caption {
+    color: var(--race-gold);
+}
+
+.amber-race__note {
+    text-align: right  ;
+    font-size : .8rem  ;
+    color     : #c1dbcf;
+}
+
+.amber-race__reader {
+    position : absolute  ;
+    clip-path: inset(50%);
+    width    : 1px       ;
+    height   : 1px       ;
+    overflow : hidden    ;
+}
+
+@media (max-height: 31rem) {
+    .amber-race__controls, .amber-race__log {
+        padding-block: .5rem;
+    }
+
+    .amber-race__lane {
+        min-height: 11rem ;
+        padding   : .65rem;
+    }
+
+    .amber-race__name {
+        font-size: clamp(3rem, 8cqw, 4.5rem);
+        padding  : .12em 0 .22em            ;
+    }
+}
+
+@container (max-width: 36.5rem) {
+    .amber-race__controls, .amber-race__log {
+        display              : grid          ;
+        grid-template-columns: minmax(0, 1fr);
+        gap                  : .8rem         ;
+        padding-block        : 1rem          ;
+    }
+
+    .amber-race__choices {
+        justify-content: space-between;
+        flex-wrap      : wrap         ;
+    }
+
+    .amber-race__stage {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .amber-race__lane {
+        min-height: 12rem;
+        padding   : 1rem ;
+    }
+
+    .amber-race__name {
+        font-size: clamp(3.3rem, 15cqw, 5rem);
+        padding  : .14em 0 .25em             ;
+    }
+
+    .amber-race__row {
+        display              : grid   ;
+        grid-template-columns: 6em 1fr;
+    }
+
+    .amber-race__note {
+        text-align: left;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .amber-race__lane + .amber-race__lane .amber-race__image, .amber-race__pick::after {
+        transition-property: none;
+    }
+
+    .amber-race[data-running] .amber-race__verdict::before, .amber-race__pick[aria-label]::before {
+        animation: none;
+    }
+}

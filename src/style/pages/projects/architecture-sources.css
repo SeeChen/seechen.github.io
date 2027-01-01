@@ -1,0 +1,592 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+/* The director supplies progress. A standalone scene opens at the verified spread. */
+.hermit-sources {
+    --arrival    : var(--hermit-in, 1)                            ;
+    --departure  : var(--hermit-out, 0)                           ;
+    --travel     : var(--hermit-travel, 0)                        ;
+    --open       : clamp(0, calc(2.65 * var(--arrival) - 1.55), 1);
+    --verified   : clamp(0, calc(6 * var(--arrival) - 4.9), 1)    ;
+    --gold       : #ffcc75                                        ;
+    --mint       : #95f8d6                                        ;
+    --furthest   : #9bbdbb                                        ;
+    position     : relative                                       ;
+    isolation    : isolate                                        ;
+    min-height   : 31rem                                          ;
+    margin-inline: -3vw                                           ;
+    overflow     : clip                                           ;
+    color        : #eefaf5                                        ;
+}
+
+.hermit-sources :is(.sources-example, .sources-question, .sources-title, .sources-reads) {
+    padding: 0;
+    margin : 0;
+}
+
+.hermit-sources .sources-vault {
+    position   : absolute                                                                                                                                 ;
+    inset      : 0                                                                                                                                        ;
+    z-index    : -1                                                                                                                                       ;
+    perspective: 55vw                                                                                                                                     ;
+    background : radial-gradient(ellipse at 70% 44%, #1e6a60aa, transparent 43%), radial-gradient(ellipse at 24% 55%, #52432a4f, transparent 31%), #031418;
+    mask-image : linear-gradient(transparent, black 13%, black 87%, transparent)                                                                          ;
+}
+
+.hermit-sources .sources-shelf {
+    position        : absolute                                             ;
+    top             : -12%                                                 ;
+    height          : 124%                                                 ;
+    width           : 58%                                                  ;
+    fill            : #05171be6                                            ;
+    stroke          : #84b8a9                                              ;
+    stroke-width    : 1.1                                                  ;
+    opacity         : .185                                                 ;
+    filter          : blur(1px)                                            ;
+    mask-image      : linear-gradient(90deg, black, transparent 99%)       ;
+    transform-origin: 0 50%                                                ;
+    transform       : translateZ(calc(10vw * var(--travel))) rotateY(56deg);
+}
+
+.hermit-sources .sources-west {
+    left: -10vw;
+}
+
+.hermit-sources .sources-east {
+    right           : -11vw                                                                             ;
+    transform-origin: 100% 50%                                                                          ;
+    transform       : translateZ(calc(12vw * var(--travel))) rotateY(-56deg) scaleX(-1) translateX(100%);
+}
+
+.hermit-sources .sources-beam {
+    fill  : #968358;
+    stroke: #eac581;
+}
+
+.hermit-sources .sources-dust {
+    position      : absolute                                                                                                  ;
+    inset         : 0                                                                                                         ;
+    width         : 100%                                                                                                      ;
+    height        : 100%                                                                                                      ;
+    stroke        : #ffcc7d                                                                                                   ;
+    stroke-width  : 1.6                                                                                                       ;
+    stroke-linecap: round                                                                                                     ;
+    opacity       : .44                                                                                                       ;
+    transform     : translate3d(calc(-5% * var(--travel)), calc(-12% * var(--travel)), 0) scale(calc(1 + .15 * var(--travel)));
+}
+
+.hermit-sources .sources-example {
+    position: absolute        ;
+    inset   : 0               ;
+    width   : min(100%, 94rem);
+    margin  : auto            ;
+}
+
+.hermit-sources .sources-question, .hermit-sources .sources-search {
+    position : absolute                                     ;
+    left     : 6%                                           ;
+    z-index  : 1                                            ;
+    width    : 43%                                          ;
+    text-wrap: balance                                      ;
+    transform: translate3d(calc(-6vw * var(--travel)), 0, 0);
+}
+
+.hermit-sources :is(.sources-question, .sources-search, .sources-origin) {
+    opacity: min(calc(10 * var(--arrival) - 6), calc(1 - 5 * var(--departure)));
+}
+
+.hermit-sources .sources-question {
+    bottom: 84%;
+}
+
+.hermit-sources .sources-title {
+    font: 500 clamp(1.65rem, 2.9vw, 3rem)/1.14 var(--seechen-font-brand);
+}
+
+.hermit-sources .sources-search {
+    top        : 18%                         ;
+    font-size  : clamp(1rem, 1.18vw, 1.24rem);
+    color      : #c2dad6                     ;
+    line-height: 1.5                         ;
+}
+
+.hermit-sources .sources-scene {
+    position        : absolute                                                                                                    ;
+    inset           : 0                                                                                                           ;
+    transform-origin: 72% 43%                                                                                                     ;
+    transform       : translate3d(calc(3% * var(--travel)), 0, 0) scale(calc(.71 + .29 * var(--arrival) + .48 * var(--departure)));
+}
+
+.hermit-sources .sources-origin {
+    position      : absolute                         ;
+    left          : 6%                               ;
+    top           : 30%                              ;
+    color         : var(--gold)                      ;
+    font          : 1rem/1.3 var(--seechen-font-mono);
+    letter-spacing: .04em                            ;
+}
+
+.hermit-sources .sources-light {
+    --illuminated : calc(.64 * var(--verified) + .36 * var(--departure));
+    position      : absolute                                            ;
+    inset         : 0                                                   ;
+    width         : 100%                                                ;
+    height        : 100%                                                ;
+    fill          : none                                                ;
+    overflow      : visible                                             ;
+    stroke        : var(--gold)                                         ;
+    stroke-width  : .16                                                 ;
+    stroke-linecap: round                                               ;
+}
+
+.hermit-sources .sources-portrait {
+    display: none;
+}
+
+.hermit-sources .sources-guide {
+    opacity: .26;
+}
+
+.hermit-sources .sources-thread, .hermit-sources .sources-release, .hermit-sources .sources-glow {
+    stroke-dasharray : 1                       ;
+    stroke-dashoffset: calc(1 - var(--arrival));
+}
+
+.hermit-sources .sources-glow {
+    filter      : blur(.28px);
+    opacity     : .55        ;
+    stroke-width: .45        ;
+}
+
+.hermit-sources .sources-release {
+    stroke           : var(--mint)                   ;
+    stroke-dashoffset: calc(1 - var(--illuminated))  ;
+    filter           : drop-shadow(0 0 .28px #88f9c6);
+}
+
+.hermit-sources .sources-flash, .hermit-sources .sources-echo {
+    stroke           : #ffedaf                      ;
+    stroke-width     : .38                          ;
+    stroke-dasharray : .016 1                       ;
+    stroke-dashoffset: calc(.016 - var(--arrival))  ;
+    filter           : drop-shadow(0 0 .4px #ffbe54);
+}
+
+.hermit-sources .sources-echo {
+    stroke-dashoffset: calc(.016 - var(--illuminated));
+}
+
+.hermit-sources .sources-reads {
+    list-style: none;
+}
+
+.hermit-sources .sources-read {
+    position : absolute             ;
+    width    : min(9.2vw, 14svh)    ;
+    transform: translate(-50%, -50%);
+}
+
+.hermit-sources .sources-hint {
+    top  : 49%            ;
+    left : 12%            ;
+    color: var(--furthest);
+}
+
+.hermit-sources .sources-failed {
+    top  : 47%    ;
+    left : 34%    ;
+    color: #ff9785;
+}
+
+.hermit-sources .sources-checked {
+    top  : 43%             ;
+    left : 72%             ;
+    width: min(18vw, 28svh);
+    color: var(--mint)     ;
+}
+
+.hermit-sources .sources-volume {
+    position    : relative;
+    aspect-ratio: 16/22   ;
+    perspective : 80rem   ;
+}
+
+.hermit-sources .sources-volume::before {
+    content   : ""                                                     ;
+    position  : absolute                                               ;
+    inset     : -45% -80%                                              ;
+    background: radial-gradient(ellipse, currentColor, transparent 62%);
+    opacity   : .16                                                    ;
+}
+
+.hermit-sources .sources-checked .sources-volume::before {
+    opacity: calc(.1 + .28 * var(--open));
+}
+
+.hermit-sources .sources-book {
+    position       : absolute                                                                                                                   ;
+    inset          : 0                                                                                                                          ;
+    transform-style: preserve-3d                                                                                                                ;
+    transform      : translate3d(calc(-40% * var(--travel)), 0, calc(-55px - 95px * var(--travel))) rotateX(11deg) rotateY(26deg) rotateZ(-9deg);
+}
+
+.hermit-sources .sources-failed .sources-book {
+    transform: translate3d(calc(-15% * var(--travel)), 0, calc(28px - 60px * var(--travel))) rotateX(14deg) rotateY(-23deg) rotateZ(6deg);
+}
+
+.hermit-sources .sources-checked .sources-book {
+    transform: translate3d(calc(47% * var(--open)), 0, calc(60px * var(--travel))) rotateX(calc(22deg - 24deg * var(--travel))) rotateY(calc(29deg * var(--travel) - 12deg)) rotateZ(calc(5deg - 8deg * var(--travel)));
+}
+
+.hermit-sources .sources-binding, .hermit-sources .sources-block, .hermit-sources .sources-hinge,
+.hermit-sources .sources-cover, .hermit-sources .sources-left, .hermit-sources .sources-right {
+    position: absolute;
+    inset   : 0       ;
+}
+
+.hermit-sources .sources-binding {
+    background   : #133f39          ;
+    transform    : translateZ(-12px);
+    border       : 1px solid #bd9c5c;
+    border-radius: 4px              ;
+    box-shadow   : 0 15px 28px #0009;
+}
+
+.hermit-sources .sources-block {
+    inset     : 3% 2% 1% 0                                 ;
+    background: #9a8860                                    ;
+    transform : translateZ(-8px)                           ;
+    box-shadow: 0 2px #e6d094, 0 3px #514220, 0 6px #c4b68d;
+}
+
+.hermit-sources .sources-hinge {
+    transform-style : preserve-3d    ;
+    transform-origin: left center    ;
+    transform       : translateZ(1px);
+}
+
+.hermit-sources .sources-checked .sources-hinge {
+    transform: translateZ(1px) rotateY(calc(-166deg * var(--open)));
+}
+
+.hermit-sources .sources-cover {
+    backface-visibility: hidden                                                                                                                          ;
+    background         : linear-gradient(90deg, #030e15, #365456 6%, #08191d 9%, transparent 13%), linear-gradient(145deg, #335854, #102525 55%, #051315);
+    border             : 1px solid #749086                                                                                                               ;
+    border-radius      : 5% 2% 2% 5%                                                                                                                     ;
+    box-shadow         : inset 1px 1px #c7d9aa55, inset 0 -4px 12px #001617                                                                              ;
+}
+
+.hermit-sources .sources-cover::before {
+    content     : ""                ;
+    position    : absolute          ;
+    inset       : 9% 93% 9% 0       ;
+    border-block: 3px double #bca57c;
+}
+
+.hermit-sources .sources-left, .hermit-sources .sources-right {
+    inset              : 1.5% 2% 1.5% 0                                                                    ;
+    backface-visibility: hidden                                                                            ;
+    color              : #16463f                                                                           ;
+    border             : 1px solid #e0d6ac                                                                 ;
+    border-radius      : 0 3% 3% 0                                                                         ;
+    background         : linear-gradient(90deg, #766c50 0%, #e2c88f 8%, #fff0cc 26%, #faf1ce 88%, #dec99e) ;
+    box-shadow         : 0 2px #998357, 0 4px #eddfa3, 0 6px #91825e, 0 10px #213935, 0 16px 38px #001c1a99;
+}
+
+.hermit-sources .sources-left {
+    transform    : rotateY(180deg)                                                   ;
+    border-radius: 3% 0 0 3%                                                         ;
+    background   : linear-gradient(90deg, #e9d5ab, #f6edc9 16%, #e8d5a8 69%, #857455);
+}
+
+.hermit-sources .sources-ribbon {
+    position  : absolute                                        ;
+    top       : -1%                                             ;
+    right     : 16%                                             ;
+    width     : 9%                                              ;
+    height    : 27%                                             ;
+    background: #9d482c                                         ;
+    clip-path : polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+}
+
+.hermit-sources .sources-engraving {
+    position       : absolute    ;
+    inset          : 0           ;
+    width          : 100%        ;
+    height         : 100%        ;
+    fill           : none        ;
+    stroke         : currentColor;
+    stroke-width   : 1.6         ;
+    stroke-linecap : round       ;
+    stroke-linejoin: round       ;
+}
+
+.hermit-sources .sources-border {
+    stroke-width: 1  ;
+    opacity     : .58;
+}
+
+.hermit-sources .sources-fillet, .hermit-sources .sources-etch {
+    opacity     : .72;
+    stroke-width: .72;
+}
+
+.hermit-sources .sources-scan {
+    position  : absolute                                                     ;
+    top       : 4%                                                           ;
+    left      : calc(6% + 82% * var(--verified))                             ;
+    width     : 1px                                                          ;
+    height    : 92%                                                          ;
+    transform : translateZ(1px)                                              ;
+    opacity   : min(calc(6 * var(--verified)), calc(6 - 6 * var(--verified)));
+    background: white                                                        ;
+    box-shadow: 0 0 5px 2px #a2ffdd, 0 0 22px 12px #97ffc6                   ;
+}
+
+.hermit-sources .sources-foil {
+    stroke: #ddbc79;
+}
+
+.hermit-sources .sources-failed .sources-device {
+    stroke-width: 6                           ;
+    filter      : drop-shadow(0 0 4px #f97059);
+}
+
+.hermit-sources .sources-seal {
+    position    : absolute                              ;
+    inset       : 63% 0 0 59%                           ;
+    width       : 29%                                   ;
+    transform   : translateZ(1px) scale(var(--verified));
+    stroke      : #185b47                               ;
+    fill        : #92efc2                               ;
+    stroke-width: 2                                     ;
+}
+
+.hermit-sources .sources-tick {
+    fill        : none;
+    stroke-width: 3.5 ;
+}
+
+.hermit-sources .sources-caption {
+    display        : flex             ;
+    align-items    : center           ;
+    justify-content: center           ;
+    gap            : .75rem           ;
+    position       : absolute         ;
+    top            : 118%             ;
+    width          : 21vw             ;
+    left           : 50%              ;
+    transform      : translateX(-50%) ;
+    text-shadow    : 0 1px 6px #031418;
+}
+
+.hermit-sources .sources-checked .sources-caption {
+    top  : 110%;
+    width: 36vw;
+}
+
+.hermit-sources .sources-id {
+    font: 500 clamp(1.9rem, 3vw, 3rem)/1 var(--seechen-font-brand);
+}
+
+.hermit-sources .sources-evidence {
+    line-height: 1.42                       ;
+    font-size  : clamp(1rem, 1.25vw, 1.3rem);
+}
+
+.hermit-sources .sources-verdict {
+    font-weight: 500;
+}
+
+.hermit-sources .sources-details {
+    color    : #d1dfdc;
+    font-size: .94em  ;
+}
+
+.hermit-sources .sources-conclusion {
+    position    : absolute;
+    bottom      : 4%      ;
+    inset-inline: 4%      ;
+    text-align  : center  ;
+    display     : grid    ;
+    gap         : .6rem   ;
+    text-wrap   : balance ;
+}
+
+.hermit-sources .sources-caption {
+    opacity: min(calc(9 * var(--arrival) - 6.5), calc(1 - 7 * var(--departure)));
+}
+
+.hermit-sources .sources-checked .sources-caption, .hermit-sources .sources-conclusion {
+    opacity: calc(var(--verified) - 5 * var(--departure));
+}
+
+.hermit-sources .sources-rejoin {
+    color: var(--mint)                       ;
+    font : 1rem/1.35 var(--seechen-font-mono);
+}
+
+.hermit-sources .sources-result {
+    font: 500 clamp(1.4rem, 2.05vw, 2.1rem)/1.2 var(--seechen-font-brand);
+}
+
+@media (max-width: 850px) and (orientation: portrait), (max-width: 560px) {
+    .hermit-sources {
+        min-height: 31.5rem;
+    }
+
+    .hermit-sources .sources-vault {
+        perspective: 90vw;
+    }
+
+    .hermit-sources .sources-wide {
+        display: none;
+    }
+
+    .hermit-sources .sources-portrait {
+        display     : block;
+        stroke-width: .31  ;
+    }
+
+    .hermit-sources .sources-question, .hermit-sources .sources-search {
+        position     : static;
+        width        : auto  ;
+        margin-inline: 6%    ;
+    }
+
+    .hermit-sources .sources-title {
+        font-size: clamp(1.35rem, 5.9vw, 2.15rem);
+    }
+
+    .hermit-sources .sources-search {
+        margin-top : .45rem;
+        font-size  : .98rem;
+        line-height: 1.35  ;
+    }
+
+    .hermit-sources .sources-scene {
+        inset           : 20% 0 11%;
+        transform-origin: 51% 58%  ;
+    }
+
+    .hermit-sources .sources-origin {
+        top        : -5%             ;
+        left       : 50%             ;
+        transform  : translateX(-50%);
+        font-size  : .9rem           ;
+        white-space: nowrap          ;
+    }
+
+    .hermit-sources .sources-hint, .hermit-sources .sources-failed {
+        width: min(16vw, 7.6svh);
+        left : 23%              ;
+        top  : 15%              ;
+    }
+
+    .hermit-sources .sources-failed {
+        left: 75%;
+    }
+
+    .hermit-sources .sources-checked {
+        left : 51%               ;
+        top  : 61%               ;
+        width: min(31vw, 13.9svh);
+    }
+
+    .hermit-sources .sources-caption {
+        top  : 111%  ;
+        width: 44vw  ;
+        gap  : .45rem;
+    }
+
+    .hermit-sources .sources-checked .sources-caption {
+        width: 80vw;
+        top  : 106%;
+    }
+
+    .hermit-sources .sources-id {
+        font-size: 1.5rem;
+    }
+
+    .hermit-sources .sources-evidence {
+        font-size  : .98rem;
+        line-height: 1.32  ;
+    }
+
+    .hermit-sources .sources-conclusion {
+        bottom: 2%    ;
+        gap   : .32rem;
+    }
+
+    .hermit-sources .sources-rejoin {
+        font-size: .9rem;
+    }
+
+    .hermit-sources .sources-result {
+        font-size: clamp(1.12rem, 4.8vw, 1.6rem);
+    }
+}
+
+@media (max-width: 360px) {
+    .hermit-sources {
+        min-height: 36rem;
+    }
+
+    .hermit-sources .sources-scene {
+        inset: 24% 0 12%;
+    }
+}
+
+@media (min-width: 561px) and (max-width: 960px) and (orientation: landscape) {
+    .hermit-sources .sources-wide {
+        --illuminated: calc(.46 * var(--verified) + .54 * var(--departure));
+    }
+
+    .hermit-sources {
+        min-height: 27rem;
+    }
+
+    .hermit-sources .sources-title {
+        font-size: 1.45rem;
+    }
+
+    .hermit-sources .sources-search {
+        width    : 49%   ;
+        font-size: .96rem;
+    }
+
+    .hermit-sources .sources-caption {
+        gap  : .4rem ;
+        width: 21.8vw;
+    }
+
+    .hermit-sources .sources-id {
+        font-size: 1.45rem;
+    }
+
+    .hermit-sources .sources-checked .sources-caption {
+        width: 39vw;
+    }
+
+    .hermit-sources .sources-evidence {
+        font-size: .95rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hermit-sources {
+        --arrival  : 1;
+        --departure: 0;
+        --travel   : 0;
+    }
+}

@@ -1,0 +1,454 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+.hermit-timeline {
+    --approach    : calc(1 - var(--hermit-in, 1))                               ;
+    --depart      : var(--hermit-out, 0)                                        ;
+    --track       : var(--hermit-travel, 0)                                     ;
+    --gold        : #ffdb96                                                     ;
+    --mint        : #acffdb                                                     ;
+    --coral       : #ff9988                                                     ;
+    display       : grid                                                        ;
+    width         : min(100%, 76rem)                                            ;
+    align-self    : center                                                      ;
+    justify-self  : center                                                      ;
+    container-type: inline-size                                                 ;
+    text-align    : center                                                      ;
+    color         : #f1efe3                                                     ;
+    font          : 400 clamp(1rem, 1.4vw, 1.35rem)/1.4 var(--seechen-font-body);
+    overflow-wrap : anywhere                                                    ;
+    gap           : clamp(1rem, 4svh, 3rem)                                     ;
+    isolation     : isolate                                                     ;
+}
+
+.hermit-timeline :is(h2, figure, blockquote, dl, dd) {
+    padding: 0;
+    margin : 0;
+}
+
+.hermit-timeline .hermit-timeline__heading {
+    font     : 500 clamp(1.6rem, 3.75cqi, 3rem)/1.14 var(--seechen-font-brand);
+    text-wrap: balance                                                        ;
+    color    : #fcf5e4                                                        ;
+}
+
+.hermit-timeline figure {
+    position   : relative;
+    display    : grid    ;
+    align-items: center  ;
+}
+
+.hermit-timeline figcaption {
+    grid-column: 1 / -1                                                        ;
+    font       : 500 clamp(1.25rem, 2.5cqi, 2rem)/1.4 var(--seechen-font-brand);
+    text-wrap  : balance                                                       ;
+    position   : relative                                                      ;
+}
+
+.hermit-timeline__signal {
+    position: absolute  ;
+    inset   : 40% 0 auto;
+    width   : 100%      ;
+    height  : 25%       ;
+    z-index : -1        ;
+    overflow: visible   ;
+}
+
+.hermit-timeline__ray {
+    opacity: .45;
+}
+
+.hermit-timeline__core {
+    filter           : drop-shadow(0 0 5px #ffac49);
+    stroke-dasharray : 500                         ;
+    stroke-dashoffset: calc(480 * var(--approach)) ;
+}
+
+.hermit-timeline__seal {
+    width : 2.5em                           ;
+    filter: drop-shadow(0 0 .55em #ffb84775);
+}
+
+/* The folded mail comes up through the converging beams. */
+.hermit-timeline__conversation {
+    grid-template-columns: 1fr 36% 1fr;
+    row-gap              : 1.5em      ;
+    perspective          : 80rem      ;
+}
+
+.hermit-timeline__draft {
+    padding   : 0 3%                                   ;
+    transform : translateY(calc(var(--track) * -1.5em));
+    align-self: start                                  ;
+    margin-top: 8%                                     ;
+}
+
+.hermit-timeline__draft + .hermit-timeline__draft {
+    grid-column: 3                                     ;
+    grid-row   : 1                                     ;
+    transform  : translateY(calc(var(--track) * 1.5em));
+}
+
+.hermit-timeline__voice, .hermit-timeline__caption {
+    font : 500 1em/1.4 var(--seechen-font-mono);
+    color: var(--gold)                         ;
+}
+
+.hermit-timeline .hermit-timeline__reply {
+    margin-top: .45em                                                             ;
+    font      : 500 clamp(1.16rem, 2.25cqi, 1.9rem)/1.35 var(--seechen-font-brand);
+    text-wrap : balance                                                           ;
+}
+
+.hermit-timeline__dispatch {
+    grid-area    : 1 / 2 ;
+    display      : grid  ;
+    justify-items: center;
+    gap          : .65em ;
+}
+
+.hermit-timeline__dispatch .hermit-timeline__signal {
+    top   : 46%;
+    height: 20%;
+}
+
+.hermit-timeline__envelope {
+    width    : 100%                                                                                                                                        ;
+    overflow : visible                                                                                                                                     ;
+    filter   : drop-shadow(0 .9em .8em #011918bb)                                                                                                          ;
+    transform: rotateY(calc(-13deg * var(--track))) rotateZ(calc(-4deg + var(--track) * 6deg)) scale(calc(1 - .48 * var(--approach) + .48 * var(--depart)));
+}
+
+.hermit-timeline__leaf {
+    transform: translateY(calc(65px * var(--approach) - 60px * var(--depart)));
+}
+
+.hermit-timeline__pending {
+    font-weight: 500              ;
+    color      : var(--coral)     ;
+    text-shadow: 0 1px 4px #07201d;
+}
+
+/* A macro crop of the brief. The cut exposes the execution record. */
+.hermit-timeline .hermit-timeline__proof {
+    width        : min(100%, 51rem);
+    justify-self : center          ;
+    justify-items: center          ;
+    perspective  : 60rem           ;
+}
+
+.hermit-timeline .hermit-timeline__amendment {
+    width     : 93%                                                                                                                    ;
+    background: #ede1c8                                                                                                                ;
+    color     : #17312e                                                                                                                ;
+    padding   : 1.2em .5em .85em                                                                                                       ;
+    box-sizing: border-box                                                                                                             ;
+    position  : relative                                                                                                               ;
+    transform : translateY(calc(1.25em * var(--approach))) rotateX(calc(26deg * var(--approach) - 32deg * var(--depart))) rotate(-2deg);
+    box-shadow: inset 0 .1em #fff2d5, 0 -1em 4em #fac87212                                                                             ;
+}
+
+.hermit-timeline__amendment::before {
+    content      : ''               ;
+    position     : absolute         ;
+    inset        : 7px 8px 0        ;
+    border       : 1px solid #bba071;
+    border-bottom: none             ;
+}
+
+.hermit-timeline__amendment .hermit-timeline__caption {
+    color: #645235;
+}
+
+.hermit-timeline__strike {
+    display        : block                                                           ;
+    width          : fit-content                                                     ;
+    margin         : .15em auto 0                                                    ;
+    font           : 500 clamp(1.55rem, 4.4cqi, 3.3rem)/1.3 var(--seechen-font-brand);
+    text-decoration: none                                                            ;
+    position       : relative                                                        ;
+}
+
+.hermit-timeline__strike::after {
+    content         : ''                                                              ;
+    position        : absolute                                                        ;
+    inset           : 55% -2% auto                                                    ;
+    height          : .075em                                                          ;
+    background      : #ba3e31                                                         ;
+    transform       : rotate(-4deg) scaleX(clamp(0, calc(1 - var(--approach) * 3), 1));
+    transform-origin: left                                                            ;
+}
+
+.hermit-timeline__rupture {
+    position: absolute        ;
+    top     : calc(100% - 1px);
+    left    : 0               ;
+    width   : 100%            ;
+    height  : 3.4em           ;
+    overflow: visible         ;
+}
+
+.hermit-timeline__fault {
+    filter: drop-shadow(0 2px 6px #ff5734);
+}
+
+.hermit-timeline__shards {
+    transform: translateY(calc(-25px * var(--track)));
+}
+
+.hermit-timeline__proof > .hermit-timeline__seal {
+    position : relative                                                             ;
+    margin   : .55em auto 1.35em                                                    ;
+    transform: translateX(calc(var(--track) * 4em)) scale(calc(1.2 + var(--depart)));
+}
+
+.hermit-timeline__margin {
+    width                : 100%    ;
+    display              : grid    ;
+    grid-template-columns: 1fr 1fr ;
+    gap                  : 1em     ;
+    position             : relative;
+}
+
+.hermit-timeline__finding {
+    display      : grid                                   ;
+    align-content: start                                  ;
+    gap          : .3em                                   ;
+    color        : var(--mint)                            ;
+    transform    : translateX(calc(15% * var(--approach)));
+}
+
+.hermit-timeline__finding + .hermit-timeline__finding {
+    color    : var(--coral)                            ;
+    transform: translateX(calc(-15% * var(--approach)));
+}
+
+.hermit-timeline__finding-text {
+    font-size: 1.12em ;
+    text-wrap: balance;
+}
+
+.hermit-timeline .hermit-timeline__correction {
+    margin-top: 1.4em;
+}
+
+.hermit-timeline__ink {
+    text-decoration: none;
+}
+
+/* The current file comes forward. The interrupted copy recedes. */
+.hermit-timeline__handover {
+    grid-template-columns: 37% 26% 37%     ;
+    perspective          : 68rem           ;
+    width                : min(100%, 62rem);
+    justify-self         : center          ;
+    row-gap              : 3.2em           ;
+}
+
+.hermit-timeline__state, .hermit-timeline__plan {
+    position        : relative                                                                                                                               ;
+    display         : grid                                                                                                                                   ;
+    justify-items   : start                                                                                                                                  ;
+    padding         : 1.25em                                                                                                                                 ;
+    gap             : .65em                                                                                                                                  ;
+    text-align      : left                                                                                                                                   ;
+    color           : var(--mint)                                                                                                                            ;
+    background      : #133e3a                                                                                                                                ;
+    border          : 1px solid currentColor                                                                                                                 ;
+    box-shadow      : -.3em .3em #1b4c45, -.35em .35em #79bda6, -.65em .65em #123431, -.7em .7em #4e887e, 0 1.6em 2em #031715d9                              ;
+    transform       : translateX(calc(35% * var(--approach))) rotateY(calc(10deg - 21deg * var(--track))) rotateZ(-4deg) scale(calc(1 + .22 * var(--depart)));
+    transform-origin: right                                                                                                                                  ;
+    z-index         : 1                                                                                                                                      ;
+}
+
+.hermit-timeline__plan {
+    color           : var(--coral)                                                                                                                            ;
+    background      : #332f2c                                                                                                                                 ;
+    box-shadow      : .2em .2em #543831, .25em .25em #ad7662, 0 1em 2em #031715d9                                                                             ;
+    transform-origin: left                                                                                                                                    ;
+    transform       : translateX(calc(-35% * var(--approach))) rotateY(calc(-15deg + 22deg * var(--track))) rotateZ(5deg) scale(calc(.9 - .2 * var(--depart)));
+    z-index         : 0                                                                                                                                       ;
+}
+
+.hermit-timeline__state::before, .hermit-timeline__plan::before {
+    content      : ''                                          ;
+    position     : absolute                                    ;
+    right        : 9%                                          ;
+    top          : -.45em                                      ;
+    width        : .72em                                       ;
+    height       : 2.1em                                       ;
+    border       : .12em solid #d4a366                         ;
+    border-radius: 1em                                         ;
+    box-shadow   : inset 1px 1px #ffdfa7, .1em .1em .18em #0007;
+    transform    : rotate(8deg)                                ;
+}
+
+.hermit-timeline__state::after, .hermit-timeline__plan::after {
+    content     : ''                                       ;
+    position    : absolute                                 ;
+    right       : 0                                        ;
+    bottom      : 0                                        ;
+    border      : .75em solid                              ;
+    border-color: currentColor #0a2426 #0a2426 currentColor;
+    box-shadow  : -.2em -.2em .3em #001d1a66               ;
+}
+
+.hermit-timeline__filename {
+    width         : 100%                                ;
+    border-bottom : 1px solid currentColor              ;
+    padding-bottom: .5em                                ;
+    font          : 500 1em/1.4 var(--seechen-font-mono);
+}
+
+.hermit-timeline__version {
+    font-weight: 500;
+}
+
+.hermit-timeline__filetext {
+    color: #fdf6e5                                                       ;
+    font : 500 clamp(1.25rem, 2.4cqi, 2rem)/1.3 var(--seechen-font-brand);
+}
+
+.hermit-timeline__plan .hermit-timeline__seal {
+    filter : grayscale(1);
+    opacity: .58         ;
+}
+
+.hermit-timeline__break {
+    position   : relative    ;
+    padding-top: 4em         ;
+    color      : var(--coral);
+}
+
+.hermit-timeline__break .hermit-timeline__signal {
+    height: 5em ;
+    top   : 0   ;
+    width : 100%;
+}
+
+.hermit-timeline__broken {
+    stroke-dasharray: 25 20;
+}
+
+.hermit-timeline__break::before {
+    content      : ''                   ;
+    position     : absolute             ;
+    top          : 2.2em                ;
+    left         : 50%                  ;
+    width        : .5em                 ;
+    height       : .5em                 ;
+    background   : #ffdf93              ;
+    border-radius: 50%                  ;
+    box-shadow   : 0 0 1em .35em #f08f4f;
+}
+
+@container (max-width: 49rem) {
+    .hermit-timeline__conversation {
+        grid-template-columns: 1fr 1fr ;
+        gap                  : 1em .3em;
+    }
+
+    .hermit-timeline__draft + .hermit-timeline__draft {
+        grid-column: 2;
+    }
+
+    .hermit-timeline__draft {
+        margin-top: 0;
+    }
+
+    .hermit-timeline__dispatch {
+        grid-area: 2 / 1 / 3 / -1;
+    }
+
+    .hermit-timeline__envelope {
+        width: min(65%, 19rem, 36svh);
+    }
+
+    .hermit-timeline__dispatch .hermit-timeline__signal {
+        top: 50%;
+    }
+
+    .hermit-timeline__handover {
+        grid-template-columns: 1fr   ;
+        justify-items        : center;
+        row-gap              : 0     ;
+    }
+
+    .hermit-timeline__state, .hermit-timeline__plan {
+        grid-template-columns: auto 1fr                                                                             ;
+        width                : min(75%, 19rem)                                                                      ;
+        gap                  : .35em .8em                                                                           ;
+        padding              : .85em                                                                                ;
+        transform-origin     : center                                                                               ;
+        transform            : translate(-5%, calc(var(--approach) * 50%)) rotate(calc(-3deg + 5deg * var(--track)));
+        box-shadow           : -.24em .24em #1d4a44, -.3em .3em #7aa097, 0 .9em 1.8em #041f1a                       ;
+    }
+
+    .hermit-timeline__plan {
+        transform : translate(5%, calc(var(--approach) * -50%)) rotate(calc(3deg - 6deg * var(--track)));
+        box-shadow: .24em .24em #563731, .3em .3em #966a58                                              ;
+    }
+
+    .hermit-timeline__state::before, .hermit-timeline__plan::before {
+        right : 5%    ;
+        height: 1.45em;
+        width : .55em ;
+    }
+
+    .hermit-timeline__handover .hermit-timeline__seal {
+        grid-row  : 1 / 4 ;
+        align-self: center;
+    }
+
+    .hermit-timeline__filename {
+        padding-bottom: .2em;
+    }
+
+    .hermit-timeline__break {
+        width     : 100%   ;
+        padding   : 1.8em 0;
+        text-align: left   ;
+    }
+
+    .hermit-timeline__break .hermit-timeline__signal {
+        width    : 5em              ;
+        height   : 3em              ;
+        transform: rotate(90deg)    ;
+        top      : calc(50% - 1.5em);
+        left     : calc(50% - 2.5em);
+    }
+
+    .hermit-timeline__break::before {
+        top : calc(50% - .25em);
+        left: calc(50% - .25em);
+    }
+
+    .hermit-timeline__interruption {
+        display   : block ;
+        text-align: center;
+        width     : 44%   ;
+    }
+
+    .hermit-timeline__handover figcaption {
+        margin-top: 1.3em;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hermit-timeline {
+        --approach: 0;
+        --depart  : 0;
+        --track   : 0;
+    }
+
+}

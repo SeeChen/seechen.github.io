@@ -1,0 +1,560 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+.route-network {
+    width  : 100%                       ;
+    display: block                      ;
+    color  : var(--seechen-color-canvas);
+}
+
+.route-zone {
+    fill            : var(--seechen-travel-map-ocean-light);
+    stroke          : var(--seechen-color-primary-soft)    ;
+    stroke-dasharray: 3 6                                  ;
+    stroke-width    : 2                                    ;
+}
+
+.route-context {
+    opacity: .13;
+}
+
+.route-context .route-track {
+    stroke-width: 1;
+}
+
+.route-track {
+    fill          : none        ;
+    stroke        : currentColor;
+    stroke-width  : 6           ;
+    stroke-linecap: round       ;
+}
+
+.route-stop {
+    fill        : var(--projects-paper);
+    stroke      : currentColor         ;
+    stroke-width: 4                    ;
+}
+
+.route-time {
+    text-anchor: middle                        ;
+    fill       : currentColor                  ;
+    font       : 32px var(--seechen-font-title);
+}
+
+.route-change, .route-option[data-trip='change'] .route-symbol {
+    color: var(--seechen-color-primary-soft);
+}
+
+.route-next {
+    stroke: var(--seechen-color-warm);
+}
+
+.route-direct, .route-option[data-trip='direct'] .route-symbol {
+    color: var(--seechen-color-amber-soft);
+}
+
+.route-direct .route-track, .route-option[data-trip='direct'] .route-track {
+    stroke-dasharray: 10 12;
+}
+
+.route-walk {
+    stroke-dasharray: 2 10;
+}
+
+.projects__showcase .route-study {
+    --route-mint         : #84e3c9                                                               ;
+    --route-gold         : #f3c675                                                               ;
+    --route-top          : calc(var(--seechen-layout-header-height) + var(--projects-bar) + 1rem);
+    grid-template-columns: minmax(0, 1.55fr) minmax(19rem, 1fr)                                  ;
+    gap                  : clamp(2rem, 5vw, 6rem)                                                ;
+    padding-block        : clamp(2rem, 5vw, 6rem)                                                ;
+    border               : none                                                                  ;
+}
+
+.route-map {
+    margin           : 0                    ;
+    position         : sticky               ;
+    top              : var(--route-top)     ;
+    min-width        : 0                    ;
+    background       : var(--projects-paper);
+    z-index          : 1                    ;
+    scroll-margin-top: var(--route-top)     ;
+}
+
+.route-window {
+    position: relative;
+    overflow: hidden  ;
+}
+
+.route-atlas {
+    margin-top: 2rem;
+
+    display: block                            ;
+    width  : 100%                             ;
+    color  : var(--seechen-color-primary-soft);
+}
+
+.route-zoom {
+    transform-origin: 50% 50%;
+}
+
+.route-atlas .route-zone {
+    fill            : var(--projects-paper);
+    stroke          : #86b6ac              ;
+    stroke-dasharray: 3 4                  ;
+}
+
+.route-atlas .route-change, .route-option[data-trip='change'] {
+    color: var(--route-mint);
+}
+
+.route-atlas .route-direct, .route-option[data-trip='direct'], .route-shared {
+    color: var(--route-gold);
+}
+
+.route-atlas :is(.route-shared, [data-line]) .route-track {
+    stroke-width   : 4    ;
+    stroke-linejoin: round;
+}
+
+.route-atlas .route-stop {
+    stroke-width: 3;
+}
+
+.route-atlas .route-direct .route-track {
+    stroke-dasharray: none;
+}
+
+.route-arrow {
+    stroke      : var(--projects-paper);
+    stroke-width: 4                    ;
+    fill        : none                 ;
+}
+
+.route-hit {
+    stroke      : transparent;
+    stroke-width: 38         ;
+    fill        : none       ;
+}
+
+.route-atlas [data-line] {
+    cursor: pointer;
+}
+
+.route-label {
+    fill        : currentColor                 ;
+    text-anchor : middle                       ;
+    font        : 25px var(--seechen-font-mono);
+    paint-order : stroke                       ;
+    stroke      : var(--projects-paper)        ;
+    stroke-width: 5                            ;
+}
+
+.route-label.route-detail {
+    opacity       : 0   ;
+    font-size     : 16px;
+    pointer-events: none;
+}
+
+.route-study[data-zoom='true'] .route-zoom {
+    transform: scale(1.58);
+}
+
+.route-study[data-zoom='true'] .route-detail {
+    opacity: 1;
+}
+
+.route-study[data-zoom='true'] .route-overview {
+    opacity       : 0   ;
+    pointer-events: none;
+}
+
+.route-study[data-trip='direct']:not([data-best='both']) .route-atlas .route-change,
+.route-study[data-trip='change']:not([data-best='both']) .route-atlas .route-direct {
+    opacity: .72;
+}
+
+.route-study[data-trip='change'] .route-change > .route-track,
+.route-study[data-trip='direct'] .route-direct > .route-track {
+    stroke-width: 7;
+}
+
+.route-study button {
+    cursor    : pointer    ;
+    background: transparent;
+    font      : inherit    ;
+    min-height: 44px       ;
+    border    : none       ;
+}
+
+.route-study .route-station {
+    border       : 1px solid var(--seechen-color-on-dark-border);
+    position     : absolute                                     ;
+    left         : 50%                                          ;
+    top          : 1%                                           ;
+    transform    : translateX(-50%)                             ;
+    padding      : .45rem .8rem                                 ;
+    border-radius: 2rem                                         ;
+    background   : var(--projects-paper)                        ;
+    color        : var(--projects-accent)                       ;
+    font-size    : .9rem                                        ;
+    white-space  : nowrap                                       ;
+}
+
+.route-station::before {
+    content     : '⊕' ;
+    margin-right: .4em;
+}
+
+.route-station[aria-pressed='true']::before {
+    content: '⊖';
+}
+
+.route-options {
+    display              : grid                     ;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap                  : 1rem                     ;
+    padding-block        : .75rem                   ;
+}
+
+.route-study .route-option {
+    display        : flex                                         ;
+    flex-wrap      : wrap                                         ;
+    align-items    : baseline                                     ;
+    justify-content: space-between                                ;
+    gap            : .25rem                                       ;
+    padding        : .75rem .25rem                                ;
+    border-top     : 2px solid var(--seechen-color-on-dark-border);
+}
+
+.route-study .route-option:is(:hover, [aria-pressed='true']) {
+    border-color: currentColor;
+}
+
+.route-name::before {
+    content     : '◎' ;
+    margin-right: .4em;
+}
+
+[data-trip='direct'] > .route-name::before {
+    content: '●';
+}
+
+.route-option[aria-pressed='true'] .route-name {
+    text-decoration      : underline;
+    text-underline-offset: .35em    ;
+}
+
+.route-duration {
+    font: 1.25rem var(--seechen-font-mono);
+}
+
+.route-notes {
+    min-width: 0;
+}
+
+.route-key {
+    margin-inline: 0;
+    margin-bottom: 0;
+}
+
+.route-study .route-section:focus-visible {
+    outline: none;
+}
+
+.route-section:focus-visible .route-heading {
+    box-shadow: -.25rem 0 var(--projects-accent);
+}
+
+.route-study .route-heading {
+    font     : clamp(1.6rem, 2.2vw, 2.3rem)/1.24 var(--seechen-font-title);
+    text-wrap: balance                                                    ;
+}
+
+.route-study .route-body {
+    margin     : 1rem 0                           ;
+    font-size  : 1rem                             ;
+    line-height: 1.8                              ;
+    color      : var(--seechen-color-primary-soft);
+}
+
+.route-section + .route-section {
+    margin-top : clamp(1.75rem, 3vw, 3rem)                    ;
+    padding-top: 1.5rem                                       ;
+    border-top : 1px solid var(--seechen-color-on-dark-border);
+}
+
+.route-experiment {
+    display     : grid  ;
+    margin-block: 1.5rem;
+}
+
+.route-cost {
+    margin      : 0                     ;
+    width       : 100%                  ;
+    height      : 44px                  ;
+    accent-color: var(--projects-accent);
+    cursor      : ew-resize             ;
+    touch-action: pan-y                 ;
+}
+
+.route-scale {
+    display        : flex                             ;
+    justify-content: space-between                    ;
+    font-size      : .85rem                           ;
+    color          : var(--seechen-color-primary-soft);
+}
+
+.route-result {
+    display             : grid        ;
+    gap                 : .5rem       ;
+    margin-top          : 1.25rem     ;
+    font-variant-numeric: tabular-nums;
+}
+
+.route-math {
+    font: clamp(1rem, 1.35vw, 1.45rem) var(--seechen-font-mono);
+}
+
+.route-verdict {
+    color: var(--projects-accent);
+}
+
+.route-study .route-inspect {
+    display        : block                 ;
+    padding        : 0                     ;
+    color          : var(--projects-accent);
+    text-decoration: underline             ;
+}
+
+.route-study .route-link {
+    justify-content: space-between;
+    font-size      : 1rem         ;
+}
+
+.route-heading .route-link {
+    font   : 1.25rem/1.4 var(--seechen-font-title);
+    color  : inherit                              ;
+    border : 0                                    ;
+    padding: 0                                    ;
+}
+
+.route-key .route-heading .route-link::after {
+    content: '#'                              ;
+    font   : 1rem var(--seechen-font-mono)    ;
+    color  : var(--seechen-color-primary-soft);
+}
+
+.route-question .route-body {
+    margin-block: 0;
+}
+
+.route-study .route-question .route-heading {
+    font: inherit;
+}
+
+.route-question .route-heading .route-link {
+    display     : inline                ;
+    margin-right: .5em                  ;
+    font        : inherit               ;
+    font-weight : 600                   ;
+    color       : var(--projects-accent);
+}
+
+.route-study .route-section > .route-link {
+    border: 0;
+}
+
+.route-section > .route-link::after {
+    content: '↑';
+}
+
+.route-study :is(button, input, a):focus-visible {
+    outline       : 2px solid var(--projects-accent);
+    outline-offset: 3px                             ;
+}
+
+.route-study .route-station:focus-visible {
+    outline-offset: -5px                  ;
+    outline-color : var(--projects-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .route-zoom {
+        transition: transform .55s cubic-bezier(.22, .8, .3, 1);
+    }
+
+    .route-study :is(.route-change, .route-direct, .route-detail, .route-overview) {
+        transition: opacity .28s ease;
+    }
+
+    .route-atlas .route-track {
+        transition: stroke-width .28s ease;
+    }
+}
+
+@media (max-width: 56rem) {
+    .projects__showcase .route-study {
+        grid-template-columns: minmax(0, 1fr)                       ;
+        padding-inline       : calc(var(--projects-gutter) + .75rem);
+        gap                  : 1rem                                 ;
+    }
+
+    .route-map {
+        position     : relative        ;
+        top          : auto            ;
+        width        : min(100%, 33rem);
+        margin-inline: auto            ;
+    }
+
+    .route-study .route-option {
+        font-size: .9rem;
+    }
+
+    .route-duration {
+        font-size: 1rem;
+    }
+
+    .route-study .route-station {
+        font-size: .8rem       ;
+        top      : 0           ;
+        padding  : .25rem .5rem;
+    }
+}
+
+@media (max-width: 56rem) and (min-height: 42rem) {
+    .route-map {
+        position: sticky          ;
+        top     : var(--route-top);
+        width   : min(100%, 54svh);
+    }
+
+    .route-map::before {
+        content       : ""                              ;
+        position      : absolute                        ;
+        inset         : calc(-1 * var(--route-top)) 0 0 ;
+        z-index       : -1                              ;
+        background    : var(--projects-paper)           ;
+        pointer-events: none                            ;
+        box-shadow    : 0 0 0 50vw var(--projects-paper);
+        clip-path     : inset(0 -50vw)                  ;
+    }
+
+    .route-study .route-notes :is(.route-section, a, button, input) {
+        scroll-margin-top: calc(var(--route-top) + min(30svh, 50vw) + 9rem);
+    }
+}
+
+@media (max-height: 38rem) {
+    .route-map {
+        position: relative;
+        top     : auto    ;
+    }
+}
+
+
+.route-direction {
+    fill          : none        ;
+    stroke        : currentColor;
+    stroke-width  : 4           ;
+    stroke-linecap: round       ;
+}
+
+.route-zone {
+    cursor: zoom-in;
+}
+
+[data-zoom='true'] .route-zone {
+    cursor: zoom-out;
+}
+
+.route-window .route-atlas {
+    overflow: hidden;
+}
+
+@media (max-width: 30rem) {
+    .route-study .route-option {
+        display        : grid  ;
+        justify-content: start ;
+        gap            : .55rem;
+        padding-block  : .4rem ;
+    }
+
+    .route-options {
+        padding-block: .25rem;
+    }
+
+    .route-study .route-heading {
+        font-size: 1.5rem;
+    }
+
+    .route-experiment {
+        margin-block: 1rem;
+    }
+
+    .route-result {
+        margin-top: 1rem;
+    }
+
+    .route-study .route-body {
+        line-height: 1.6;
+    }
+}
+
+@media (max-width: 56rem) and (max-height: 41.99rem) {
+    .route-study .route-section:first-child {
+        scroll-margin-top: calc(var(--route-top) + min(50vw, 17.5rem) + 8rem);
+    }
+}
+
+@media (min-width: 38rem) and (max-height: 30rem) {
+    .projects__showcase .route-study {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr)      ;
+        gap                  : 1.25rem                              ;
+        padding-inline       : calc(var(--projects-gutter) + .75rem);
+    }
+
+    .route-map {
+        width: min(100%, 75svh);
+    }
+
+    .route-study .route-section:first-child {
+        scroll-margin-top: var(--route-top);
+    }
+
+    .route-options {
+        padding-block: 0    ;
+        gap          : .5rem;
+    }
+
+    .route-study .route-option {
+        display        : grid  ;
+        padding-block  : .25rem;
+        justify-content: start ;
+        font-size      : .8rem ;
+    }
+
+    .route-duration {
+        font-size: .9rem;
+    }
+
+    .route-study .route-heading {
+        font-size: 1.4rem;
+    }
+}
+
+@media (min-width: 38rem) and (min-height: 22rem) and (max-height: 30rem) {
+    .route-map {
+        position: sticky                         ;
+        top     : calc(var(--route-top) - .75rem);
+    }
+}

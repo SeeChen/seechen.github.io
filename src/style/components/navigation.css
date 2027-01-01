@@ -1,0 +1,828 @@
+/**
+ * seechen.github.io
+ * https://github.com/SeeChen/seechen.github.io
+ *
+ * Copyright (C) 2024-2026 LEE SEE CHEN.
+ *
+ * This file is licensed under the MIT + No Capture License (MITNC-1.1).
+ *
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+
+#componentNavigation {
+    min-height      : 0                                  ;
+    background-color: transparent                        ;
+}
+
+.seechen-navigation {
+    --seechen-navigation-toggle-motion: 500ms var(--seechen-motion-ease-emphasized);
+
+    position        : relative                             ;
+    width           : 100%                                 ;
+    border-bottom   : 1px solid var(--seechen-color-border);
+    background-color: var(--seechen-color-canvas)          ;
+    color           : var(--seechen-color-text)            ;
+    backdrop-filter : blur(0.25rem)                        ;
+    transition      : background-color var(--seechen-motion-panel)
+            var(--seechen-motion-ease-standard),
+        border-color var(--seechen-motion-panel)
+            var(--seechen-motion-ease-standard)            ;
+}
+
+.seechen-navigation::after {
+    position        : absolute                              ;
+    top             : 100%                                  ;
+    right           : 0                                     ;
+    left            : 0                                     ;
+    height          : var(--seechen-space-xl)               ;
+    opacity         : 0.65                                  ;
+    pointer-events  : none                                  ;
+    content         : ''                                    ;
+    transition      : height var(--seechen-motion-panel)
+            var(--seechen-motion-ease-standard),
+        opacity var(--seechen-motion-panel)
+            var(--seechen-motion-ease-standard)             ;
+}
+
+.seechen-navigation__inner {
+    position             : relative                           ;
+    display              : grid                               ;
+    grid-template-columns: auto minmax(0, 1fr) auto auto      ;
+    align-items          : center                             ;
+    gap                  : var(--seechen-space-xs)            ;
+    width                : 100%                               ;
+    height               : var(--seechen-layout-header-height);
+    margin-inline        : 0                                  ;
+    padding-inline       : var(--seechen-layout-page-padding) ;
+    transition           : height var(--seechen-motion-panel)
+        var(--seechen-motion-ease-emphasized)                 ;
+}
+
+.seechen-navigation__brand {
+    color              : var(--seechen-color-primary)    ;
+    font-family        : var(--seechen-font-brand)       ;
+    font-optical-sizing: auto                            ;
+    font-size          : var(--seechen-font-size-xl)     ;
+    font-weight        : 900                             ;
+    line-height        : 1                               ;
+    white-space        : nowrap                          ;
+    transition         : left var(--seechen-motion-panel)
+            var(--seechen-motion-ease-emphasized),
+        top var(--seechen-motion-panel)
+            var(--seechen-motion-ease-emphasized),
+        transform var(--seechen-motion-panel)
+            var(--seechen-motion-ease-emphasized),
+        font-size var(--seechen-motion-panel)
+            var(--seechen-motion-ease-emphasized)        ;
+}
+
+.seechen-navigation__release {
+    display       : none                                      ;
+    color         : var(--seechen-color-text-muted)           ;
+    font-family   : var(--seechen-font-mono)                  ;
+    font-size     : var(--seechen-font-size-xs)               ;
+    text-transform: uppercase                                 ;
+}
+
+.seechen-navigation__language {
+    position  : relative                                                            ;
+    width     : 2.75rem                                                             ;
+    height    : 2.75rem                                                             ;
+    color     : var(--seechen-color-primary)                                        ;
+    transition: color var(--seechen-motion-fast) var(--seechen-motion-ease-standard);
+}
+
+.seechen-navigation__language-trigger {
+    display      : grid                       ;
+    place-items  : center                     ;
+    height       : 100%                       ;
+    list-style   : none                       ;
+    cursor       : pointer                    ;
+    border-radius: var(--seechen-radius-round);
+}
+
+.seechen-navigation__language-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.seechen-navigation__language svg {
+    width : 1.25rem;
+    height: 1.25rem;
+}
+
+.seechen-navigation__language[open] {
+    z-index: 1;
+}
+
+.seechen-navigation__language[open] .seechen-navigation__language-trigger {
+    background: color-mix(in srgb, currentColor 9%, transparent);
+}
+
+.seechen-navigation__languages {
+    position     : absolute                                                                             ;
+    top          : calc(100% + 1rem)                                                                    ;
+    right        : 0                                                                                    ;
+    min-width    : 9rem                                                                                 ;
+    width        : max-content                                                                          ;
+    max-width    : 70vw                                                                                 ;
+    max-height   : min(20rem, 65dvh)                                                                    ;
+    overflow-y   : auto                                                                                 ;
+    padding      : .25rem                                                                               ;
+    background   : var(--seechen-color-canvas)                                                          ;
+    color        : var(--seechen-color-text)                                                            ;
+    border       : 1px solid var(--seechen-color-border)                                                ;
+    border-radius: var(--seechen-radius-sm)                                                             ;
+    box-shadow   : 0 .5rem 1.5rem color-mix(in srgb, var(--seechen-color-surface-dark) 10%, transparent);
+}
+
+.seechen-navigation__languages button {
+    display        : flex                                                    ;
+    align-items    : center                                                  ;
+    justify-content: space-between                                           ;
+    gap            : 1rem                                                    ;
+    width          : 100%                                                    ;
+    min-height     : 2.75rem                                                 ;
+    padding        : .5rem .8rem                                             ;
+    border         : 0                                                       ;
+    background     : transparent                                             ;
+    color          : inherit                                                 ;
+    font           : var(--seechen-font-size-sm)/1.4 var(--seechen-font-body);
+    cursor         : pointer                                                 ;
+    text-align     : start                                                   ;
+    overflow-wrap  : anywhere                                                ;
+}
+
+.seechen-navigation__languages button[aria-pressed='true'] {
+    color      : var(--seechen-color-primary);
+    font-weight: 600                         ;
+}
+
+.seechen-navigation__languages button[aria-pressed='true']::after {
+    content     : ""                              ;
+    flex        : none                            ;
+    width       : .35rem                          ;
+    height      : .7rem                           ;
+    border      : solid currentColor              ;
+    border-width: 0 2px 2px 0                     ;
+    transform   : translateY(-.1rem) rotate(45deg);
+}
+
+.seechen-navigation__languages button:is(:hover, :focus-visible) {
+    background: var(--seechen-color-surface-muted);
+}
+
+.seechen-navigation__languages button:focus-visible {
+    outline       : 2px solid var(--seechen-color-primary);
+    outline-offset: -2px                                  ;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .seechen-navigation__languages {
+        opacity       : 0                                                                    ;
+        transform     : translateY(-.35rem)                                                  ;
+        pointer-events: none                                                                 ;
+        transition    : opacity var(--seechen-motion-fast),
+            transform var(--seechen-motion-fast) var(--seechen-motion-ease-standard)         ;
+    }
+
+    .seechen-navigation__language[open] .seechen-navigation__languages:not([data-closing]) {
+        opacity       : 1   ;
+        transform     : none;
+        pointer-events: auto;
+
+        @starting-style {
+            opacity  : 0                  ;
+            transform: translateY(-.35rem);
+        }
+    }
+}
+
+.seechen-navigation__language:hover {
+    color: var(--seechen-color-amber-deep);
+}
+
+.seechen-navigation__language-trigger:focus-visible,
+.seechen-navigation__brand:focus-visible,
+.seechen-navigation__desktop-item:focus-visible,
+.seechen-navigation__mobile-item:focus-visible,
+.seechen-navigation__toggle:focus-visible {
+    outline       : 2px solid var(--seechen-color-amber) ;
+    outline-offset: 0.2rem                               ;
+}
+
+.seechen-navigation__desktop-menu {
+    display: none;
+}
+
+.seechen-navigation__current {
+    display        : flex                        ;
+    align-items    : baseline                    ;
+    justify-content: flex-end                    ;
+    gap            : var(--seechen-space-xs)     ;
+    min-width      : 0                           ;
+    color          : var(--seechen-color-primary);
+    font-family    : var(--seechen-font-mono)    ;
+    text-transform : uppercase                   ;
+}
+
+.seechen-navigation__current-number {
+    color    : var(--seechen-color-amber-deep);
+    font-size: var(--seechen-font-size-xs)    ;
+}
+
+.seechen-navigation__current-label {
+    overflow     : hidden                        ;
+    font-size    : var(--seechen-font-size-sm)   ;
+    text-overflow: ellipsis                      ;
+    white-space  : nowrap                        ;
+}
+
+.seechen-navigation__toggle {
+    display         : grid                                    ;
+    place-items     : center                                  ;
+    width           : 2.75rem                                 ;
+    height          : 2.75rem                                 ;
+    padding         : 0                                       ;
+    border          : 0                                       ;
+    background-color: transparent                             ;
+    color           : var(--seechen-color-primary)            ;
+    cursor          : pointer                                 ;
+}
+
+.seechen-navigation__toggle:hover {
+    color: var(--seechen-color-amber-deep);
+}
+
+.seechen-navigation__toggle-icon {
+    width     : 2.5rem                                           ;
+    height    : 2.5rem                                           ;
+    overflow  : visible                                          ;
+    transition: transform var(--seechen-navigation-toggle-motion);
+}
+
+.seechen-navigation__toggle-paths path {
+    transition: transform var(--seechen-navigation-toggle-motion),
+        stroke-dasharray var(--seechen-navigation-toggle-motion),
+        stroke-dashoffset var(--seechen-navigation-toggle-motion);
+}
+
+.seechen-navigation__toggle-paths path:nth-child(1) {
+    transform-origin: 36% 40%;
+}
+
+.seechen-navigation__toggle-paths path:nth-child(2) {
+    stroke-dasharray: 29 299;
+}
+
+.seechen-navigation__toggle-paths path:nth-child(3) {
+    transform-origin: 35% 63%;
+}
+
+.seechen-navigation__toggle-paths path:nth-child(4) {
+    stroke-dasharray: 29 299;
+}
+
+.seechen-navigation__toggle-paths path:nth-child(5) {
+    transform-origin: 61% 52%;
+}
+
+.seechen-navigation__toggle-paths path:nth-child(6) {
+    transform-origin: 62% 52%;
+}
+
+.seechen-navigation__toggle[aria-expanded='true']
+    .seechen-navigation__toggle-icon {
+        transform: rotate(90deg);
+    }
+
+.seechen-navigation__toggle[aria-expanded='true']
+    .seechen-navigation__toggle-paths path:nth-child(1) {
+        transform: translateX(9px) translateY(1px) rotate(45deg);
+    }
+
+.seechen-navigation__toggle[aria-expanded='true']
+    .seechen-navigation__toggle-paths path:nth-child(2) {
+        stroke-dasharray : 225 299;
+        stroke-dashoffset: -72px  ;
+    }
+
+.seechen-navigation__toggle[aria-expanded='true']
+    .seechen-navigation__toggle-paths path:nth-child(3) {
+        transform: translateX(9px) translateY(1px) rotate(-45deg);
+    }
+
+.seechen-navigation__toggle[aria-expanded='true']
+    .seechen-navigation__toggle-paths path:nth-child(4) {
+        stroke-dasharray : 225 299;
+        stroke-dashoffset: -72px  ;
+    }
+
+.seechen-navigation__toggle[aria-expanded='true']
+    .seechen-navigation__toggle-paths path:nth-child(5) {
+        transform: translateX(9px) translateY(1px) rotate(-45deg);
+    }
+
+.seechen-navigation__toggle[aria-expanded='true']
+    .seechen-navigation__toggle-paths path:nth-child(6) {
+        transform: translateX(9px) translateY(1px) rotate(45deg);
+    }
+
+.seechen-navigation__panel {
+    position        : absolute                                          ;
+    top             : 100%                                              ;
+    left            : 0                                                 ;
+    visibility      : hidden                                            ;
+    width           : 100%                                              ;
+    max-height      : calc(100dvh - var(--seechen-layout-header-height));
+    overflow-y      : auto                                              ;
+    border-bottom   : 1px solid var(--seechen-color-primary)            ;
+    background-color: var(--seechen-color-primary-soft)                 ;
+    opacity         : 0                                                 ;
+    pointer-events  : none                                              ;
+    clip-path       : inset(0 0 100% 0)                                 ;
+    transform       : translateY(-0.5rem)                               ;
+    transition      : clip-path var(--seechen-motion-panel)
+            var(--seechen-motion-ease-emphasized),
+        opacity var(--seechen-motion-normal)
+            var(--seechen-motion-ease-standard),
+        transform var(--seechen-motion-panel)
+            var(--seechen-motion-ease-emphasized),
+        visibility 0s linear var(--seechen-motion-panel)                ;
+}
+
+.seechen-navigation__panel[data-seechen-open='true'] {
+    visibility      : visible      ;
+    opacity         : 1            ;
+    pointer-events  : auto         ;
+    clip-path       : inset(0)     ;
+    transform       : translateY(0);
+    transition-delay: 0s           ;
+}
+
+.seechen-navigation__mobile-menu {
+    width        : min(100%, var(--seechen-layout-wide-content-width))       ;
+    margin-inline: auto                                                      ;
+    padding      : var(--seechen-space-md) var(--seechen-layout-page-padding);
+}
+
+.seechen-navigation__mobile-item {
+    display              : grid                                 ;
+    grid-template-columns: 2rem minmax(0, 1fr) auto             ;
+    align-items          : center                               ;
+    gap                  : var(--seechen-space-sm)              ;
+    min-height           : 3.25rem                              ;
+    border-bottom        : 1px solid var(--seechen-color-border);
+    font-family          : var(--seechen-font-mono)             ;
+}
+
+a.seechen-navigation__mobile-item:hover {
+    color: var(--seechen-color-primary);
+}
+
+.seechen-navigation__mobile-number,
+.seechen-navigation__desktop-number,
+.seechen-navigation__mobile-status {
+    color      : var(--seechen-color-text-muted);
+    font-size  : var(--seechen-font-size-xs)    ;
+    font-weight: 400                            ;
+}
+
+.seechen-navigation__mobile-label {
+    font-size  : var(--seechen-font-size-md);
+    font-weight: 600                        ;
+}
+
+.seechen-navigation__mobile-item--current {
+    color: var(--seechen-color-primary);
+}
+
+.seechen-navigation__mobile-item--current
+    .seechen-navigation__mobile-number {
+        color: var(--seechen-color-amber-deep);
+    }
+
+.seechen-navigation__mobile-item--disabled {
+    opacity: 0.45;
+}
+
+.seechen-navigation[data-seechen-variant='globe'] {
+    border-bottom-color: var(--seechen-color-on-dark-border)  ;
+    background-color   : var(--seechen-color-scrim-dark-start);
+    color              : var(--seechen-color-surface)         ;
+}
+
+.seechen-navigation[data-seechen-variant='globe'] .seechen-navigation__languages {
+    background  : var(--seechen-color-surface-dark)  ;
+    color       : var(--seechen-color-canvas)        ;
+    border-color: var(--seechen-color-on-dark-border);
+}
+
+.seechen-navigation[data-seechen-variant='globe'] .seechen-navigation__languages button[aria-pressed='true'] {
+    color: var(--seechen-color-amber-soft);
+}
+
+.seechen-navigation[data-seechen-variant='globe'] .seechen-navigation__languages button:is(:hover, :focus-visible) {
+    background   : var(--seechen-color-on-dark-hover);
+    outline-color: var(--seechen-color-amber-soft)   ;
+}
+
+.seechen-navigation[data-seechen-variant='globe']::after {
+    background: linear-gradient(
+        to bottom,
+        var(--seechen-color-scrim-dark-start),
+        transparent
+    );
+}
+
+.seechen-navigation[data-seechen-variant='globe']
+    .seechen-navigation__inner > .seechen-navigation__language,
+.seechen-navigation[data-seechen-variant='globe']
+    .seechen-navigation__brand,
+.seechen-navigation[data-seechen-variant='globe']
+    .seechen-navigation__current,
+.seechen-navigation[data-seechen-variant='globe']
+    .seechen-navigation__toggle,
+.seechen-navigation[data-seechen-variant='globe']
+    .seechen-navigation__desktop-item--current {
+        color: var(--seechen-color-primary-soft);
+    }
+
+.seechen-navigation[data-seechen-variant='globe']
+    .seechen-navigation__desktop-item,
+.seechen-navigation[data-seechen-variant='globe']
+    .seechen-navigation__current-number {
+        color: var(--seechen-color-neutral);
+    }
+
+.seechen-navigation[data-seechen-variant='globe']
+    a.seechen-navigation__desktop-item:hover,
+.seechen-navigation[data-seechen-variant='globe']
+    a.seechen-navigation__desktop-item:focus-visible,
+.seechen-navigation[data-seechen-variant='globe']
+    .seechen-navigation__language:hover,
+.seechen-navigation[data-seechen-variant='globe']
+    .seechen-navigation__toggle:hover {
+        color: var(--seechen-color-amber-soft);
+    }
+
+.seechen-navigation[data-seechen-variant='globe']
+    .seechen-navigation__panel {
+        border-bottom-color: var(--seechen-color-on-dark-border);
+        background-color   : var(--seechen-color-surface-dark)  ;
+    }
+
+.seechen-navigation[data-seechen-variant='editorial']
+    .seechen-navigation__inner {
+        display: block;
+    }
+
+.seechen-navigation[data-seechen-variant='editorial']
+    .seechen-navigation__brand {
+        position : absolute                          ;
+        top      : 50%                               ;
+        left     : var(--seechen-layout-page-padding);
+        transform: translateY(-50%)                  ;
+    }
+
+.seechen-navigation[data-seechen-variant='editorial']
+    .seechen-navigation__release {
+        position  : absolute                            ;
+        top       : 3.75rem                             ;
+        left      : 50%                                 ;
+        display   : block                               ;
+        visibility: hidden                              ;
+        opacity   : 0                                   ;
+        transform : translate(-50%, -0.5rem)            ;
+        transition: opacity var(--seechen-motion-normal)
+            var(--seechen-motion-ease-standard),
+        top var(--seechen-motion-panel)
+            var(--seechen-motion-ease-emphasized),
+        transform var(--seechen-motion-panel)
+            var(--seechen-motion-ease-emphasized),
+        visibility 0s linear var(--seechen-motion-panel);
+    }
+
+.seechen-navigation[data-seechen-variant='editorial']
+    .seechen-navigation__current {
+        position  : absolute                 ;
+        top       : 50%                      ;
+        right     : calc(
+        var(--seechen-layout-page-padding) +
+        5.5rem +
+        var(--seechen-space-xs)
+    )                                        ;
+        max-width : calc(100% - 14rem)       ;
+        transform : translateY(-50%)         ;
+        transition: top var(--seechen-motion-panel)
+        var(--seechen-motion-ease-emphasized);
+    }
+
+.seechen-navigation[data-seechen-variant='editorial']
+    .seechen-navigation__language {
+        position  : absolute                                                             ;
+        top       : 50%                                                                  ;
+        right     : calc(var(--seechen-layout-page-padding) + 2.75rem)                   ;
+        transform : translateY(-50%)                                                     ;
+        transition: top var(--seechen-motion-panel) var(--seechen-motion-ease-emphasized);
+    }
+
+.seechen-navigation[data-seechen-variant='editorial']
+    .seechen-navigation__toggle {
+        position  : absolute                          ;
+        top       : 50%                               ;
+        right     : var(--seechen-layout-page-padding);
+        transform : translateY(-50%)                  ;
+        transition: top var(--seechen-motion-panel)
+        var(--seechen-motion-ease-emphasized)         ;
+    }
+
+.seechen-navigation[data-seechen-variant='editorial']
+    .seechen-navigation__release,
+.seechen-navigation[data-seechen-variant='editorial']
+    .seechen-navigation__current,
+.seechen-navigation[data-seechen-variant='editorial']
+    .seechen-navigation__toggle {
+        will-change: transform;
+    }
+
+.seechen-navigation[data-seechen-variant='editorial']
+    .seechen-navigation__brand {
+        will-change: left, top, transform;
+    }
+
+.seechen-navigation[data-seechen-variant='editorial']
+    .seechen-navigation__inner {
+        will-change: height;
+    }
+
+.seechen-navigation[data-seechen-variant='editorial']
+    .seechen-navigation__desktop-menu {
+        will-change: right, top, transform;
+    }
+
+.seechen-navigation[data-seechen-variant='editorial'][data-seechen-mode='expanded'] {
+    border-bottom-color: transparent                                 ;
+    background-color   : var(--seechen-color-surface-translucent)    ;
+}
+
+.seechen-navigation[data-seechen-variant='editorial'][data-seechen-mode='expanded']::after {
+    height : var(--seechen-space-2xl);
+    opacity: 1                       ;
+}
+
+.seechen-navigation[data-seechen-variant='editorial'][data-seechen-mode='expanded']
+    .seechen-navigation__inner {
+        height: var(--seechen-layout-header-expanded-height);
+    }
+
+.seechen-navigation[data-seechen-variant='editorial'][data-seechen-mode='expanded']
+    .seechen-navigation__brand {
+        top      : var(--seechen-space-lg);
+        left     : 50%                    ;
+        font-size: 2.25rem                ;
+        transform: translateX(-50%)       ;
+    }
+
+.seechen-navigation[data-seechen-variant='editorial'][data-seechen-mode='expanded']
+    .seechen-navigation__release {
+        visibility      : visible           ;
+        opacity         : 1                 ;
+        transform       : translate(-50%, 0);
+        transition-delay: 0s                ;
+    }
+
+.seechen-navigation[data-seechen-variant='editorial'][data-seechen-mode='expanded']
+    .seechen-navigation__current,
+.seechen-navigation[data-seechen-variant='editorial'][data-seechen-mode='expanded']
+    .seechen-navigation__language,
+.seechen-navigation[data-seechen-variant='editorial'][data-seechen-mode='expanded']
+    .seechen-navigation__toggle {
+        top: calc(100% - 1.5rem);
+    }
+
+@media (max-width: 380px) {
+    .seechen-navigation__current > :not(.seechen-navigation__current-label) {
+        display: none;
+    }
+}
+
+@media (max-width: 350px) {
+    .seechen-navigation__inner {
+        gap: var(--seechen-space-xs);
+    }
+
+    .seechen-navigation__brand {
+        font-size: var(--seechen-font-size-lg);
+    }
+
+    .seechen-navigation__current-label {
+        font-size: var(--seechen-font-size-xs);
+    }
+}
+
+@media (min-width: 1200px) {
+    .seechen-navigation__inner {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .seechen-navigation[data-seechen-variant='editorial'] .seechen-navigation__language,
+    .seechen-navigation[data-seechen-variant='editorial'][data-seechen-mode='expanded'] .seechen-navigation__language {
+        top  : calc(var(--seechen-layout-header-height) / 2);
+        right: var(--seechen-layout-page-padding)           ;
+    }
+
+    .seechen-navigation__desktop-menu {
+        position       : relative              ;
+        display        : flex                  ;
+        align-items    : stretch               ;
+        justify-content: flex-end              ;
+        justify-self   : end                   ;
+        align-self     : stretch               ;
+        width          : min(100%, 68vw, 64rem);
+    }
+
+    .seechen-navigation__desktop-item {
+        position       : relative                        ;
+        display        : inline-flex                     ;
+        flex           : 1 1 0                           ;
+        align-items    : center                          ;
+        justify-content: center                          ;
+        gap            : var(--seechen-space-xs)         ;
+        padding-inline : var(--seechen-space-xs)         ;
+        color          : var(--seechen-color-text-muted) ;
+        font-family    : var(--seechen-font-mono)        ;
+        font-size      : var(--seechen-font-size-sm)     ;
+        text-transform : uppercase                       ;
+        transition     : color var(--seechen-motion-fast);
+    }
+
+    a.seechen-navigation__desktop-item:hover,
+    a.seechen-navigation__desktop-item:focus-visible {
+        color: var(--seechen-color-primary);
+    }
+
+    .seechen-navigation__desktop-item--current {
+        color: var(--seechen-color-primary);
+    }
+
+    .seechen-navigation__desktop-item--disabled {
+        opacity: 0.4;
+    }
+
+    .seechen-navigation__desktop-indicator {
+        position        : absolute                                     ;
+        left            : var(--seechen-navigation-indicator-position) ;
+        bottom          : -1px                                         ;
+        width           : 3rem                                         ;
+        height          : 0.2rem                                       ;
+        background-color: var(--seechen-color-amber)                   ;
+        pointer-events  : none                                         ;
+        transform       : translateX(-50%)                             ;
+        transition      : left var(--seechen-motion-panel)
+                var(--seechen-motion-ease-emphasized),
+            opacity var(--seechen-motion-fast)
+                var(--seechen-motion-ease-standard)                    ;
+    }
+
+    .seechen-navigation__desktop-indicator--hidden {
+        opacity: 0;
+    }
+
+    .seechen-navigation[data-seechen-variant='editorial']
+        .seechen-navigation__inner {
+            display: block;
+        }
+
+    .seechen-navigation[data-seechen-variant='editorial']
+        .seechen-navigation__desktop-menu {
+            position  : absolute                                       ;
+            top       : 0                                              ;
+            right     : calc(var(--seechen-layout-page-padding) + 3rem);
+            height    : var(--seechen-layout-header-height)            ;
+            transform : translateX(0)                                  ;
+            transition: right var(--seechen-motion-panel)
+                var(--seechen-motion-ease-emphasized),
+            top var(--seechen-motion-panel)
+                var(--seechen-motion-ease-emphasized),
+            transform var(--seechen-motion-panel)
+                var(--seechen-motion-ease-emphasized)                  ;
+        }
+
+    .seechen-navigation[data-seechen-variant='editorial'][data-seechen-mode='expanded']
+        .seechen-navigation__brand {
+            top      : var(--seechen-space-lg)         ;
+            left     : 50%                             ;
+            font-size: var(--seechen-font-size-display);
+            transform: translateX(-50%)                ;
+        }
+
+    .seechen-navigation[data-seechen-variant='editorial'][data-seechen-mode='expanded']
+        .seechen-navigation__release {
+            top: 6.25rem;
+        }
+
+    .seechen-navigation[data-seechen-variant='editorial'][data-seechen-mode='expanded']
+        .seechen-navigation__desktop-menu {
+            top      : 7rem           ;
+            right    : 50%            ;
+            transform: translateX(50%);
+        }
+
+    .seechen-navigation__current,
+    .seechen-navigation__toggle,
+    .seechen-navigation__panel {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .seechen-navigation,
+    .seechen-navigation__inner,
+    .seechen-navigation__brand,
+    .seechen-navigation__release,
+    .seechen-navigation__current,
+    .seechen-navigation__toggle,
+    .seechen-navigation__toggle-icon,
+    .seechen-navigation__toggle-paths path,
+    .seechen-navigation__panel,
+    .seechen-navigation__desktop-menu,
+    .seechen-navigation__desktop-indicator {
+        animation : none;
+        transition: none;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .seechen-navigation,
+    .seechen-navigation[data-seechen-variant='editorial'][data-seechen-mode='expanded'] {
+        background-color: var(--seechen-color-canvas);
+        backdrop-filter : none                       ;
+    }
+
+    .seechen-navigation::after {
+        display: none;
+    }
+}
+
+/* A named snapshot isolates the backdrop from the scrolling chapters. */
+#componentNavigation[data-projects] {
+    view-transition-name: none;
+}
+
+/* Only the expanded showcase uses glass. Its paper scrolls away with the cover. */
+#componentNavigation[data-projects] .seechen-navigation {
+    --seechen-color-primary   : var(--seechen-color-canvas)        ;
+    --seechen-color-text-muted: var(--seechen-color-canvas)        ;
+    --seechen-color-amber-deep: var(--seechen-color-amber-soft)    ;
+    --seechen-color-amber     : var(--seechen-color-amber-soft)    ;
+    --seechen-color-border    : var(--seechen-color-on-dark-border);
+    background-color          : transparent                        ;
+    border-bottom-color       : transparent                        ;
+    color                     : var(--seechen-color-canvas)        ;
+    backdrop-filter           : none                               ;
+    transition                : none                               ;
+
+    text-shadow: 0 1px 3px var(--seechen-color-surface-dark);
+}
+
+#componentNavigation[data-projects] .seechen-navigation::after {
+    --edge    : 2.5rem                                                                        ;
+    --tint    : 88%                                                                           ;
+    z-index   : -1                                                                            ;
+    inset     : 0 0 calc(-1 * var(--edge))                                                    ;
+    height    : auto                                                                          ;
+    opacity   : 1                                                                             ;
+    background: color-mix(in srgb, var(--projects-paper) var(--tint), transparent)            ;
+    mask-image: linear-gradient(to bottom, black calc(100% - var(--edge) - 1rem), transparent);
+    transition: none                                                                          ;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    #componentNavigation[data-projects] .seechen-navigation::after {
+        --tint                 : 66%        ;
+        -webkit-backdrop-filter: blur(.9rem);
+        backdrop-filter        : blur(.9rem);
+    }
+}
+
+#componentNavigation[data-projects] :is(.seechen-navigation__panel, .seechen-navigation__languages) {
+    background  : var(--projects-paper)              ;
+    border-color: var(--seechen-color-on-dark-border);
+    color       : var(--seechen-color-canvas)        ;
+}
+
+#componentNavigation[data-projects] .seechen-navigation__languages button:is(:hover, :focus-visible) {
+    background: var(--seechen-color-on-dark-hover);
+}
+
+#componentNavigation[data-projects] .seechen-navigation__desktop-item:focus-visible {
+    outline-offset: -.45rem                 ;
+    border-radius : var(--seechen-radius-md);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    #componentNavigation[data-projects] .seechen-navigation {
+        background: var(--projects-paper);
+    }
+}
