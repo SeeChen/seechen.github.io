@@ -47,6 +47,32 @@
                 "中國"
             ],
             "NAME_KEY": "AREA_CHINA",
+            "LEGACY_SUBDIVISIONS": [
+                "BeiJing",
+                "ChongQing",
+                "FuJian",
+                "GuangDong",
+                "GuangXi",
+                "GuiZhou",
+                "HeBei",
+                "HeNan",
+                "HongKong",
+                "HuNan",
+                "HuBei",
+                "JiangSu",
+                "JiangXi",
+                "Macau",
+                "InnerMongolia",
+                "NingXia",
+                "ShaanXi",
+                "SiChuan",
+                "ShanDong",
+                "ShangHai",
+                "ShanXi",
+                "TianJin",
+                "YunNan",
+                "ZheJiang"
+            ],
             "BOUNDARY": "/public/data/maps/travel/cn-subdivisions.geojson",
             "INDEX": "/public/data/pages/travel/areas/CN/index.json",
             "I18N_PATH": "pages/travel/CN",
@@ -153,6 +179,13 @@
                 "馬來西亞"
             ],
             "NAME_KEY": "AREA_MALAYSIA",
+            "LEGACY_SUBDIVISIONS": [
+                "Johor",
+                "Pinang",
+                "Selangor",
+                "KL",
+                "Labuan"
+            ],
             "BOUNDARY": "/public/data/maps/travel/my-subdivisions.geojson",
             "INDEX": "/public/data/pages/travel/areas/MY/index.json",
             "I18N_PATH": "pages/travel/MY",
@@ -222,6 +255,13 @@
                 "新加坡"
             ],
             "NAME_KEY": "AREA_SINGAPORE",
+            "LEGACY_SUBDIVISIONS": [
+                "Central",
+                "NorthEast",
+                "NorthWest",
+                "SouthEast",
+                "SouthWest"
+            ],
             "BOUNDARY": "/public/data/maps/travel/sg-subdivisions.geojson",
             "INDEX": "/public/data/pages/travel/areas/SG/index.json",
             "I18N_PATH": "pages/travel/SG",

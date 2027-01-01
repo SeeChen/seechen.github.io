@@ -1,9 +1,0 @@
-{
-    "SUBDIVISION_ID": "MY-16",
-    "TOTAL": 1,
-    "PAGE_SIZE": 24,
-    "FILTERS": "/public/data/pages/travel/areas/MY/MY-16/filters.json",
-    "PAGES": [
-        "/public/data/pages/travel/areas/MY/MY-16/pages/0001.json"
-    ]
-}

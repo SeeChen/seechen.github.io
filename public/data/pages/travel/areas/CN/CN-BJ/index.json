@@ -1,9 +1,0 @@
-{
-    "SUBDIVISION_ID": "CN-BJ",
-    "TOTAL": 2,
-    "PAGE_SIZE": 24,
-    "FILTERS": "/public/data/pages/travel/areas/CN/CN-BJ/filters.json",
-    "PAGES": [
-        "/public/data/pages/travel/areas/CN/CN-BJ/pages/0001.json"
-    ]
-}

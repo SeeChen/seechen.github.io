@@ -3,18 +3,15 @@
     "SUBDIVISIONS": [
         {
             "ID": "CN-BJ",
-            "PHOTO_COUNT": 2,
-            "INDEX": "/public/data/pages/travel/areas/CN/CN-BJ/index.json"
+            "PHOTO_COUNT": 0
         },
         {
             "ID": "CN-FJ",
-            "PHOTO_COUNT": 2,
-            "INDEX": "/public/data/pages/travel/areas/CN/CN-FJ/index.json"
+            "PHOTO_COUNT": 0
         },
         {
             "ID": "CN-HK",
-            "PHOTO_COUNT": 2,
-            "INDEX": "/public/data/pages/travel/areas/CN/CN-HK/index.json"
+            "PHOTO_COUNT": 0
         },
         {
             "ID": "CN-MO",
@@ -22,13 +19,11 @@
         },
         {
             "ID": "CN-NM",
-            "PHOTO_COUNT": 2,
-            "INDEX": "/public/data/pages/travel/areas/CN/CN-NM/index.json"
+            "PHOTO_COUNT": 0
         },
         {
             "ID": "CN-SD",
-            "PHOTO_COUNT": 2,
-            "INDEX": "/public/data/pages/travel/areas/CN/CN-SD/index.json"
+            "PHOTO_COUNT": 0
         },
         {
             "ID": "CN-SH",
@@ -36,8 +31,7 @@
         },
         {
             "ID": "CN-YN",
-            "PHOTO_COUNT": 1,
-            "INDEX": "/public/data/pages/travel/areas/CN/CN-YN/index.json"
+            "PHOTO_COUNT": 0
         }
     ]
 }

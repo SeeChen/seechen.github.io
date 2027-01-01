@@ -1,9 +1,6 @@
 {
-    "PLAYLIST": "/assets/videos/pages/home/2025-chronicle/index.m3u8",
-    "POSTER": "/assets/videos/pages/home/2025-chronicle/poster.jpg",
     "WATERMARK": "/assets/images/share/media/lens-of-seechen-watermark.png",
     "CONTROL_ARTWORK": "/assets/images/share/loading.png",
-    "MIME_TYPE": "video/mp4; codecs=\"avc1.640029, mp4a.40.2\"",
     "PRELOAD_MARGIN": "100% 0px",
     "AUTOPLAY": {
         "ENABLED": true,
@@ -24,11 +21,9 @@
         2
     ],
     "PREVIEW": {
-        "ENABLED": true,
-        "DIRECTORY": "/assets/videos/pages/home/2025-chronicle/previews",
+        "ENABLED": false,
         "EXTENSION": "jpg",
-        "INTERVAL_SECONDS": 5,
-        "COUNT": 18
+        "INTERVAL_SECONDS": 5
     },
     "BUFFER": {
         "LOW_WATER_SECONDS": 8,

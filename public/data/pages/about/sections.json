@@ -1,0 +1,127 @@
+{
+    "showIndex": true,
+    "sections": [
+        {
+            "id": "overview",
+            "type": "profile",
+            "order": 10,
+            "enabled": true,
+            "titleKey": "OVERVIEW",
+            "greetingKey": "INTRO",
+            "bodyKey": "OVERVIEW_BODY",
+            "portrait": {
+                "imageRef": "WORKSPACE",
+                "altKey": "WORKSPACE_ALT"
+            }
+        },
+        {
+            "id": "site",
+            "type": "versions",
+            "order": 30,
+            "enabled": true,
+            "titleKey": "SITE",
+            "bodyKey": "SITE_BODY",
+            "initial": "amber",
+            "items": [
+                {
+                    "id": "beginning",
+                    "order": 10,
+                    "enabled": true,
+                    "labelKey": "ORIGIN_LABEL",
+                    "date": "2021.08.25",
+                    "titleKey": "ORIGIN_TITLE",
+                    "bodyKey": "ORIGIN_BODY"
+                },
+                {
+                    "id": "single-page",
+                    "order": 20,
+                    "enabled": true,
+                    "labelKey": "SPA_LABEL",
+                    "date": "2024.11.19",
+                    "titleKey": "SPA_TITLE",
+                    "bodyKey": "SPA_BODY"
+                },
+                {
+                    "id": "amber",
+                    "releaseId": "amber",
+                    "order": 30,
+                    "enabled": true,
+                    "labelKey": "RELEASE_LABEL",
+                    "titleKey": "RELEASE_TITLE",
+                    "bodyKey": "RELEASE_BODY",
+                    "image": {
+                        "src": "/assets/images/pages/about/amber.png",
+                        "srcByLocale": {
+                            "en_US": "/assets/images/pages/about/amber-en.png"
+                        },
+                        "altKey": "RELEASE_ALT"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "fonts",
+            "type": "credits",
+            "order": 50,
+            "enabled": true,
+            "titleKey": "TYPEFACES",
+            "listKey": "FONTS",
+            "items": [
+                {
+                    "name": "Bodoni Moda",
+                    "font": "brand",
+                    "roleKey": "FONT_BRAND",
+                    "order": 10,
+                    "enabled": true
+                },
+                {
+                    "name": "JetBrains Mono",
+                    "font": "mono",
+                    "roleKey": "FONT_MONO",
+                    "order": 20,
+                    "enabled": true
+                },
+                {
+                    "name": "QuanHengDuLiang",
+                    "font": "accent",
+                    "roleKey": "FONT_ACCENT",
+                    "order": 30,
+                    "enabled": true
+                },
+                {
+                    "name": "GNU Unifont",
+                    "font": "pixel",
+                    "roleKey": "FONT_PIXEL",
+                    "order": 40,
+                    "enabled": true
+                }
+            ]
+        },
+        {
+            "id": "profile",
+            "type": "contact",
+            "order": 60,
+            "enabled": true,
+            "titleKey": "CONTACT",
+            "bodyKey": "INVITATION",
+            "emailId": "email",
+            "items": [
+                {
+                    "socialId": "github",
+                    "order": 10,
+                    "enabled": true
+                },
+                {
+                    "socialId": "instagram",
+                    "order": 20,
+                    "enabled": true
+                },
+                {
+                    "socialId": "linkedin",
+                    "order": 30,
+                    "enabled": true
+                }
+            ]
+        }
+    ]
+}

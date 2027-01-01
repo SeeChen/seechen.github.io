@@ -2,26 +2,15 @@
     "AREAS": [
         {
             "ID": "CN",
-            "PHOTO_COUNT": 11,
+            "PHOTO_COUNT": 0,
             "INDEX": "/public/data/pages/travel/areas/CN/index.json",
-            "AVAILABLE_SUBDIVISIONS": [
-                "CN-BJ",
-                "CN-FJ",
-                "CN-HK",
-                "CN-NM",
-                "CN-SD",
-                "CN-YN"
-            ]
+            "AVAILABLE_SUBDIVISIONS": []
         },
         {
             "ID": "MY",
-            "PHOTO_COUNT": 6,
+            "PHOTO_COUNT": 0,
             "INDEX": "/public/data/pages/travel/areas/MY/index.json",
-            "AVAILABLE_SUBDIVISIONS": [
-                "MY-07",
-                "MY-14",
-                "MY-16"
-            ]
+            "AVAILABLE_SUBDIVISIONS": []
         },
         {
             "ID": "SG",
